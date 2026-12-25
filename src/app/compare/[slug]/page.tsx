@@ -12,6 +12,7 @@ import {
   ScoreBadge,
 } from "@/components/Badges";
 import { JsonLd } from "@/components/JsonLd";
+import { RelatedMakerTools } from "@/components/RelatedMakerTools";
 
 interface CompareDetailProps {
   params: Promise<{ slug: string }>;
@@ -453,6 +454,8 @@ export default async function CompareDetailPage({
           </dl>
         </section>
       ) : null}
+
+      <RelatedMakerTools slug={slug} />
     </div>
   );
 }

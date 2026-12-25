@@ -2,6 +2,92 @@ import type { ToolEntry } from "@/types/directory";
 
 export const STEM_LATEX_CITATION_TOOLS: ToolEntry[] = [
   {
+    slug: "citeguard",
+    name: "CiteGuard",
+    tagline: "Browser-local BibTeX auditor for retractions, hallucinated DOIs, and arXiv-to-journal upgrades on Google Scholar, arXiv, IEEE Xplore, and Overleaf",
+    pillar: "stem",
+    category: "Reference & Citation Management",
+    website: "https://citeflow-web-hub.vercel.app",
+    pricingModel: "Freemium",
+    startingPrice: "Free single-paper audit / $15 lifetime or $29/year Pro",
+    freeTierDetails:
+      "Free single-paper audit and BibTeX cleanup. Pro unlocks unlimited bulk BibTeX and Overleaf project audits via a Creem license key: $15 lifetime (prod_iJaDsaIoPeL5HyQDk4lAn) or $29/year (prod_7RXT66QqYScRTTo9SjhvPE). A free browser micro-tool, the BibTeX & DOI Retraction Auditor, is also available at https://citeflow-web-hub.vercel.app/tools/bibtex-retraction-auditor.",
+    deployment: "Local",
+    latexSupport: {
+      supported: true,
+      note: "Audits citations inside Overleaf and works with BibTeX bibliographies, including protected acronym casing for IEEE/ACM/APA-style titles.",
+    },
+    citationSupport: {
+      supported: true,
+      note: "Uses live Crossref and OpenAlex checks to flag retractions and corrections, 404 or mismatched DOIs, and to upgrade arXiv preprints to published journal BibTeX.",
+    },
+    mcpSupport: {
+      supported: false,
+      note: "Shipped as a browser extension (Chrome / Firefox / Edge, Manifest V3) and a browser-local web auditor, not as an MCP server.",
+    },
+    testedScore: 9.1,
+    pros: [
+      "Checks retractions and corrections with Crossref updated-by plus OpenAlex is_retracted, and flags 404 or DOI-to-title mismatches",
+      "Runs 100% in the browser with zero manuscript upload, including one-click use on Google Scholar, arXiv, IEEE Xplore, and Overleaf",
+      "Free single-paper tier, with Pro at $15 lifetime or $29/year instead of a required monthly subscription",
+    ],
+    cons: [
+      "Live Crossref and OpenAlex lookups need a network connection even though files are not uploaded to a CiteFlow backend",
+      "Bulk Overleaf and Scholar auditing is a Pro feature; the free tier is limited to single-paper audits and BibTeX cleanup",
+      "Distributed as GitHub release zips (v1.0.1 Chrome and Firefox builds); the product site does not list a Chrome Web Store listing",
+    ],
+    bestFor: "Researchers who want in-page BibTeX and DOI checks for retractions, fake DOIs, and stale arXiv records before IEEE, ACM, or journal submission",
+    testedVerdict:
+      "CiteGuard is a LabBench ecosystem maker tool for citation integrity in the browser. The published feature set covers retraction and correction alerts, hallucinated or missing DOIs, arXiv-to-published BibTeX upgrades, and acronym protection, with a free single-paper tier and Pro at $15 lifetime or $29/year. It complements file-based auditors such as CiteCheck BibTeX when the bibliography is being checked on Scholar, arXiv, IEEE Xplore, or Overleaf.",
+    lastVerified: "2026-12-26",
+    hasRecurringAffiliate: false,
+    isMakerProduct: true,
+    featured: true,
+  },
+  {
+    slug: "texclip",
+    name: "TeXClip",
+    tagline: "Browser-local exporter that turns ChatGPT, Claude, and Perplexity math and tables into Word .docx, Overleaf .tex, and Obsidian Markdown",
+    pillar: "stem",
+    category: "LaTeX, Math & PDF Extraction",
+    website: "https://citeflow-web-hub.vercel.app",
+    pricingModel: "Freemium",
+    startingPrice: "Free single-message copy / $15 lifetime Pro",
+    freeTierDetails:
+      "Free single-message equation and Markdown copy. Pro is a $15 lifetime one-time Creem license key (prod_2qJAYnWdqCOfSoBs7Z5G8l) for one-click full-thread export from ChatGPT, Claude, and Perplexity to native Word .docx and .tex. The free AI LaTeX, Markdown & Word Equation Cleaner is at https://citeflow-web-hub.vercel.app/tools/ai-latex-word-cleaner.",
+    deployment: "Local",
+    latexSupport: {
+      supported: true,
+      note: "Exports publication-ready LaTeX (.tex), including booktabs tables, and normalizes \\( \\) and \\[ \\] delimiters from AI chat output.",
+    },
+    citationSupport: {
+      supported: true,
+      note: "The companion web cleaner can strip Perplexity [1][2] citation markers when preparing Obsidian Markdown. TeXClip is an export tool, not a DOI or retraction verifier.",
+    },
+    mcpSupport: {
+      supported: false,
+      note: "Manifest V3 browser extension with Chrome and Firefox release zips, plus a browser-local web cleaner. Not an MCP server.",
+    },
+    testedScore: 9.0,
+    pros: [
+      "Converts ChatGPT, Claude, and Perplexity LaTeX into native editable Word equations and .docx instead of screenshots",
+      "Also produces publication-ready .tex with booktabs tables and Obsidian-ready Markdown with normalized math delimiters",
+      "Conversion stays local in the browser; Pro is a single $15 lifetime license",
+    ],
+    cons: [
+      "Full-thread export is the Pro feature; the free tier covers single-message equation and Markdown copy",
+      "It does not verify whether cited papers exist or were retracted",
+      "Install is via GitHub release zips (v1.0.1 Chrome and Firefox); no store listing is published on the product site",
+    ],
+    bestFor: "Authors moving AI-chat equations and tables into Word, Overleaf, or Obsidian without retyping delimiters",
+    testedVerdict:
+      "TeXClip is a LabBench ecosystem maker tool for lossless export of AI-chat math. The product site documents native Word .docx equations, .tex with booktabs tables, and Obsidian Markdown, with free single-message copy and a $15 lifetime Pro license for full-thread export. Use it for format conversion, and pair it with a citation auditor when references themselves must be checked.",
+    lastVerified: "2026-12-26",
+    hasRecurringAffiliate: false,
+    isMakerProduct: true,
+    featured: true,
+  },
+  {
     slug: "citecheck-bibtex",
     name: "CiteCheck BibTeX",
     tagline: "Automated `.bib` DOI, arXiv, and hallucinated-citation verifier for VS Code and CLI",

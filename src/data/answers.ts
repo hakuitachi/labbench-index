@@ -227,6 +227,14 @@ export const ANSWERS: AnswerPage[] = [
         watchOut:
           "Does not replace Retraction Watch for biomedical retraction flags.",
       },
+      {
+        toolSlug: "citeguard",
+        role: "Maker Tool · In-Page BibTeX Retraction & DOI Audit",
+        whyItFits:
+          "CiteGuard, a LabBench ecosystem maker tool, checks retractions and corrections with Crossref and OpenAlex and flags 404 or mismatched DOIs on Google Scholar, arXiv, IEEE Xplore, and Overleaf. Free single-paper audit; Pro $15 lifetime or $29/year.",
+        watchOut:
+          "Bulk Overleaf and Scholar audits require Pro. It needs network access for the public Crossref and OpenAlex APIs.",
+      }
     ],
     selectionRubric: [
       {
@@ -1679,6 +1687,14 @@ export const ANSWERS: AnswerPage[] = [
         watchOut:
           "Check exported macro packages (`\\mathbb`, `\\bm`, `\\operatorname`) against your manuscript preamble.",
       },
+      {
+        toolSlug: "texclip",
+        role: "Maker Tool · AI Chat to Word, LaTeX & Obsidian Export",
+        whyItFits:
+          "TeXClip, a LabBench ecosystem maker tool, converts ChatGPT, Claude, and Perplexity equations and Markdown tables into native Word .docx, publication .tex with booktabs, and Obsidian Markdown, locally in the browser.",
+        watchOut:
+          "Free tier is single-message copy. Full-thread export is the $15 lifetime Pro license. It does not verify citations.",
+      }
     ],
     selectionRubric: [
       {

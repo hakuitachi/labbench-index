@@ -12,6 +12,7 @@ import {
   ScoreBadge,
 } from "@/components/Badges";
 import { JsonLd } from "@/components/JsonLd";
+import { RelatedMakerTools } from "@/components/RelatedMakerTools";
 
 interface AnswerDetailProps {
   params: Promise<{ slug: string }>;
@@ -355,6 +356,8 @@ export default async function AnswerDetailPage({ params }: AnswerDetailProps) {
           </dl>
         </section>
       ) : null}
+
+      <RelatedMakerTools slug={slug} />
     </div>
   );
 }
