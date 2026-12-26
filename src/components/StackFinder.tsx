@@ -163,7 +163,33 @@ const MAKER_SLUGS = [
   "texclip",
   "citecheck-bibtex",
   "latex-preflight",
+  "booktabs-studio",
+  "complete-academic-publishing-bundle",
+  "worktree-workbench",
+  "sheet-bench",
 ] as const;
+
+/** Maker tools that only surface for workflows where they genuinely fit. */
+function isMakerRelevant(
+  slug: string,
+  workflow: WorkflowOption,
+  requirements: RequirementKey[],
+): boolean {
+  switch (slug) {
+    case "booktabs-studio":
+      return workflow === "latex-writing" || requirements.includes("latex");
+    case "complete-academic-publishing-bundle":
+      return (
+        workflow === "latex-writing" || workflow === "literature-citation"
+      );
+    case "worktree-workbench":
+      return workflow === "coding-mcp";
+    case "sheet-bench":
+      return workflow === "coding-mcp" || workflow === "local-privacy";
+    default:
+      return true;
+  }
+}
 
 const OCR_TOOL_HINTS = [
   "mathpix",
@@ -504,12 +530,14 @@ export function StackFinder({
       workflow === "latex-writing" ||
       workflow === "literature-citation" ||
       workflow === "local-privacy" ||
+      workflow === "coding-mcp" ||
       requirements.includes("latex") ||
       requirements.includes("citation") ||
       requirements.includes("pdf-ocr");
 
     const makerTools = showMakerPairing
-      ? MAKER_SLUGS.map((slug) => tools.find((t) => t.slug === slug))
+      ? MAKER_SLUGS.filter((slug) => isMakerRelevant(slug, workflow, requirements))
+          .map((slug) => tools.find((t) => t.slug === slug))
           .filter((t): t is ToolEntry => Boolean(t))
           .sort((a, b) => {
             const scoreMaker = (t: ToolEntry) => {
@@ -538,6 +566,18 @@ export function StackFinder({
                 (t.slug === "latex-preflight" || t.slug === "texclip")
               ) {
                 s += 2;
+              }
+              if (
+                (workflow === "latex-writing" || requirements.includes("latex")) &&
+                t.slug === "booktabs-studio"
+              ) {
+                s += 2;
+              }
+              if (
+                workflow === "coding-mcp" &&
+                (t.slug === "worktree-workbench" || t.slug === "sheet-bench")
+              ) {
+                s += 4;
               }
               return s;
             };
@@ -1100,11 +1140,13 @@ export function StackFinder({
               <strong className="font-semibold text-ink-950">
                 Maker Disclosure:{" "}
               </strong>
-              CiteGuard, TeXClip, CiteCheck BibTeX, and LaTeX Preflight are
-              local-first STEM utilities built by LabFlow Studio, the team
-              behind LabBench Index. They pair directly with Overleaf, Zotero,
-              and VS Code to audit citations, export AI equations, and block
-              double-blind submission leaks without uploading manuscripts.
+              CiteGuard, TeXClip, CiteCheck BibTeX, LaTeX Preflight, Booktabs
+              Studio, Worktree Workbench, Sheet Bench, and the Complete
+              Academic Publishing Bundle are built by LabFlow Studio / Draft
+              &amp; Ledger, the team behind LabBench Index. Each appears only
+              for workflows where it fits — citation audits, AI equation
+              export, booktabs tables, publishing templates, or JetBrains
+              worktree and spreadsheet workflows.
             </p>
 
             <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">

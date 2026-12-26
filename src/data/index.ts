@@ -11,6 +11,7 @@ import { STEM_LATEX_CITATION_TOOLS } from "./tools/stem-latex-citation";
 import { DEV_CODING_TOOLS } from "./tools/dev-coding";
 import { DEV_MCP_AGENTS_TOOLS } from "./tools/dev-mcp-agents";
 import { DEV_INFRA_AUTOMATION_TOOLS } from "./tools/dev-infra-automation";
+import { MAKER_WAVE5_TOOLS } from "./tools/maker-wave5";
 import { COMPARISONS as RAW_COMPARISONS } from "./comparisons";
 import { COMPARISONS_WAVE2 } from "./comparisons-wave2";
 import { ANSWERS as RAW_ANSWERS } from "./answers";
@@ -24,6 +25,7 @@ export const TOOLS: ToolEntry[] = [
   ...DEV_CODING_TOOLS,
   ...DEV_MCP_AGENTS_TOOLS,
   ...DEV_INFRA_AUTOMATION_TOOLS,
+  ...MAKER_WAVE5_TOOLS,
 ];
 
 export const COMPARISONS: ComparisonPage[] = [

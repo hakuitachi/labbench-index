@@ -196,6 +196,17 @@ const BASE_BEST_GUIDES: BestGuide[] = [
         bestForLine:
           "Final-hour NeurIPS, ICML, and IEEE double-blind submission checks to prevent accidental desk-rejects.",
       },
+      {
+        rank: 7,
+        toolSlug: "booktabs-studio",
+        awardLabel: "Best Local booktabs Table Companion (Maker Tool)",
+        whyItWon:
+          "Disclosure: Booktabs Studio is a LabBench ecosystem maker tool. It complements any LaTeX editor by converting CSV, TSV, Markdown, and JSON experiment logs into booktabs tables locally, with Pro adding ablation highlighting and siunitx decimal alignment.",
+        keyLimitation:
+          "It generates and audits tables only; it is not a LaTeX editor or compiler, and its advanced table features require the $19 one-time Pro license.",
+        bestForLine:
+          "Authors who repeatedly turn experiment spreadsheets into camera-ready NeurIPS, ICML, CVPR, or IEEE tables.",
+      },
     ],
     relatedComparisonSlugs: [
       "overleaf-vs-latex-workshop",
@@ -966,6 +977,17 @@ const BASE_BEST_GUIDES: BestGuide[] = [
         bestForLine:
           "Co-authoring and polishing LaTeX figure layouts directly inside the target journal template.",
       },
+      {
+        rank: 6,
+        toolSlug: "booktabs-studio",
+        awardLabel: "Best Companion for Publication-Grade Results Tables (Maker Tool)",
+        whyItWon:
+          "Disclosure: Booktabs Studio is a LabBench ecosystem maker tool. Alongside figure tools, it produces booktabs + siunitx results tables from CSV, Markdown, or JSON logs and, in Pro, audits .tex tables for vertical rules, legacy hline rules, and missing captions.",
+        keyLimitation:
+          "Tables only — it does not draw plots or diagrams, and batch export plus workspace audits are Pro features.",
+        bestForLine:
+          "ML and STEM papers whose results tables must match the typography of their figures.",
+      },
     ],
     relatedComparisonSlugs: [
       "overleaf-vs-typst",
@@ -1073,6 +1095,17 @@ const BASE_BEST_GUIDES: BestGuide[] = [
           "Not specifically trained on scientific journal corpora, so it catches grammar and punctuation cleanly but offers fewer discipline-specific academic phrasing suggestions.",
         bestForLine:
           "Local VS Code LaTeX writers and multilingual researchers who prioritize deterministic grammar checks and privacy.",
+      },
+      {
+        rank: 7,
+        toolSlug: "complete-academic-publishing-bundle",
+        awardLabel: "Best Template Bundle for the Full Publishing Cycle (Maker Product)",
+        whyItWon:
+          "Disclosure: The Complete Academic Publishing Bundle is sold by Draft & Ledger, the team behind LabBench Index. It packages eight kits — literature review matrix, submission tracker, figure and table pack, response to reviewers, poster, Beamer, academic CV, and thesis — for $59 one-time versus $188 separately.",
+        keyLimitation:
+          "It provides templates, trackers, and guides rather than AI editing, and it does not include the CiteCheck or LaTeX Preflight extensions.",
+        bestForLine:
+          "PhD students and postdocs who want structured templates from literature review through revision, talks, and thesis.",
       },
     ],
     relatedComparisonSlugs: [
