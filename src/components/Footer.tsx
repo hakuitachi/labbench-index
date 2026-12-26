@@ -209,9 +209,25 @@ export function Footer() {
             verified{" "}
             <span className="font-mono text-ink-700">{SITE.lastVerified}</span>.
           </p>
-          <p className="font-mono text-[11px] text-ink-500">
-            Zero pay-to-rank · Verified pricing &amp; local/MCP specs
-          </p>
+          <div className="flex flex-col items-start gap-3 sm:items-end">
+            <a
+              href="https://www.toolpilot.ai/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex"
+            >
+              <img
+                src="/badges/toolpilot-featured-light.png"
+                alt="ToolPilot"
+                width={150}
+                height={33}
+                className="h-[33px] w-[150px]"
+              />
+            </a>
+            <p className="font-mono text-[11px] text-ink-500">
+              Zero pay-to-rank · Verified pricing &amp; local/MCP specs
+            </p>
+          </div>
         </div>
       </div>
     </footer>

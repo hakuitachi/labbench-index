@@ -52,6 +52,7 @@ export const VERIFIED_RECURRING_AFFILIATES: Record<string, AffiliateProgramMeta>
     payoutPlatform: "Dub Partners",
     payoutMethod: "PayPal / Bank transfer",
     signupUrl: "https://partners.dub.co/firecrawl",
+    referralUrl: "https://firecrawl.link/xiang-li",
   },
   apify: {
     toolSlug: "apify",
