@@ -3,6 +3,8 @@ import { ArrowUpRight } from "lucide-react";
 
 const NAV_LINKS = [
   { href: "/#directory", label: "Directory" },
+  { href: "/best", label: "Best Guides" },
+  { href: "/stack-finder", label: "Stack Finder" },
   { href: "/compare", label: "Comparisons" },
   { href: "/answers", label: "AEO Answers" },
   { href: "/methodology", label: "Methodology" },

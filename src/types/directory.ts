@@ -95,3 +95,29 @@ export interface AnswerPage {
   faqs: ComparisonFaq[];
   lastVerified: string;
 }
+
+export interface BestGuidePick {
+  rank: number;
+  toolSlug: string;
+  awardLabel: string;
+  whyItWon: string;
+  keyLimitation: string;
+  bestForLine: string;
+}
+
+export interface BestGuide {
+  slug: string;
+  title: string;
+  shortTitle: string;
+  metaDescription: string;
+  pillar: Pillar;
+  categoryLabel: string;
+  /** Crisp 2-3 sentence editorial verdict displayed above the podium */
+  testedVerdict: string;
+  testingNotes: string;
+  picks: BestGuidePick[];
+  relatedComparisonSlugs: string[];
+  relatedAnswerSlugs: string[];
+  faqs: ComparisonFaq[];
+  lastVerified: string;
+}

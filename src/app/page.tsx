@@ -11,6 +11,7 @@ import { SITE } from "@/config/site";
 import {
   ALL_CATEGORIES,
   ANSWERS,
+  BEST_GUIDES,
   COMPARISONS,
   TOOLS,
   getToolBySlug,
@@ -73,10 +74,17 @@ export default function HomePage() {
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </Link>
               <Link
-                href="/methodology"
+                href="/stack-finder"
+                className="inline-flex items-center gap-2 rounded-md border border-emerald-600 bg-emerald-50/80 px-4 py-2.5 text-sm font-semibold text-emerald-900 transition-colors hover:bg-emerald-600 hover:text-white"
+              >
+                <span>Launch Stack Finder</span>
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+              <Link
+                href="/best"
                 className="inline-flex items-center gap-1.5 px-3 py-2.5 font-mono text-xs font-medium text-ink-700 hover:text-ink-950 hover:underline"
               >
-                How we test &amp; score →
+                {BEST_GUIDES.length} Best-of-2026 Guides →
               </Link>
             </div>
           </div>

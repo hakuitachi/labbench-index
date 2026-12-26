@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Mail, FileText, Map } from "lucide-react";
 import { SITE } from "@/config/site";
-import { ANSWERS, COMPARISONS, TOOLS } from "@/data";
+import { ANSWERS, BEST_GUIDES, COMPARISONS, TOOLS } from "@/data";
 import { EcosystemLinks } from "@/components/EcosystemLinks";
 
 export function Footer() {
@@ -67,6 +67,22 @@ export function Footer() {
                   className="hover:text-ink-950 hover:underline"
                 >
                   All Verified Tools ({TOOLS.length})
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/best"
+                  className="hover:text-ink-950 hover:underline"
+                >
+                  Best-of-2026 Guides ({BEST_GUIDES.length})
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/stack-finder"
+                  className="font-medium text-emerald-700 hover:text-emerald-800 hover:underline"
+                >
+                  AI Stack Finder (Interactive)
                 </Link>
               </li>
               <li>

@@ -811,4 +811,168 @@ export const STEM_LATEX_CITATION_TOOLS: ToolEntry[] = [
     lastVerified: "2026-12-26",
     hasRecurringAffiliate: false,
   },
+  {
+    slug: "biorender",
+    name: "BioRender",
+    tagline: "Web-based scientific illustration platform with thousands of peer-reviewed life-science icons and journal templates",
+    pillar: "stem",
+    category: "STEM Data, Notes & Compute",
+    website: "https://www.biorender.com",
+    pricingModel: "Freemium",
+    startingPrice: "Free (non-publication) / Academic Paid Plans",
+    freeTierDetails:
+      "Free basic account supports up to 5 figures with watermarked educational exports; commercial or journal publication rights require a paid Academic, Lab, or Industry plan",
+    deployment: "Cloud",
+    latexSupport: {
+      supported: false,
+      note: "Exports high-DPI PNG, TIFF, and PDF figures for inclusion via includegraphics in LaTeX, but does not author native TikZ/LaTeX code.",
+    },
+    citationSupport: {
+      supported: false,
+      note: "Visual figure builder rather than a citation manager; paid plans generate required BioRender publication license citations.",
+    },
+    mcpSupport: {
+      supported: false,
+      note: "Browser SaaS illustration editor without an official MCP server.",
+    },
+    testedScore: 8.8,
+    pros: [
+      "Largest curated library of consistent, publication-grade biology, medicine, and chemistry icons",
+      "Drag-and-drop alignment, pathway templates, and colorblind-safe palettes cut figure prep from days to hours",
+      "Exports journal-ready 300+ DPI TIFF/PDF/PNG assets formatted for Nature, Cell, and Science specs",
+    ],
+    cons: [
+      "Free tier cannot be used for journal publication—publication licenses require a paid subscription",
+      "Strongly specialized in life sciences and bioengineering; limited native templates for pure CS or electrical engineering schematics",
+      "Cloud-only proprietary canvas; figures cannot be version-controlled as plain text in Git",
+    ],
+    bestFor: "Biology, biomedical, neuroscience, and wet-lab researchers producing graphical abstracts and signaling pathway figures",
+    testedVerdict:
+      "BioRender is the undisputed time-saver for life-science graphical abstracts and pathway schematics when visual polish matters. Just budget for an Academic or Lab license before journal submission, since free-tier exports carry educational-only licensing.",
+    lastVerified: "2026-12-26",
+    hasRecurringAffiliate: false,
+  },
+  {
+    slug: "excalidraw",
+    name: "Excalidraw",
+    tagline: "Open-source virtual whiteboard for fast, clean architecture schematics, ML pipeline diagrams, and system sketches",
+    pillar: "stem",
+    category: "STEM Data, Notes & Compute",
+    website: "https://excalidraw.com",
+    pricingModel: "Open Source",
+    startingPrice: "Free (MIT Open Source) / Excalidraw+ from $6/mo",
+    freeTierDetails:
+      "Full core whiteboard is 100% free and open source in the browser or self-hosted, with local file save and SVG/PNG export; Excalidraw+ adds cloud workspaces and team collaboration",
+    deployment: "Hybrid",
+    latexSupport: {
+      supported: false,
+      note: "Exports crisp vector SVG/PNG diagrams for LaTeX manuscripts and slides; math labels can be embedded via community libraries or Obsidian Excalidraw plugin.",
+    },
+    citationSupport: {
+      supported: false,
+      note: "Diagramming whiteboard with no bibliography or DOI features.",
+    },
+    mcpSupport: {
+      supported: false,
+      note: "Plain JSON scene format is easy for LLMs to generate, though no official first-party MCP server is bundled.",
+    },
+    testedScore: 9.0,
+    pros: [
+      "Zero-friction browser canvas that runs locally with no account required and exports crisp vector SVG",
+      "Clean minimalist aesthetic is widely used for ML system diagrams, transformer architectures, and conference talks",
+      "MIT-licensed open source with deep Obsidian and VS Code plugin integration",
+    ],
+    cons: [
+      "Hand-drawn default aesthetic may need font/roughness adjustments for strict IEEE two-column camera-ready figures",
+      "No native LaTeX equation renderer in the base web app without third-party plugins",
+      "Not built for data-driven statistical plotting—pair with Matplotlib, R, or PGFPlots for charts",
+    ],
+    bestFor: "CS, AI, and engineering researchers sketching system architectures, agent workflows, and conference slide diagrams",
+    testedVerdict:
+      "Excalidraw hits the sweet spot between speed and visual clarity for technical architecture diagrams and ML pipeline figures. Because it is MIT open source, runs locally in the browser, and exports clean SVGs, it belongs in every researcher and developer toolkit.",
+    lastVerified: "2026-12-26",
+    hasRecurringAffiliate: false,
+  },
+  {
+    slug: "mermaid-live",
+    name: "Mermaid Live Editor",
+    tagline: "Text-to-diagram Markdown engine for Git-versioned flowcharts, sequence diagrams, and research pipelines",
+    pillar: "stem",
+    category: "STEM Data, Notes & Compute",
+    website: "https://mermaid.live",
+    pricingModel: "Open Source",
+    startingPrice: "Free (MIT Open Source)",
+    freeTierDetails:
+      "100% free open-source Mermaid syntax and browser Live Editor with instant SVG/PNG export and native rendering in GitHub, Obsidian, and Markdown docs",
+    deployment: "Hybrid",
+    latexSupport: {
+      supported: true,
+      note: "Supports KaTeX math expressions inside diagram labels and exports vector SVG/PDF assets for LaTeX documents and Pandoc pipelines.",
+    },
+    citationSupport: {
+      supported: false,
+      note: "Diagram-as-code tool without bibliographic metadata or DOI verification.",
+    },
+    mcpSupport: {
+      supported: false,
+      note: "Mermaid code is natively generated by coding agents and rendered via CLI or community MCP tools.",
+    },
+    testedScore: 8.9,
+    pros: [
+      "Diagrams live as plain text in Git, making peer diffs and LLM-assisted diagram generation effortless",
+      "Native rendering in GitHub READMEs, Obsidian, and Mintlify docs with zero external hosting",
+      "Free MIT open-source CLI and browser editor with instant SVG/PNG export",
+    ],
+    cons: [
+      "Automatic layout engine can produce awkward arrow crossings on dense multi-branch academic diagrams",
+      "Less pixel-level visual control than TikZ, Illustrator, or BioRender for journal cover figures",
+      "Complex custom styling requires learning Mermaid theme directives and CSS classes",
+    ],
+    bestFor: "Developers and researchers who want Git-versioned, LLM-editable flowcharts, sequence diagrams, and pipeline schematics",
+    testedVerdict:
+      "Mermaid Live Editor is the fastest way to keep technical flowcharts and agent architecture diagrams synchronized with your codebase and papers. While auto-layout cannot replace TikZ or Illustrator for intricate journal figures, its Git-native workflow and LLM compatibility are unmatched.",
+    lastVerified: "2026-12-26",
+    hasRecurringAffiliate: false,
+  },
+  {
+    slug: "tikz-pgf",
+    name: "TikZ & PGFPlots",
+    tagline: "Native LaTeX vector graphics and publication-grade scientific plotting engine with exact font matching",
+    pillar: "stem",
+    category: "LaTeX, Math & PDF Extraction",
+    website: "https://tikz.dev",
+    pricingModel: "Open Source",
+    startingPrice: "Free (LPPL / GPL Open Source)",
+    freeTierDetails:
+      "100% free and open source, pre-installed in TeX Live, MiKTeX, and Overleaf with zero usage limits",
+    deployment: "Local",
+    latexSupport: {
+      supported: true,
+      note: "Compiles directly inside .tex manuscripts using native LaTeX math fonts, macros, and cross-references (ref, eqref).",
+    },
+    citationSupport: {
+      supported: true,
+      note: "Supports native LaTeX cite commands directly inside diagram nodes and figure legends.",
+    },
+    mcpSupport: {
+      supported: false,
+      note: "Local TeX package rather than an MCP server, though Claude Code and Codex CLI excel at authoring TikZ code.",
+    },
+    testedScore: 9.2,
+    pros: [
+      "Exact typography and math-font parity with your IEEE, NeurIPS, or Springer LaTeX manuscript",
+      "Pure text source code compiles to infinite-resolution vector PDF and versions cleanly in Git",
+      "PGFPlots generates reproducible publication-grade charts directly from CSV data tables",
+    ],
+    cons: [
+      "Steep learning curve for manual coordinate layout compared to GUI tools like BioRender or Excalidraw",
+      "Heavy TikZ/PGFPlots figures can slow down Overleaf compile times unless externalized",
+      "Iterative visual tweaking requires recompilation or an AI coding assistant to draft coordinates",
+    ],
+    bestFor: "Math, physics, CS, and engineering authors demanding exact LaTeX typography and reproducible vector figures",
+    testedVerdict:
+      "TikZ & PGFPlots remain the gold standard for camera-ready LaTeX figures where font consistency, inline equations, and Git reproducibility matter most. Pairing TikZ with modern coding agents like Claude Code or Codex CLI removes most of the historical boilerplate friction.",
+    lastVerified: "2026-12-26",
+    hasRecurringAffiliate: false,
+  },
 ];

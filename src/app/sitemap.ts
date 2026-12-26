@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { SITE } from "@/config/site";
-import { ANSWERS, COMPARISONS, TOOLS } from "@/data";
+import { ANSWERS, BEST_GUIDES, COMPARISONS, TOOLS } from "@/data";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = SITE.url;
@@ -12,6 +12,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified,
       changeFrequency: "weekly",
       priority: 1.0,
+    },
+    {
+      url: `${baseUrl}/best`,
+      lastModified,
+      changeFrequency: "weekly",
+      priority: 0.95,
+    },
+    {
+      url: `${baseUrl}/stack-finder`,
+      lastModified,
+      changeFrequency: "weekly",
+      priority: 0.9,
     },
     {
       url: `${baseUrl}/compare`,
@@ -62,8 +74,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.85,
   }));
 
+  const bestGuideRoutes: MetadataRoute.Sitemap = BEST_GUIDES.map((guide) => ({
+    url: `${baseUrl}/best/${guide.slug}`,
+    lastModified: new Date(guide.lastVerified),
+    changeFrequency: "monthly",
+    priority: 0.9,
+  }));
+
   return [
     ...staticRoutes,
+    ...bestGuideRoutes,
     ...toolRoutes,
     ...comparisonRoutes,
     ...answerRoutes,

@@ -1,5 +1,5 @@
 import { SITE } from "@/config/site";
-import { ALL_CATEGORIES, ANSWERS, COMPARISONS, TOOLS } from "@/data";
+import { ALL_CATEGORIES, ANSWERS, BEST_GUIDES, COMPARISONS, TOOLS } from "@/data";
 
 export const dynamic = "force-static";
 
@@ -19,11 +19,19 @@ export function GET() {
     "## Core Routes",
     "",
     `- [Directory Home](${SITE.url}/): Interactive directory of ${TOOLS.length} verified STEM & Developer AI/MCP tools`,
+    `- [Best-of-2026 Roundup Guides](${SITE.url}/best): ${BEST_GUIDES.length} ranked buying guides with verified spec matrices`,
+    `- [Interactive AI Research & Dev Stack Finder](${SITE.url}/stack-finder): 3-step interactive stack recommender with Markdown export`,
     `- [X vs Y Comparisons](${SITE.url}/compare): ${COMPARISONS.length} head-to-head spec comparisons`,
     `- [AEO Workflow Answers](${SITE.url}/answers): ${ANSWERS.length} concise 40-60 word workflow answers with tested rubrics`,
     `- [Scoring Methodology & FTC Disclosure](${SITE.url}/methodology): 5-dimension 1-10 rubric & sponsorship policy`,
     `- [Submit or Feature a Tool](${SITE.url}/submit): Free community queue, $49 Featured Listing, $99 Homepage Sponsor`,
     `- [XML Sitemap](${SITE.url}/sitemap.xml)`,
+    "",
+    `## Best-of-2026 Roundup Guides (${BEST_GUIDES.length})`,
+    "",
+    ...BEST_GUIDES.map(
+      (g) => `- [${g.title}](${SITE.url}/best/${g.slug}): ${g.testedVerdict}`,
+    ),
     "",
     `## X vs Y Comparisons (${COMPARISONS.length})`,
     "",

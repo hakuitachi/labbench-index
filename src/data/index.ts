@@ -1,5 +1,6 @@
 import type {
   AnswerPage,
+  BestGuide,
   Category,
   ComparisonPage,
   ToolEntry,
@@ -14,6 +15,7 @@ import { COMPARISONS as RAW_COMPARISONS } from "./comparisons";
 import { COMPARISONS_WAVE2 } from "./comparisons-wave2";
 import { ANSWERS as RAW_ANSWERS } from "./answers";
 import { ANSWERS_WAVE2 } from "./answers-wave2";
+import { BEST_GUIDES as RAW_BEST_GUIDES } from "./best-guides";
 
 export const TOOLS: ToolEntry[] = [
   ...STEM_LITERATURE_TOOLS,
@@ -32,6 +34,7 @@ export const ANSWERS: AnswerPage[] = [
   ...RAW_ANSWERS,
   ...ANSWERS_WAVE2,
 ];
+export const BEST_GUIDES: BestGuide[] = RAW_BEST_GUIDES;
 
 export const ALL_CATEGORIES: Category[] = [
   "Literature Search & Synthesis",
@@ -60,6 +63,10 @@ const ANSWER_BY_SLUG = new Map<string, AnswerPage>(
   ANSWERS.map((answer) => [answer.slug, answer]),
 );
 
+const BEST_GUIDE_BY_SLUG = new Map<string, BestGuide>(
+  BEST_GUIDES.map((guide) => [guide.slug, guide]),
+);
+
 export function getToolBySlug(slug: string): ToolEntry | undefined {
   return TOOL_BY_SLUG.get(slug);
 }
@@ -70,6 +77,10 @@ export function getComparisonBySlug(slug: string): ComparisonPage | undefined {
 
 export function getAnswerBySlug(slug: string): AnswerPage | undefined {
   return ANSWER_BY_SLUG.get(slug);
+}
+
+export function getBestGuideBySlug(slug: string): BestGuide | undefined {
+  return BEST_GUIDE_BY_SLUG.get(slug);
 }
 
 export function getRelatedTools(tool: ToolEntry, limit = 4): ToolEntry[] {
