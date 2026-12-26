@@ -206,15 +206,15 @@ export default function HomePage() {
                   </p>
 
                   {toolA && toolB ? (
-                    <div className="mt-4 flex items-center justify-between gap-2 rounded border border-surface-200/80 bg-surface-50 px-3 py-2 text-xs">
-                      <span className="flex items-center gap-1.5 font-medium text-ink-900">
+                    <div className="mt-4 flex min-w-0 items-center justify-between gap-2 overflow-hidden rounded border border-surface-200/80 bg-surface-50 px-3 py-2 text-xs">
+                      <span className="flex min-w-0 items-center gap-1.5 font-medium text-ink-900">
                         <span className="truncate">{toolA.name}</span>
                         <ScoreBadge score={toolA.testedScore} />
                       </span>
-                      <span className="font-mono text-[10px] font-semibold uppercase text-ink-500">
+                      <span className="shrink-0 font-mono text-[10px] font-semibold uppercase text-ink-500">
                         vs
                       </span>
-                      <span className="flex items-center gap-1.5 font-medium text-ink-900">
+                      <span className="flex min-w-0 items-center gap-1.5 font-medium text-ink-900">
                         <span className="truncate">{toolB.name}</span>
                         <ScoreBadge score={toolB.testedScore} />
                       </span>
