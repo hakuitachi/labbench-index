@@ -31,6 +31,7 @@ import {
 } from "@/components/Badges";
 import { JsonLd } from "@/components/JsonLd";
 import { EcosystemLinks } from "@/components/EcosystemLinks";
+import { EmbedBadgeBox } from "@/components/EmbedBadgeBox";
 
 interface ToolPageProps {
   params: Promise<{ slug: string }>;
@@ -491,6 +492,8 @@ export default async function ToolDetailPage({ params }: ToolPageProps) {
           </div>
         </section>
       ) : null}
+
+      <EmbedBadgeBox slug={tool.slug} toolName={tool.name} />
 
       {/* Related Tools */}
       {relatedTools.length > 0 ? (

@@ -1,6 +1,7 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -8,6 +9,7 @@ import {
   BookOpen,
   Check,
   Copy,
+  Link2,
   Cpu,
   FileCode2,
   Layers,
@@ -264,6 +266,86 @@ function scoreTool(
   return score;
 }
 
+
+const WORKFLOW_TO_PARAM: Record<WorkflowOption, string> = {
+  "latex-writing": "latex",
+  "literature-citation": "literature",
+  "coding-mcp": "coding",
+  "local-privacy": "local",
+};
+const BUDGET_TO_PARAM: Record<BudgetOption, string> = {
+  "free-oss": "free",
+  "freemium-student": "freemium",
+  "pro-lab": "pro",
+  "strict-local": "local",
+};
+const REQUIREMENT_TO_PARAM: Record<RequirementKey, string> = {
+  latex: "latex",
+  citation: "citation",
+  mcp: "mcp",
+  "pdf-ocr": "pdf",
+  automation: "automation",
+};
+const REQUIREMENT_ORDER: RequirementKey[] = [
+  "latex",
+  "citation",
+  "mcp",
+  "pdf-ocr",
+  "automation",
+];
+
+function parseWorkflow(value: string | null): WorkflowOption | null {
+  if (!value) return null;
+  const v = value.trim().toLowerCase();
+  const entry = (Object.keys(WORKFLOW_TO_PARAM) as WorkflowOption[]).find(
+    (key) => key === v || WORKFLOW_TO_PARAM[key] === v,
+  );
+  return entry ?? null;
+}
+
+function parseBudget(value: string | null): BudgetOption | null {
+  if (!value) return null;
+  const v = value.trim().toLowerCase();
+  const entry = (Object.keys(BUDGET_TO_PARAM) as BudgetOption[]).find(
+    (key) => key === v || BUDGET_TO_PARAM[key] === v,
+  );
+  return entry ?? null;
+}
+
+function parseRequirements(value: string | null): RequirementKey[] | null {
+  if (value === null) return null;
+  const tokens = value
+    .split(",")
+    .map((t) => t.trim().toLowerCase())
+    .filter(Boolean);
+  const parsed = REQUIREMENT_ORDER.filter((key) =>
+    tokens.some(
+      (t) =>
+        t === key ||
+        REQUIREMENT_TO_PARAM[key] === t ||
+        (key === "pdf-ocr" && (t === "ocr" || t === "pdf-ocr")),
+    ),
+  );
+  return parsed;
+}
+
+export function buildStackShareQuery(
+  workflow: WorkflowOption,
+  budget: BudgetOption,
+  requirements: RequirementKey[],
+): string {
+  const params = new URLSearchParams();
+  params.set("w", WORKFLOW_TO_PARAM[workflow]);
+  params.set("b", BUDGET_TO_PARAM[budget]);
+  params.set(
+    "r",
+    REQUIREMENT_ORDER.filter((key) => requirements.includes(key))
+      .map((key) => REQUIREMENT_TO_PARAM[key])
+      .join(","),
+  );
+  return params.toString().replace(/%2C/g, ",");
+}
+
 export function StackFinder({
   tools,
   bestGuides,
@@ -276,6 +358,58 @@ export function StackFinder({
     "citation",
   ]);
   const [copied, setCopied] = useState(false);
+  const [linkCopied, setLinkCopied] = useState(false);
+  const searchParams = useSearchParams();
+  const [urlReady, setUrlReady] = useState(false);
+
+  // Hydrate from shareable URL params (?w=...&b=...&r=...) once on mount.
+  useEffect(() => {
+    const w = parseWorkflow(searchParams.get("w") ?? searchParams.get("workflow"));
+    const b = parseBudget(searchParams.get("b") ?? searchParams.get("budget"));
+    const r = parseRequirements(searchParams.get("r") ?? searchParams.get("reqs"));
+    if (w) setWorkflow(w);
+    if (b) setBudget(b);
+    if (r) setRequirements(r);
+    setUrlReady(true);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // Keep the browser URL in sync so it is always shareable.
+  useEffect(() => {
+    if (!urlReady || typeof window === "undefined") return;
+    const query = buildStackShareQuery(workflow, budget, requirements);
+    const next = `${window.location.pathname}?${query}`;
+    if (`${window.location.pathname}${window.location.search}` !== next) {
+      window.history.replaceState(window.history.state, "", next);
+    }
+  }, [workflow, budget, requirements, urlReady]);
+
+  const shareUrl = `${SITE.url}/stack-finder?${buildStackShareQuery(
+    workflow,
+    budget,
+    requirements,
+  )}`;
+
+  const copyToClipboard = async (text: string) => {
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch {
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand("copy");
+      document.body.removeChild(textarea);
+    }
+  };
+
+  const handleCopyShareLink = async () => {
+    await copyToClipboard(shareUrl);
+    setLinkCopied(true);
+    window.setTimeout(() => setLinkCopied(false), 2000);
+  };
 
   const toggleRequirement = (key: RequirementKey) => {
     setRequirements((prev) =>
@@ -703,6 +837,24 @@ export function StackFinder({
             </h2>
           </div>
 
+          <div className="flex flex-wrap items-center gap-2 self-start sm:self-auto">
+          <button
+            type="button"
+            onClick={handleCopyShareLink}
+            className="inline-flex items-center gap-2 rounded-md border border-emerald-700 bg-emerald-600 px-4 py-2 font-mono text-xs font-semibold text-white transition-colors hover:bg-emerald-700"
+          >
+            {linkCopied ? (
+              <>
+                <Check className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>Link Copied!</span>
+              </>
+            ) : (
+              <>
+                <Link2 className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>Copy Shareable Stack Link</span>
+              </>
+            )}
+          </button>
           <button
             type="button"
             onClick={handleCopyMarkdown}
@@ -720,6 +872,7 @@ export function StackFinder({
               </>
             )}
           </button>
+          </div>
         </div>
 
         {/* 1. Core Primary Tool */}

@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { SlidersHorizontal } from "lucide-react";
 import { SITE } from "@/config/site";
@@ -45,11 +46,19 @@ export default function StackFinderPage() {
         </p>
       </header>
 
-      <StackFinder
-        tools={TOOLS}
-        bestGuides={BEST_GUIDES}
-        comparisons={COMPARISONS}
-      />
+      <Suspense
+        fallback={
+          <div className="rounded-lg border border-surface-200 bg-white p-8 font-mono text-xs text-ink-500">
+            Loading Stack Finder…
+          </div>
+        }
+      >
+        <StackFinder
+          tools={TOOLS}
+          bestGuides={BEST_GUIDES}
+          comparisons={COMPARISONS}
+        />
+      </Suspense>
 
       <MonetizationCta />
     </div>
