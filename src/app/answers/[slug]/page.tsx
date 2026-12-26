@@ -13,6 +13,7 @@ import {
 } from "@/components/Badges";
 import { JsonLd } from "@/components/JsonLd";
 import { RelatedMakerTools } from "@/components/RelatedMakerTools";
+import { MonetizationCta } from "@/components/MonetizationCta";
 
 interface AnswerDetailProps {
   params: Promise<{ slug: string }>;
@@ -358,6 +359,7 @@ export default async function AnswerDetailPage({ params }: AnswerDetailProps) {
       ) : null}
 
       <RelatedMakerTools slug={slug} />
+      <MonetizationCta />
     </div>
   );
 }

@@ -30,6 +30,7 @@ import {
   SponsoredBadge,
 } from "@/components/Badges";
 import { JsonLd } from "@/components/JsonLd";
+import { EcosystemLinks } from "@/components/EcosystemLinks";
 
 interface ToolPageProps {
   params: Promise<{ slug: string }>;
@@ -536,6 +537,8 @@ export default async function ToolDetailPage({ params }: ToolPageProps) {
           </div>
         </section>
       ) : null}
+
+      <EcosystemLinks />
     </div>
   );
 }

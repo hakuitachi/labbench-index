@@ -11,7 +11,9 @@ import { DEV_CODING_TOOLS } from "./tools/dev-coding";
 import { DEV_MCP_AGENTS_TOOLS } from "./tools/dev-mcp-agents";
 import { DEV_INFRA_AUTOMATION_TOOLS } from "./tools/dev-infra-automation";
 import { COMPARISONS as RAW_COMPARISONS } from "./comparisons";
+import { COMPARISONS_WAVE2 } from "./comparisons-wave2";
 import { ANSWERS as RAW_ANSWERS } from "./answers";
+import { ANSWERS_WAVE2 } from "./answers-wave2";
 
 export const TOOLS: ToolEntry[] = [
   ...STEM_LITERATURE_TOOLS,
@@ -22,8 +24,14 @@ export const TOOLS: ToolEntry[] = [
   ...DEV_INFRA_AUTOMATION_TOOLS,
 ];
 
-export const COMPARISONS: ComparisonPage[] = RAW_COMPARISONS;
-export const ANSWERS: AnswerPage[] = RAW_ANSWERS;
+export const COMPARISONS: ComparisonPage[] = [
+  ...RAW_COMPARISONS,
+  ...COMPARISONS_WAVE2,
+];
+export const ANSWERS: AnswerPage[] = [
+  ...RAW_ANSWERS,
+  ...ANSWERS_WAVE2,
+];
 
 export const ALL_CATEGORIES: Category[] = [
   "Literature Search & Synthesis",

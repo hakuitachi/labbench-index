@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Mail, FileText, Map } from "lucide-react";
 import { SITE } from "@/config/site";
 import { ANSWERS, COMPARISONS, TOOLS } from "@/data";
+import { EcosystemLinks } from "@/components/EcosystemLinks";
 
 export function Footer() {
   const topComparisons = COMPARISONS.slice(0, 5);
@@ -184,7 +185,9 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col items-start justify-between gap-3 border-t border-surface-200 pt-6 text-xs text-ink-500 sm:flex-row sm:items-center">
+        <EcosystemLinks compact />
+
+        <div className="mt-8 flex flex-col items-start justify-between gap-3 border-t border-surface-200 pt-6 text-xs text-ink-500 sm:flex-row sm:items-center">
           <p>
             © {new Date().getFullYear()} {SITE.name}. Specs independently
             verified{" "}
