@@ -1,6 +1,7 @@
 import type { ComparisonPage } from "@/types/directory";
+import { COMPARISONS_WAVE3B } from "./comparisons-wave3b";
 
-export const COMPARISONS: ComparisonPage[] = [
+const BASE_COMPARISONS: ComparisonPage[] = [
   {
     slug: "elicit-vs-consensus",
     title: "Elicit vs Consensus: Which AI Literature Review Tool Is Better for STEM?",
@@ -1561,4 +1562,9 @@ export const COMPARISONS: ComparisonPage[] = [
     ],
     lastVerified: "2026-12-26",
   },
+];
+
+export const COMPARISONS: ComparisonPage[] = [
+  ...BASE_COMPARISONS,
+  ...COMPARISONS_WAVE3B,
 ];

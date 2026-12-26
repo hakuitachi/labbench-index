@@ -1,6 +1,7 @@
 import type { AnswerPage } from "@/types/directory";
+import { ANSWERS_WAVE3B } from "./answers-wave3b";
 
-export const ANSWERS: AnswerPage[] = [
+const BASE_ANSWERS: AnswerPage[] = [
   {
     slug: "best-ai-tools-for-latex-academic-papers-with-citation-verification",
     question: "What Are the Best AI Tools for LaTeX Academic Papers with Citation Verification?",
@@ -1738,3 +1739,5 @@ export const ANSWERS: AnswerPage[] = [
     lastVerified: "2026-12-26",
   },
 ];
+
+export const ANSWERS: AnswerPage[] = [...BASE_ANSWERS, ...ANSWERS_WAVE3B];

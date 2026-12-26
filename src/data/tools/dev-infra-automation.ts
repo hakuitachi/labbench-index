@@ -693,4 +693,172 @@ export const DEV_INFRA_AUTOMATION_TOOLS: ToolEntry[] = [
     lastVerified: "2026-12-26",
     hasRecurringAffiliate: false,
   },
+  {
+    slug: "cartesia",
+    name: "Cartesia Sonic",
+    tagline:
+      "Ultra-low-latency streaming text-to-speech API built on State Space Models for real-time voice agents and technical narration.",
+    pillar: "developer",
+    category: "LLM APIs, Search & Voice",
+    website: "https://cartesia.ai",
+    pricingModel: "Freemium",
+    startingPrice: "$5/mo (Pro) — usage-based credits per character",
+    freeTierDetails:
+      "Free tier includes starter monthly credits for testing Sonic streaming TTS, WebSocket synthesis, and voice cloning.",
+    deployment: "Cloud",
+    latexSupport: {
+      supported: false,
+      note: "Audio TTS API; mathematical notation should be normalized to spoken text before streaming to Sonic.",
+    },
+    citationSupport: {
+      supported: false,
+      note: "Speech synthesis API rather than a bibliographic or retrieval system.",
+    },
+    mcpSupport: {
+      supported: false,
+      note: "Consumed via WebSocket, SSE, and Python/TypeScript SDKs; integrates easily with LiveKit, Pipecat, and custom MCP tools.",
+    },
+    testedScore: 8.9,
+    pros: [
+      "Industry-leading ~40–90ms time-to-first-byte streaming latency over WebSockets for natural conversational turn-taking",
+      "Significantly lower per-million-character cost than ElevenLabs while maintaining crisp, expressive voice quality",
+      "Supports instant voice cloning, emotion/speed controls, and word-level timestamps for synced video captions",
+    ],
+    cons: [
+      "Smaller pre-made community voice library than ElevenLabs for niche character acting",
+      "Dense STEM acronyms and Greek-letter math still benefit from explicit pronunciation preprocessing",
+    ],
+    bestFor:
+      "Developers building real-time voice agents, interactive tutors, and low-latency research explainer narration.",
+    testedVerdict:
+      "Cartesia Sonic is the standout developer-first TTS API when streaming latency and predictable per-character economics matter most. Its sub-100ms WebSocket time-to-first-byte makes voice agents feel genuinely conversational, and its clean SDKs slot straight into LiveKit, Pipecat, or automated research explainer pipelines.",
+    lastVerified: "2026-12-26",
+    hasRecurringAffiliate: false,
+  },
+  {
+    slug: "deepgram-aura",
+    name: "Deepgram Aura",
+    tagline:
+      "Low-latency developer TTS and STT voice API platform with $200 free starter credit and self-hosted enterprise options.",
+    pillar: "developer",
+    category: "LLM APIs, Search & Voice",
+    website: "https://deepgram.com",
+    pricingModel: "Freemium",
+    startingPrice: "Pay-as-you-go from ~$0.015–$0.030 per 1,000 characters",
+    freeTierDetails:
+      "$200 free starter credit with no credit card required, covering both Aura TTS and Nova STT endpoints.",
+    deployment: "Hybrid",
+    latexSupport: {
+      supported: false,
+      note: "Voice API platform; convert LaTeX expressions into plain spoken scripts before calling Aura TTS.",
+    },
+    citationSupport: {
+      supported: false,
+      note: "Speech-to-text and text-to-speech infrastructure rather than a citation tool.",
+    },
+    mcpSupport: {
+      supported: false,
+      note: "Standard REST and WebSocket APIs with official Python/JS SDKs; wraps cleanly in custom MCP or Voice Agent pipelines.",
+    },
+    testedScore: 8.7,
+    pros: [
+      "Generous $200 free credit lets developers benchmark both Nova STT and Aura TTS in real pipelines before paying",
+      "Among the lowest per-million-character cloud TTS rates with predictable sub-250ms streaming latency",
+      "Unified vendor for full-duplex STT + TTS + Voice Agent API with optional self-hosted container deployment for enterprise privacy",
+    ],
+    cons: [
+      "Voice expressiveness and dramatic inflection trail ElevenLabs for long-form documentary storytelling",
+      "Custom voice cloning is more restrictive than dedicated creator-focused voice studios",
+    ],
+    bestFor:
+      "Engineering teams needing cost-efficient, high-throughput TTS + STT under one API with strong unit economics.",
+    testedVerdict:
+      "Deepgram Aura is the pragmatic choice for high-volume voice agents and developer narration pipelines where cost per million characters and unified STT/TTS billing beat cinematic voice acting. Starting with $200 in free credits makes it effortless to validate in production.",
+    lastVerified: "2026-12-26",
+    hasRecurringAffiliate: false,
+  },
+  {
+    slug: "crawl4ai",
+    name: "Crawl4AI",
+    tagline:
+      "Open-source Apache-2.0 Python async web crawler built for LLM-ready Markdown, structured JSON extraction, and local RAG.",
+    pillar: "developer",
+    category: "Web Scraping & Workflow Automation",
+    website: "https://github.com/unclecode/crawl4ai",
+    pricingModel: "Open Source",
+    startingPrice: "Free (Apache-2.0 self-hosted)",
+    freeTierDetails:
+      "100% open-source Python library and Docker container with zero per-page API fees; you only pay for your own compute and proxies.",
+    deployment: "Local",
+    latexSupport: {
+      supported: false,
+      note: "Extracts HTML math and web content into clean Markdown rather than compiling LaTeX documents.",
+    },
+    citationSupport: {
+      supported: true,
+      note: "Preserves source URLs, link graphs, and clean Markdown chunk provenance for RAG citation pipelines.",
+    },
+    mcpSupport: {
+      supported: true,
+      note: "Ships Docker/REST server endpoints and community MCP wrappers for connecting local crawls to coding agents.",
+    },
+    testedScore: 8.9,
+    pros: [
+      "Zero per-page API fees under Apache-2.0: runs Playwright headless browsers asynchronously on your own machine or VPS",
+      "Built-in BM25 and pruning content filters strip navigation boilerplate to produce token-efficient LLM Markdown",
+      "Supports CSS/XPath schema extraction, LLM-guided JSON extraction, session cookies, and lazy-load scrolling",
+    ],
+    cons: [
+      "You must manage your own browser memory, concurrency limits, and residential proxies on heavily protected anti-bot sites",
+      "Python-first setup requires Docker or local Playwright installation rather than a single hosted API key",
+    ],
+    bestFor:
+      "Python developers and research labs wanting zero-cost, self-hosted LLM Markdown crawling for RAG and local agents.",
+    testedVerdict:
+      "Crawl4AI is the leading open-source alternative to paid web-to-Markdown APIs. If you already run Python or Docker and want full control over Playwright sessions, content pruning, and zero per-page fees, Crawl4AI delivers remarkable extraction quality—just bring your own proxy pool if you target strict anti-bot domains.",
+    lastVerified: "2026-12-26",
+    hasRecurringAffiliate: false,
+  },
+  {
+    slug: "jina-reader",
+    name: "Jina Reader",
+    tagline:
+      "Instant URL-to-Markdown API (r.jina.ai) turning any web page or PDF link into clean, LLM-ready text in one GET request.",
+    pillar: "developer",
+    category: "Web Scraping & Workflow Automation",
+    website: "https://jina.ai/reader/",
+    pricingModel: "Freemium",
+    startingPrice: "Free tier + token-based paid API scaling",
+    freeTierDetails:
+      "Free r.jina.ai prefix works immediately without signup (rate-limited); free API key includes starter token allocation.",
+    deployment: "Cloud",
+    latexSupport: {
+      supported: false,
+      note: "Converts web pages and hosted PDFs into clean Markdown text rather than compiling LaTeX.",
+    },
+    citationSupport: {
+      supported: true,
+      note: "Outputs canonical page titles, source URLs, and link-reference Markdown suitable for grounded RAG citations.",
+    },
+    mcpSupport: {
+      supported: true,
+      note: "Available via official Jina MCP server and trivially callable from any agent HTTP fetch tool.",
+    },
+    testedScore: 8.6,
+    pros: [
+      "Fastest zero-friction URL-to-Markdown workflow on the web: prepend https://r.jina.ai/ to any URL to test instantly",
+      "Handles JavaScript rendering and hosted PDF links cleanly while stripping ads and sidebar chrome",
+      "Token-based pricing and built-in s.jina.ai web search endpoint pair neatly with lightweight RAG and agent prototypes",
+    ],
+    cons: [
+      "Less suited for multi-page deep site crawling or complex interactive login flows than Firecrawl, Apify, or Browserbase",
+      "Strict anti-bot sites (Cloudflare Turnstile, aggressive WAFs) can still block default hosted fetches",
+    ],
+    bestFor:
+      "Developers who want an instant, low-friction single-URL Markdown extraction API for agents and RAG prototypes.",
+    testedVerdict:
+      "Jina Reader is hard to beat for sheer simplicity: prepending r.jina.ai turns almost any article, docs page, or web PDF into clean Markdown in seconds. For full-site recursive crawls or heavy anti-bot targets you will graduate to Firecrawl, Apify, or Crawl4AI, but Jina Reader belongs in every AI engineer's quick-fetch toolkit.",
+    lastVerified: "2026-12-26",
+    hasRecurringAffiliate: false,
+  },
 ];

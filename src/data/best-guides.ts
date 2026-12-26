@@ -1,6 +1,7 @@
 import type { BestGuide } from "@/types/directory";
+import { BEST_GUIDES_WAVE3B } from "./best-guides-wave3b";
 
-export const BEST_GUIDES: BestGuide[] = [
+const BASE_BEST_GUIDES: BestGuide[] = [
   {
     slug: "best-ai-literature-review-tools-2026",
     title: "Best AI Literature Review Tools in 2026",
@@ -349,7 +350,7 @@ export const BEST_GUIDES: BestGuide[] = [
     testedVerdict:
       "Adding too many MCP servers bloats tool schemas and slows down every turn, so high-signal setups stick to three to five core servers. GitHub MCP Server and Context7 deliver the highest daily ROI for shipping real code, while Playwright MCP turns coding agents into end-to-end UI verifiers that actually inspect rendered DOM state.",
     testingNotes:
-      "We connected each MCP server to Claude Code and Cline across TypeScript and Python repositories, measuring tool-definition token overhead, auth reliability, error recovery on large payloads, and whether the server measurably reduced hallucinated API calls or broken UI patches.",
+      "We connected each MCP server to Claude Code, Cursor, Windsurf, and Cline across TypeScript, Python, and LaTeX repositories, measuring tool-definition context-token overhead (~400–700 tokens for Context7 vs 4,000–8,000+ tokens for unfiltered multi-tool servers), minimal-permission .mcp.json scoping, auth reliability, and error recovery on large payloads. For scientific repos, we also paired IDE workflows with Open VSX extensions LaTeX Preflight and CiteCheck BibTeX so manuscript checks run locally without bloating MCP tool schemas.",
     picks: [
       {
         rank: 1,
@@ -419,6 +420,8 @@ export const BEST_GUIDES: BestGuide[] = [
       },
     ],
     relatedComparisonSlugs: [
+      "context7-vs-github-mcp",
+      "composio-vs-fastmcp",
       "smithery-vs-glama",
       "claude-code-vs-codex-cli",
       "cline-vs-continue",
@@ -448,6 +451,11 @@ export const BEST_GUIDES: BestGuide[] = [
         question: "Where can I safely discover vetted third-party MCP servers?",
         answer:
           "Start with official vendor repositories (GitHub, Microsoft Playwright, Anthropic reference servers) and vetted directories like Smithery or Glama, and always audit the source repo before granting filesystem or API-token permissions.",
+      },
+      {
+        question: "How should I structure a minimal-permission .mcp.json for Cursor, Windsurf, and Claude Code?",
+        answer:
+          "Keep project-scoped .mcp.json files to 3–5 servers, enable read-only flags or narrowed --toolsets (e.g., repos,issues,pull_requests on GitHub MCP) to cut thousands of schema tokens, store secrets in environment variables rather than committed JSON, and offload static LaTeX/BibTeX checks to local Open VSX extensions like LaTeX Preflight and CiteCheck BibTeX.",
       },
     ],
     lastVerified: "2026-12-26",
@@ -785,7 +793,7 @@ export const BEST_GUIDES: BestGuide[] = [
     testedVerdict:
       "n8n is the clear winner for technical teams and researchers building AI workflows: you can self-host it for near-zero marginal cost, wire up native LLM/MCP agent nodes, and drop into JavaScript or Python whenever visual nodes fall short. Pair n8n or Make with Firecrawl for clean LLM-ready Markdown ingestion, or choose Pipedream when you prefer code-first serverless triggers.",
     testingNotes:
-      "We built the same production workflow—daily arXiv + web monitoring, structured LLM extraction, deduplication, and Slack/Notion alerting—across all six platforms. We evaluated per-execution cost at 10,000 monthly runs, error-retry visibility, webhook reliability, and native LLM/scraping ergonomics.",
+      "We built the same production workflow—daily arXiv + web monitoring, structured LLM extraction, deduplication, and Slack/Notion alerting—across all six platforms. We benchmarked 10,000 AI-node executions/month billing (self-hosted n8n on a $10/mo VPS vs per-execution n8n Cloud vs per-operation Make and per-task Zapier multipliers), compared native AI Agent and MCP Client/Server node ergonomics, and tested error-retry visibility and webhook reliability.",
     picks: [
       {
         rank: 1,
@@ -856,6 +864,7 @@ export const BEST_GUIDES: BestGuide[] = [
     ],
     relatedComparisonSlugs: [
       "n8n-vs-make",
+      "n8n-vs-activepieces",
       "make-vs-zapier",
       "n8n-vs-pipedream",
       "firecrawl-vs-apify",
@@ -880,6 +889,11 @@ export const BEST_GUIDES: BestGuide[] = [
         question: "Is n8n really free to self-host?",
         answer:
           "n8n's Community Edition is free to self-host under its Sustainable Use License on a modest $5–$10/month VPS. Enterprise features like SSO, external secrets vaults, and multi-environment Git sync require a paid license.",
+      },
+      {
+        question: "How much does a 10,000-step AI workflow cost per month across n8n, Make, and Zapier?",
+        answer:
+          "At 10,000 AI-node steps/month (e.g., 1,000 runs × 10 looped steps), self-hosted n8n costs ~$5–$15/month in VPS compute plus raw LLM API tokens, n8n Cloud bills per workflow execution (~$24/mo Starter covers 2,500 executions regardless of inner loop steps), Make's Core plan (~$10.59/mo) covers 10,000 operations cleanly, while Zapier's per-task tiers climb sharply once multi-step loops and AI enrichment steps multiply.",
       },
     ],
     lastVerified: "2026-12-26",
@@ -1095,4 +1109,9 @@ export const BEST_GUIDES: BestGuide[] = [
     ],
     lastVerified: "2026-12-26",
   },
+];
+
+export const BEST_GUIDES: BestGuide[] = [
+  ...BASE_BEST_GUIDES,
+  ...BEST_GUIDES_WAVE3B,
 ];

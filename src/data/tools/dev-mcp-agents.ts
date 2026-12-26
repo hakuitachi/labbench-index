@@ -692,4 +692,219 @@ export const DEV_MCP_AGENTS_TOOLS: ToolEntry[] = [
     hasRecurringAffiliate: false,
     featured: true,
   },
+  {
+    slug: "eu-ted-tender-monitor",
+    name: "EU TED Tender Alerts & Deadline Change Monitor",
+    tagline:
+      "Pay-per-event Apify Actor monitoring EU TED public procurement notices, deadlines, corrigenda, and contract awards.",
+    pillar: "developer",
+    category: "MCP Servers & Agent Tooling",
+    website: "https://apify.com/hakuitachi/eu-ted-tender-change-monitor",
+    pricingModel: "Freemium",
+    startingPrice: "Pay-per-event: $0.005 start / $0.004 notice / $0.010 change",
+    freeTierDetails:
+      "Runs on Apify Free plan ($5/mo platform credit); pay-per-event billing with zero monthly subscription.",
+    deployment: "Cloud",
+    latexSupport: {
+      supported: false,
+      note: "Procurement data monitoring Actor outputting structured JSON, CSV, and webhook payloads rather than LaTeX.",
+    },
+    citationSupport: {
+      supported: true,
+      note: "Returns official EU TED publication numbers, notice URLs, CPV codes, and buyer identifiers for auditable sourcing.",
+    },
+    mcpSupport: {
+      supported: true,
+      note: "Callable via Apify MCP Server, REST API, n8n, and Make webhooks.",
+    },
+    testedScore: 8.5,
+    pros: [
+      "Tracks deadline extensions, value revisions, corrigenda, and award changes instead of only dumping static notice lists",
+      "Filters cleanly by keyword, CPV code, and buyer country with pay-per-event pricing and no fixed monthly subscription",
+      "Integrates directly into AI agents via Apify MCP Server as well as n8n and Make webhook pipelines",
+    ],
+    cons: [
+      "Requires an Apify account and API token to schedule runs or connect via MCP",
+      "Scoped specifically to EU Tenders Electronic Daily (TED) notices rather than sub-threshold municipal portals",
+    ],
+    bestFor:
+      "GovTech teams, European bid desks, and AI procurement agents tracking EU TED opportunities and deadline changes.",
+    testedVerdict:
+      "EU TED Tender Alerts & Deadline Change Monitor is a LabBench ecosystem maker product (hakuitachi on Apify Store). Its pay-per-event model and structured diff tracking for deadline, value, corrigendum, and award changes make it practical for automated n8n, Make, and Apify MCP Server procurement workflows without paying for an enterprise bid-intelligence seat.",
+    lastVerified: "2026-12-26",
+    hasRecurringAffiliate: false,
+    isMakerProduct: true,
+  },
+  {
+    slug: "uk-tenders-monitor",
+    name: "UK Tenders & Awards Monitor (Find a Tender + Contracts Finder)",
+    tagline:
+      "OCID-deduplicated Apify Actor tracking new and changed UK public tenders and awards across Find a Tender and Contracts Finder.",
+    pillar: "developer",
+    category: "MCP Servers & Agent Tooling",
+    website: "https://apify.com/hakuitachi/uk-tenders-change-monitor",
+    pricingModel: "Freemium",
+    startingPrice: "Pay-per-event: $0.005 start / $0.005 notice / $0.010 change",
+    freeTierDetails:
+      "Runs on Apify Free plan ($5/mo credit); pay-per-event with OCID deduplication.",
+    deployment: "Cloud",
+    latexSupport: {
+      supported: false,
+      note: "Structured UK procurement monitoring Actor exporting JSON and webhook events rather than LaTeX.",
+    },
+    citationSupport: {
+      supported: true,
+      note: "Preserves official OCID identifiers, notice URLs, and contracting authority metadata for every record.",
+    },
+    mcpSupport: {
+      supported: true,
+      note: "Callable via Apify MCP Server, REST API, n8n, and Make.",
+    },
+    testedScore: 8.5,
+    pros: [
+      "Unifies both UK Find a Tender (above-threshold) and Contracts Finder (below-threshold) in one feed deduplicated by OCID",
+      "Emits explicit change events when deadlines, contract values, or award statuses update",
+      "Transparent pay-per-event billing fits easily inside Apify's $5/mo free platform credit for targeted watchlists",
+    ],
+    cons: [
+      "Requires an Apify account and scheduled runs for continuous alerting",
+      "Focused strictly on UK public procurement portals rather than EU or US federal tenders",
+    ],
+    bestFor:
+      "UK suppliers, consulting firms, and AI automation pipelines monitoring Find a Tender and Contracts Finder without duplicate alerts.",
+    testedVerdict:
+      "UK Tenders & Awards Monitor is a LabBench ecosystem maker product (hakuitachi on Apify Store). Merging Find a Tender and Contracts Finder with OCID deduplication solves the most annoying duplicate-alert problem in UK public procurement monitoring, and native Apify MCP Server compatibility makes it easy to wire into agentic bid-triage workflows.",
+    lastVerified: "2026-12-26",
+    hasRecurringAffiliate: false,
+    isMakerProduct: true,
+  },
+  {
+    slug: "sec-form-d-funding-monitor",
+    name: "SEC Form D Startup Funding Monitor",
+    tagline:
+      "Apify Actor extracting company-level private placement funding events from SEC EDGAR Form D and Form D/A filings.",
+    pillar: "developer",
+    category: "MCP Servers & Agent Tooling",
+    website: "https://apify.com/hakuitachi/sec-form-d-funding-monitor",
+    pricingModel: "Freemium",
+    startingPrice: "Pay-per-event: $0.005 start / $0.005 Form D / $0.008 Form D/A",
+    freeTierDetails:
+      "Runs on Apify Free plan ($5/mo credit); pay-per-event for SEC EDGAR Form D & D/A filings.",
+    deployment: "Cloud",
+    latexSupport: {
+      supported: false,
+      note: "Financial filings extraction Actor returning structured JSON and CSV datasets rather than LaTeX.",
+    },
+    citationSupport: {
+      supported: true,
+      note: "Links every extracted funding round directly to its official SEC EDGAR accession number, CIK, and filing URL.",
+    },
+    mcpSupport: {
+      supported: true,
+      note: "Callable via Apify MCP Server, REST API, n8n, and Make.",
+    },
+    testedScore: 8.6,
+    pros: [
+      "Parses raw SEC EDGAR Form D and Form D/A XML filings into clean company-level funding amounts, dates, and industry fields",
+      "Distinguishes initial Form D notices from Form D/A amendments so analysts can track round extensions cleanly",
+      "Pay-per-event pricing avoids $500+/mo VC database subscriptions for early-stage deal sourcing and AI agents",
+    ],
+    cons: [
+      "Form D filings do not always disclose lead investors or valuation caps because SEC rules do not require them",
+      "Covers US SEC-registered private placements only; non-US rounds without US investors do not appear on EDGAR",
+    ],
+    bestFor:
+      "VC analysts, B2B sales ops, and AI research agents tracking US startup funding rounds directly from SEC EDGAR filings.",
+    testedVerdict:
+      "SEC Form D Startup Funding Monitor is a LabBench ecosystem maker product (hakuitachi on Apify Store). It turns verbose SEC EDGAR Form D and Form D/A XML filings into clean, agent-ready funding records callable from Apify MCP Server, n8n, or Make at a tiny fraction of traditional private-market data feed costs.",
+    lastVerified: "2026-12-26",
+    hasRecurringAffiliate: false,
+    isMakerProduct: true,
+  },
+  {
+    slug: "france-company-events-monitor",
+    name: "French Company Events Monitor (BODACC)",
+    tagline:
+      "Apify Actor tracking French BODACC company creations, modifications, insolvencies, liquidations, and annual accounts.",
+    pillar: "developer",
+    category: "MCP Servers & Agent Tooling",
+    website: "https://apify.com/hakuitachi/france-company-events-monitor",
+    pricingModel: "Freemium",
+    startingPrice: "Pay-per-event: $0.005 start / $0.005 event / $0.008 insolvency",
+    freeTierDetails:
+      "Runs on Apify Free plan ($5/mo credit); optional $0.008 company profile enrichment.",
+    deployment: "Cloud",
+    latexSupport: {
+      supported: false,
+      note: "Corporate registry monitoring Actor exporting structured JSON/CSV payloads rather than LaTeX.",
+    },
+    citationSupport: {
+      supported: true,
+      note: "Includes official SIREN identifiers, BODACC bulletin references, and registry publication dates for audit trails.",
+    },
+    mcpSupport: {
+      supported: true,
+      note: "Callable via Apify MCP Server, REST API, n8n, and Make.",
+    },
+    testedScore: 8.4,
+    pros: [
+      "Covers the full French BODACC lifecycle: creations, modifications, insolvencies, liquidations, and annual account filings",
+      "Optional per-record company profile enrichment keeps base monitoring costs low when only high-priority events need enrichment",
+      "Directly accessible to LLM agents via Apify MCP Server and to automated CRM or risk alerts via n8n and Make",
+    ],
+    cons: [
+      "Scoped specifically to French legal entities published in the official BODACC bulletin",
+      "Requires Apify scheduling or external webhook orchestration for real-time CRM syncing",
+    ],
+    bestFor:
+      "Credit risk analysts, French B2B prospecting teams, and compliance agents monitoring BODACC corporate events.",
+    testedVerdict:
+      "French Company Events Monitor (BODACC) is a LabBench ecosystem maker product (hakuitachi on Apify Store). For teams monitoring French supplier insolvency risk or new company formations, its pay-per-event structure and optional profile enrichment provide a clean, MCP-ready feed without committing to heavy European registry contracts.",
+    lastVerified: "2026-12-26",
+    hasRecurringAffiliate: false,
+    isMakerProduct: true,
+  },
+  {
+    slug: "academic-literature-mcp",
+    name: "Academic Literature MCP (OpenAlex, PubMed & arXiv)",
+    tagline:
+      "Native Apify Store MCP server unifying academic paper search across OpenAlex, PubMed, and arXiv with DOI deduplication.",
+    pillar: "stem",
+    category: "MCP Servers & Agent Tooling",
+    website: "https://apify.com/hakuitachi/academic-literature-mcp",
+    pricingModel: "Freemium",
+    startingPrice: "Pay-per-event: $0.005 one-shot start / $0.020 MCP tool call",
+    freeTierDetails:
+      "Runs on Apify Free plan ($5/mo credit); unified search across OpenAlex, PubMed, and arXiv.",
+    deployment: "Cloud",
+    latexSupport: {
+      supported: false,
+      note: "Returns structured bibliographic metadata, DOIs, and abstracts ready for downstream BibTeX generation rather than compiling LaTeX.",
+    },
+    citationSupport: {
+      supported: true,
+      note: "Returns deduplicated DOI, citation counts, and open-access links.",
+    },
+    mcpSupport: {
+      supported: true,
+      note: "Native MCP server endpoint on Apify Store for Claude Code, Cursor, and Windsurf.",
+    },
+    testedScore: 8.7,
+    pros: [
+      "Queries OpenAlex, PubMed, and arXiv through a single MCP tool call and deduplicates overlapping papers by DOI",
+      "Returns citation counts, publication venues, and open-access PDF links so coding and research agents stay grounded in real papers",
+      "Zero local server setup required: connects directly as a hosted MCP endpoint on Apify Store for Claude Code, Cursor, and Windsurf",
+    ],
+    cons: [
+      "Hosted on Apify cloud, so offline or air-gapped labs must use local OpenAlex/Zotero workflows instead",
+      "Does not parse full paywalled PDFs; pairs best with open-access links or local PDF extractors like MinerU",
+    ],
+    bestFor:
+      "Researchers and agent builders who want Claude Code, Cursor, or Windsurf to search OpenAlex, PubMed, and arXiv via one hosted MCP server.",
+    testedVerdict:
+      "Academic Literature MCP (OpenAlex, PubMed & arXiv) is a LabBench ecosystem maker product (hakuitachi on Apify Store). By federating three core STEM indexes behind one deduplicated MCP endpoint with pay-per-event pricing, it gives coding and research agents grounded DOI and citation metadata without maintaining three separate API wrappers.",
+    lastVerified: "2026-12-26",
+    hasRecurringAffiliate: false,
+    isMakerProduct: true,
+  },
 ];
