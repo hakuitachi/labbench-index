@@ -74,7 +74,7 @@ type OfferId = "firecrawl" | "gptzero" | MakerPaidProductSlug;
 const OFFERS_BY_PAGE: Record<string, OfferId[]> = {
   // Best-of guides
   "best:best-latex-editors-and-overleaf-alternatives-2026": ["booktabs-studio"],
-  "best:best-ai-citation-and-retraction-checkers-2026": ["citeguard", "gptzero"],
+  "best:best-ai-citation-and-retraction-checkers-2026": ["citeguard"],
   "best:best-pdf-to-latex-and-math-ocr-tools-2026": ["texclip"],
   "best:best-reference-managers-for-phd-and-ieee-2026": ["citeguard"],
   "best:best-ai-workflow-automation-tools-2026": ["firecrawl"],
@@ -136,7 +136,7 @@ const OFFERS_BY_PAGE: Record<string, OfferId[]> = {
     ["firecrawl"],
   "answers:best-ai-coding-agents-for-scientific-python-and-latex-2026": [
     "worktree-workbench",
-    "sheet-bench",
+    "booktabs-studio",
   ],
   "answers:best-ai-grant-writing-and-academic-editing-tools-2026": [
     "complete-academic-publishing-bundle",
@@ -151,7 +151,7 @@ const OFFERS_BY_PAGE: Record<string, OfferId[]> = {
 
   // Comparisons
   "compare:originality-ai-vs-gptzero": ["gptzero"],
-  "compare:turnitin-vs-ithenticate": ["gptzero"],
+  "compare:turnitin-vs-ithenticate": ["citeguard"],
   "compare:firecrawl-vs-apify": ["firecrawl"],
   "compare:firecrawl-vs-tavily": ["firecrawl"],
   "compare:citeguard-vs-citecheck-bibtex": ["citeguard"],

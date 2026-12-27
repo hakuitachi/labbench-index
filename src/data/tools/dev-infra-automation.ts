@@ -87,8 +87,9 @@ export const DEV_INFRA_AUTOMATION_TOOLS: ToolEntry[] = [
     category: "Web Scraping & Workflow Automation",
     website: "https://www.firecrawl.dev",
     pricingModel: "Freemium",
-    startingPrice: "$16/mo (Hobby)",
-    freeTierDetails: "Free tier provides 500 one-time credits for scraping, crawling, and structured extraction.",
+    startingPrice: "$19/mo Hobby, or $16/mo billed annually",
+    freeTierDetails:
+      "Official pricing (effective 2026-12-21) lists 1,000 free credits per month, about 1,000 scraped pages, with 2 concurrent requests and no card required. See https://www.firecrawl.dev/pricing.",
     deployment: "Hybrid",
     latexSupport: {
       supported: false,

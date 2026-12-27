@@ -186,6 +186,13 @@ export default function BestGuidesIndexPage() {
             dateModified={dates.dateModified}
           />
         </div>
+        <p className="mt-3 text-sm leading-relaxed text-ink-700">
+          Prefer an interactive shortlist? Open the{" "}
+          <Link href="/stack-finder" className="font-medium text-indigo-600 hover:underline">
+            AI Research &amp; Dev Stack Finder
+          </Link>{" "}
+          to match a workflow, budget, and local-privacy constraint to verified tools.
+        </p>
       </header>
 
       {renderSection(

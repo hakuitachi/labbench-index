@@ -17,6 +17,11 @@ import { MonetizationCta } from "@/components/MonetizationCta";
 import { ConversionOffer } from "@/components/ConversionOffer";
 import { getConversionOffers } from "@/lib/conversion-offers";
 import { withDefaultSocialImage } from "@/lib/seo";
+import { RelatedReading } from "@/components/RelatedReading";
+import {
+  getAnswersForComparison,
+  getBestGuidesForComparison,
+} from "@/lib/related-links";
 
 interface CompareDetailProps {
   params: Promise<{ slug: string }>;
@@ -69,6 +74,8 @@ export default async function CompareDetailPage({
   const toolAName = toolA?.name ?? comparison.toolASlug;
   const toolBName = toolB?.name ?? comparison.toolBSlug;
   const conversionOffers = getConversionOffers("compare", comparison.slug);
+  const relatedGuides = getBestGuidesForComparison(comparison.slug, 2);
+  const relatedAnswers = getAnswersForComparison(comparison.slug, 2);
 
   const faqJsonLd = {
     "@context": "https://schema.org",
@@ -461,6 +468,24 @@ export default async function CompareDetailPage({
           </dl>
         </section>
       ) : null}
+
+      <RelatedReading
+        heading="Related guides and workflow answers"
+        items={[
+          ...relatedGuides.map((guide) => ({
+            href: `/best/${guide.slug}`,
+            kicker: "Best-of-2026 guide",
+            title: guide.title,
+            summary: guide.testedVerdict,
+          })),
+          ...relatedAnswers.map((answer) => ({
+            href: `/answers/${answer.slug}`,
+            kicker: `AEO answer · ${answer.topicTag}`,
+            title: answer.question,
+            summary: answer.directAnswer,
+          })),
+        ]}
+      />
 
       <RelatedMakerTools slug={slug} />
       <MonetizationCta />

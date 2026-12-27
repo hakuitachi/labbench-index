@@ -160,6 +160,17 @@ export default function AnswersIndexPage() {
             dateModified={dates.dateModified}
           />
         </div>
+        <p className="mt-3 text-sm leading-relaxed text-ink-700">
+          Need a ranked shortlist instead of a single answer? Browse the{" "}
+          <Link href="/best" className="font-medium text-indigo-600 hover:underline">
+            Best-of-2026 guides
+          </Link>{" "}
+          or build a stack in the{" "}
+          <Link href="/stack-finder" className="font-medium text-indigo-600 hover:underline">
+            Stack Finder
+          </Link>
+          .
+        </p>
       </header>
 
       {renderGroup(
