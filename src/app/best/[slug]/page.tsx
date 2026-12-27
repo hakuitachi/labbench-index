@@ -42,6 +42,7 @@ import { getConversionOffers } from "@/lib/conversion-offers";
 import { getContentDates } from "@/lib/content-dates";
 import { articleDatesJsonLd, withDefaultSocialImage } from "@/lib/seo";
 import { RelatedReading } from "@/components/RelatedReading";
+import { OperatorFreeTools } from "@/components/OperatorFreeTools";
 import { getRelatedBestGuides } from "@/lib/related-links";
 import type { AnswerPage, ComparisonPage } from "@/types/directory";
 
@@ -527,7 +528,8 @@ export default async function BestGuideDetailPage({
                       {tool?.isMakerProduct ? (
                         <FeaturedBadge label="Maker Product" />
                       ) : null}
-                      {tool?.hasRecurringAffiliate ? (
+                      {tool?.hasRecurringAffiliate ||
+                      outbound?.isAffiliateActive ? (
                         <SponsoredBadge label="Affiliate Eligible" />
                       ) : null}
                     </div>
@@ -816,6 +818,7 @@ export default async function BestGuideDetailPage({
         }))}
       />
 
+      <OperatorFreeTools pageKey={`best:${guide.slug}`} />
       <MonetizationCta />
     </div>
   );

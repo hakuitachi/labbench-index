@@ -18,6 +18,7 @@ import {
 } from "@/data";
 import { FeaturedSpotlight } from "@/components/FeaturedSpotlight";
 import { EcosystemLinks } from "@/components/EcosystemLinks";
+import { OperatorFreeTools } from "@/components/OperatorFreeTools";
 import { DirectoryExplorer } from "@/components/DirectoryExplorer";
 import { PillarBadge, ScoreBadge } from "@/components/Badges";
 
@@ -306,6 +307,7 @@ export default function HomePage() {
       </section>
 
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <OperatorFreeTools pageKey="home" />
         <EcosystemLinks />
       </div>
     </div>

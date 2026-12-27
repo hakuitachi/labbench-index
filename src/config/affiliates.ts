@@ -1,9 +1,11 @@
 /**
- * Internal mapping of verified active recurring AI SaaS affiliate programs
+ * Internal mapping of verified active AI SaaS affiliate programs
  * (official pages verified 2026-12-26).
  *
  * Rules:
- * - Only verified recurring programs with PayPal/Wise or major network payouts.
+ * - Prefer verified recurring programs with PayPal/Wise or major network payouts.
+ * - Paperpal is an approved non-recurring exception: 30% per sale, 60-day cookie,
+ *   PayPal and Payoneer.
  * - Strictly excludes discontinued programs (Cursor, Notion).
  * - Drop in approved referral URLs into `referralUrl` once partner applications are accepted.
  *   Until populated, outbound buttons route cleanly to the tool's official website.
@@ -124,6 +126,19 @@ export const VERIFIED_RECURRING_AFFILIATES: Record<string, AffiliateProgramMeta>
     payoutPlatform: "Tolt / Rewardful",
     payoutMethod: "PayPal",
     signupUrl: "https://wordvice.ai/affiliates",
+    referralUrl: "https://wordvice.ai/?ref=xiang",
+  },
+  paperpal: {
+    toolSlug: "paperpal",
+    programName: "Paperpal Affiliate Program",
+    commissionSummary: "30% per sale (non-recurring)",
+    recurringWindow: "Non-recurring; one commission per sale",
+    cookieWindow: "60 days",
+    payoutPlatform: "Direct",
+    payoutMethod: "PayPal and Payoneer",
+    signupUrl: "https://paperpal.com",
+    referralUrl:
+      "https://paperpal.com/?linkId=lp_726731&sourceId=paperpilotlab&tenantId=paperpal",
   },
   heygen: {
     toolSlug: "heygen",
@@ -146,4 +161,11 @@ export function getOutboundUrl(toolSlug: string, officialWebsite: string): {
     return { url: meta.referralUrl, isAffiliateActive: true };
   }
   return { url: officialWebsite, isAffiliateActive: false };
+}
+
+export function getActiveAffiliateDisclosure(toolSlug: string): string {
+  if (toolSlug === "paperpal") {
+    return `The outbound link below is a verified affiliate link (rel="sponsored"). LabBench Index may earn a non-recurring 30% commission per Paperpal sale, at no extra cost to you. Editorial scores remain independent.`;
+  }
+  return `The outbound link below is a verified affiliate link (rel="sponsored"). LabBench Index may earn a recurring commission if you subscribe, at no extra cost to you. Editorial scores remain independent.`;
 }
