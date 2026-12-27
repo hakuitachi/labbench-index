@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft, CheckCircle2, Mail } from "lucide-react";
 import { SITE } from "@/config/site";
+import { withDefaultSocialImage } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withDefaultSocialImage({
   title: "Submission Received — Next Steps",
   description:
     "Thank you for supporting LabBench Index. Send your tool URL, tagline, and Creem receipt to complete fast-track onboarding.",
@@ -11,7 +12,7 @@ export const metadata: Metadata = {
     index: false,
     follow: true,
   },
-};
+});
 
 export default function SubmitThanksPage() {
   const subject = encodeURIComponent(

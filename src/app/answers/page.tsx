@@ -4,8 +4,17 @@ import { ArrowRight, BookOpen } from "lucide-react";
 import { SITE } from "@/config/site";
 import { ANSWERS } from "@/data";
 import { PillarBadge } from "@/components/Badges";
+import { JsonLd } from "@/components/JsonLd";
+import { UpdatedDate } from "@/components/UpdatedDate";
+import { LISTING_DATES } from "@/lib/content-dates";
+import {
+  articleDatesJsonLd,
+  breadcrumbJsonLd,
+  collectionPageJsonLd,
+  withDefaultSocialImage,
+} from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withDefaultSocialImage({
   title: "AEO Scenario Answers — Direct STEM & Developer AI Guides",
   description:
     "Concise, evidence-backed 40–60 word direct answers and tested tool rubrics for STEM research writing, LaTeX, BibTeX, AI coding, and MCP workflow questions.",
@@ -18,11 +27,47 @@ export const metadata: Metadata = {
       "Concise, evidence-backed direct answers and tested tool rubrics for STEM research writing, LaTeX, citation verification, and MCP workflows.",
     url: `${SITE.url}/answers`,
   },
-};
+});
 
 export default function AnswersIndexPage() {
   const stemAnswers = ANSWERS.filter((a) => a.pillar === "stem");
   const devAnswers = ANSWERS.filter((a) => a.pillar === "developer");
+  const listedAnswers = [...stemAnswers, ...devAnswers];
+  const dates = LISTING_DATES.answers;
+  const collectionJsonLd = collectionPageJsonLd({
+    name: "AEO Workflow Answers",
+    description:
+      "Concise, evidence-backed direct answers and tested tool rubrics for STEM research writing, LaTeX, citation verification, and MCP workflows.",
+    url: `${SITE.url}/answers`,
+    items: listedAnswers.map((answer) => ({
+      name: answer.question,
+      url: `${SITE.url}/answers/${answer.slug}`,
+    })),
+  });
+  const crumbsJsonLd = breadcrumbJsonLd([
+    { name: "Home", url: SITE.url },
+    { name: "AEO Answers", url: `${SITE.url}/answers` },
+  ]);
+  const articleJsonLd = articleDatesJsonLd({
+    headline: "AEO Workflow Answers",
+    description:
+      "Concise, evidence-backed direct answers and tested tool rubrics for STEM research writing, LaTeX, citation verification, and MCP workflows.",
+    url: `${SITE.url}/answers`,
+    datePublished: dates.datePublished,
+    dateModified: dates.dateModified,
+  });
+  const itemListJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: "AEO Workflow Answers",
+    numberOfItems: listedAnswers.length,
+    itemListElement: listedAnswers.map((answer, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: answer.question,
+      url: `${SITE.url}/answers/${answer.slug}`,
+    })),
+  };
 
   const renderGroup = (
     id: string,
@@ -92,6 +137,10 @@ export default function AnswersIndexPage() {
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+      <JsonLd data={collectionJsonLd} />
+      <JsonLd data={itemListJsonLd} />
+      <JsonLd data={crumbsJsonLd} />
+      <JsonLd data={articleJsonLd} />
       <header className="max-w-3xl">
         <p className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold uppercase tracking-widest text-emerald-700">
           <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
@@ -105,6 +154,12 @@ export default function AnswersIndexPage() {
           hands-on tested tool matrix, real pricing/free-tier specs, and a
           reproducible selection rubric.
         </p>
+        <div className="mt-3">
+          <UpdatedDate
+            datePublished={dates.datePublished}
+            dateModified={dates.dateModified}
+          />
+        </div>
       </header>
 
       {renderGroup(

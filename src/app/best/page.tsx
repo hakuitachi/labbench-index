@@ -5,9 +5,18 @@ import { SITE } from "@/config/site";
 import { BEST_GUIDES, getToolBySlug } from "@/data";
 import { PillarBadge, ScoreBadge } from "@/components/Badges";
 import { MonetizationCta } from "@/components/MonetizationCta";
+import { UpdatedDate } from "@/components/UpdatedDate";
+import { JsonLd } from "@/components/JsonLd";
+import { LISTING_DATES } from "@/lib/content-dates";
+import {
+  articleDatesJsonLd,
+  breadcrumbJsonLd,
+  collectionPageJsonLd,
+  withDefaultSocialImage,
+} from "@/lib/seo";
 import type { BestGuide } from "@/types/directory";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withDefaultSocialImage({
   title: "Best-of-2026 Roundup Guides — Tested STEM & Developer AI Tools",
   description:
     "Hands-on ranked Best-of-2026 buyer's guides across STEM research writing, LaTeX, citation verification, AI coding agents, and MCP tooling — with live pricing, free tiers, and honest limitations.",
@@ -26,11 +35,35 @@ export const metadata: Metadata = {
     description:
       "Hands-on ranked Best-of-2026 guides for STEM researchers and AI developers.",
   },
-};
+});
 
 export default function BestGuidesIndexPage() {
   const stemGuides = BEST_GUIDES.filter((g) => g.pillar === "stem");
   const devGuides = BEST_GUIDES.filter((g) => g.pillar === "developer");
+  const listedGuides = [...stemGuides, ...devGuides];
+  const dates = LISTING_DATES.best;
+  const collectionJsonLd = collectionPageJsonLd({
+    name: "Best-of-2026 Roundup Guides",
+    description:
+      "Hands-on ranked Best-of-2026 guides for STEM researchers and AI developers.",
+    url: `${SITE.url}/best`,
+    items: listedGuides.map((guide) => ({
+      name: guide.title,
+      url: `${SITE.url}/best/${guide.slug}`,
+    })),
+  });
+  const crumbsJsonLd = breadcrumbJsonLd([
+    { name: "Home", url: SITE.url },
+    { name: "Best-of-2026 Guides", url: `${SITE.url}/best` },
+  ]);
+  const articleJsonLd = articleDatesJsonLd({
+    headline: "Best-of-2026 Roundup Guides",
+    description:
+      "Hands-on ranked Best-of-2026 guides for STEM researchers and AI developers.",
+    url: `${SITE.url}/best`,
+    datePublished: dates.datePublished,
+    dateModified: dates.dateModified,
+  });
 
   const renderSection = (
     id: string,
@@ -130,6 +163,9 @@ export default function BestGuidesIndexPage() {
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+      <JsonLd data={collectionJsonLd} />
+      <JsonLd data={crumbsJsonLd} />
+      <JsonLd data={articleJsonLd} />
       <header className="max-w-3xl">
         <p className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold uppercase tracking-widest text-emerald-700">
           <Trophy className="h-3.5 w-3.5" aria-hidden="true" />
@@ -144,6 +180,12 @@ export default function BestGuidesIndexPage() {
           local/cloud specs, and honest limitations directly from the LabBench
           Index database.
         </p>
+        <div className="mt-3">
+          <UpdatedDate
+            datePublished={dates.datePublished}
+            dateModified={dates.dateModified}
+          />
+        </div>
       </header>
 
       {renderSection(

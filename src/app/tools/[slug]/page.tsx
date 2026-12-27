@@ -32,6 +32,7 @@ import {
 import { JsonLd } from "@/components/JsonLd";
 import { EcosystemLinks } from "@/components/EcosystemLinks";
 import { EmbedBadgeBox } from "@/components/EmbedBadgeBox";
+import { withDefaultSocialImage } from "@/lib/seo";
 
 interface ToolPageProps {
   params: Promise<{ slug: string }>;
@@ -53,7 +54,7 @@ export async function generateMetadata({
   const title = `${tool.name} Review (${tool.testedScore.toFixed(1)}/10) — Pricing, Specs & Verdict`;
   const description = `${tool.tagline} Pricing: ${tool.pricingModel} (${tool.startingPrice}). Deployment: ${tool.deployment}. Verified LaTeX, citation, and MCP specs on LabBench Index.`;
 
-  return {
+  return withDefaultSocialImage({
     title,
     description,
     alternates: {
@@ -70,7 +71,7 @@ export async function generateMetadata({
       title,
       description,
     },
-  };
+  });
 }
 
 export default async function ToolDetailPage({ params }: ToolPageProps) {

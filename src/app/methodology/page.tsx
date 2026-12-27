@@ -8,8 +8,9 @@ import {
 } from "lucide-react";
 import { SITE } from "@/config/site";
 import { TOOLS } from "@/data";
+import { withDefaultSocialImage } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withDefaultSocialImage({
   title: "Editorial Methodology & FTC Disclosure — LabBench Index",
   description:
     "How LabBench Index evaluates STEM research writing, LaTeX, citation, developer AI, and MCP tools on a 1–10 scale, plus our FTC affiliate and sponsorship disclosure.",
@@ -22,7 +23,7 @@ export const metadata: Metadata = {
       "Transparent 5-dimension scoring rubric, verification cadence, and FTC affiliate & sponsorship disclosure.",
     url: `${SITE.url}/methodology`,
   },
-};
+});
 
 const RUBRIC_DIMENSIONS = [
   {

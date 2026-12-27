@@ -14,6 +14,9 @@ import {
 import { JsonLd } from "@/components/JsonLd";
 import { RelatedMakerTools } from "@/components/RelatedMakerTools";
 import { MonetizationCta } from "@/components/MonetizationCta";
+import { ConversionOffer } from "@/components/ConversionOffer";
+import { getConversionOffers } from "@/lib/conversion-offers";
+import { withDefaultSocialImage } from "@/lib/seo";
 
 interface CompareDetailProps {
   params: Promise<{ slug: string }>;
@@ -32,7 +35,7 @@ export async function generateMetadata({
     return { title: "Comparison Not Found" };
   }
 
-  return {
+  return withDefaultSocialImage({
     title: comparison.title,
     description: comparison.metaDescription,
     alternates: {
@@ -49,7 +52,7 @@ export async function generateMetadata({
       title: comparison.title,
       description: comparison.metaDescription,
     },
-  };
+  });
 }
 
 export default async function CompareDetailPage({
@@ -65,6 +68,7 @@ export default async function CompareDetailPage({
   const toolB = getToolBySlug(comparison.toolBSlug);
   const toolAName = toolA?.name ?? comparison.toolASlug;
   const toolBName = toolB?.name ?? comparison.toolBSlug;
+  const conversionOffers = getConversionOffers("compare", comparison.slug);
 
   const faqJsonLd = {
     "@context": "https://schema.org",
@@ -191,6 +195,8 @@ export default async function CompareDetailPage({
           </div>
         ) : null}
       </header>
+
+      <ConversionOffer offers={conversionOffers} />
 
       {/* Full Spec Comparison Table */}
       <section aria-labelledby="spec-table-heading" className="mt-10">

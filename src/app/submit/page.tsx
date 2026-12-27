@@ -16,8 +16,9 @@ import {
   SPONSORED_LINK_REL,
 } from "@/config/monetization";
 import { SponsoredBadge } from "@/components/Badges";
+import { withDefaultSocialImage } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withDefaultSocialImage({
   title: "Submit or Feature Your Tool — LabBench Index",
   description:
     "Submit a STEM research, LaTeX, developer AI, or MCP tool for free editorial review, or fast-track with a $49 Featured Listing or $99 30-day Homepage Sponsor slot.",
@@ -30,7 +31,7 @@ export const metadata: Metadata = {
       "Free standard submission, $49 Featured Listing (one-time), or $99 Homepage Sponsor (30-day spotlight) via Creem.",
     url: `${SITE.url}/submit`,
   },
-};
+});
 
 export default function SubmitPage() {
   const mailtoSubject = encodeURIComponent(

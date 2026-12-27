@@ -4,8 +4,14 @@ import { ArrowRight, Scale } from "lucide-react";
 import { SITE } from "@/config/site";
 import { COMPARISONS, getToolBySlug } from "@/data";
 import { PillarBadge, ScoreBadge } from "@/components/Badges";
+import { JsonLd } from "@/components/JsonLd";
+import {
+  breadcrumbJsonLd,
+  collectionPageJsonLd,
+  withDefaultSocialImage,
+} from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withDefaultSocialImage({
   title: "X vs Y Tool Comparisons — STEM & Developer AI Benchmarks",
   description:
     "Side-by-side specification comparisons of STEM research writing, LaTeX, citation, AI coding, and MCP tools — with pricing, free tiers, and workflow verdicts.",
@@ -18,11 +24,38 @@ export const metadata: Metadata = {
       "Side-by-side specification comparisons of STEM research writing, LaTeX, citation, AI coding, and MCP tools.",
     url: `${SITE.url}/compare`,
   },
-};
+});
 
 export default function CompareIndexPage() {
   const stemComparisons = COMPARISONS.filter((c) => c.pillar === "stem");
   const devComparisons = COMPARISONS.filter((c) => c.pillar === "developer");
+  const listedComparisons = [...stemComparisons, ...devComparisons];
+  const collectionJsonLd = collectionPageJsonLd({
+    name: "X vs Y Tool Comparisons",
+    description:
+      "Side-by-side specification comparisons of STEM research writing, LaTeX, citation, AI coding, and MCP tools.",
+    url: `${SITE.url}/compare`,
+    items: listedComparisons.map((comparison) => ({
+      name: comparison.title,
+      url: `${SITE.url}/compare/${comparison.slug}`,
+    })),
+  });
+  const crumbsJsonLd = breadcrumbJsonLd([
+    { name: "Home", url: SITE.url },
+    { name: "Comparisons", url: `${SITE.url}/compare` },
+  ]);
+  const itemListJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: "X vs Y Tool Comparisons",
+    numberOfItems: listedComparisons.length,
+    itemListElement: listedComparisons.map((comparison, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: comparison.title,
+      url: `${SITE.url}/compare/${comparison.slug}`,
+    })),
+  };
 
   const renderSection = (
     id: string,
@@ -118,6 +151,9 @@ export default function CompareIndexPage() {
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+      <JsonLd data={collectionJsonLd} />
+      <JsonLd data={itemListJsonLd} />
+      <JsonLd data={crumbsJsonLd} />
       <header className="max-w-3xl">
         <p className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold uppercase tracking-widest text-indigo-700">
           <Scale className="h-3.5 w-3.5" aria-hidden="true" />
