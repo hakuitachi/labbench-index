@@ -91,42 +91,42 @@ export const BEST_GUIDES_WAVE3B: BestGuide[] = [
     title: "Best Web Scraping APIs for AI Agents & RAG Pipelines in 2026",
     shortTitle: "Best Web Scraping APIs for AI Agents & RAG",
     metaDescription:
-      "2026 benchmark of web scraping APIs for AI agents and RAG: Firecrawl, Apify, Crawl4AI, Jina Reader, Browserbase, and Tavily compared on free tiers, JS rendering, anti-bot, and cost per 1k pages.",
+      "Choose a RAG scraping API by job: Tavily for URL discovery, Firecrawl for docs-to-Markdown, Apify for anti-bot Actors, Crawl4AI for self-hosting, and Jina Reader for one-off page reads.",
     pillar: "developer",
     categoryLabel: "Web Scraping & Workflow Automation",
     testedVerdict:
-      "Firecrawl is the fastest default for turning JavaScript-rendered documentation and target URLs into clean RAG Markdown, while Apify wins when you need managed residential proxies and pre-built Actors for hostile anti-bot targets. For zero per-page API fees, self-host Apache-2.0 Crawl4AI in Python, use Jina Reader for instant single-URL fetches, and pair Tavily at the front of the pipeline for live web discovery.",
+      "Split the RAG job before picking a vendor. Tavily is the discovery step: its official pricing lists 1,000 free API credits per month and $0.008 per credit on pay-as-you-go. Firecrawl is the extraction step for documentation trees: official pricing effective 2026-12-21 lists 1,000 free credits per month, Hobby at $19/month or $16/month billed annually for 15,000 credits, and 1 credit per basic scraped page. Use Apify when a maintained Actor or residential proxy is required, Crawl4AI when you want the Apache-2.0 self-hosted crawler, and Jina Reader when the agent only needs one URL as Markdown.",
     testingNotes:
-      "We benchmarked all six tools across static docs, React/Next.js SPAs, PDF links, and Cloudflare-protected pages, comparing free tier limits, JavaScript rendering fidelity, anti-bot pass rates, token cleanliness, and effective cost per 1,000 scraped pages.",
+      "This guide compares published product roles, official pricing pages, and documented limits. It does not claim a new hands-on crawl benchmark. Prices and free-tier caps below were checked against the vendors' public pricing or project pages on 2026-12-27.",
     picks: [
       {
         rank: 1,
         toolSlug: "firecrawl",
-        awardLabel: "Best Overall Managed Web-to-Markdown & Crawl API",
+        awardLabel: "RAG extraction stage: hosted docs crawl",
         whyItWon:
-          "Handles JS rendering, recursive site crawling (`/crawl`), sitemap discovery (`/map`), and schema-validated JSON extraction (`/extract`) with an official MCP server.",
+          "In a RAG pipeline, Firecrawl is the extraction stage after URLs are known. Official docs describe scrape, crawl, map, search, and interact, plus an MCP server. Use it to turn a documentation tree into Markdown or JSON, not to decide which URLs matter.",
         keyLimitation:
-          "500 free starter credits are one-time rather than recurring monthly, and cloud costs (~$5–$16 per 1k standard pages) add up on very large unthrottled crawls.",
+          "Official pricing lists 1,000 free credits per month, then Hobby at $19/month or $16/month billed annually. JSON, Question, and Highlight formats add 4 credits per page, so unthrottled crawls can exhaust a plan quickly. Source: https://www.firecrawl.dev/pricing.",
         bestForLine:
-          "Ingesting full documentation sites, pricing pages, and structured JSON cleanly into RAG pipelines and coding agents.",
+          "RAG pipelines that already know the documentation URLs and need Markdown, crawl, map, or schema extraction.",
       },
       {
         rank: 2,
         toolSlug: "apify",
-        awardLabel: "Best for Anti-Bot Targets & Pre-Built Marketplace Scrapers",
+        awardLabel: "RAG extraction stage: protected or Actor-backed sources",
         whyItWon:
-          "Combines thousands of ready-made Store Actors, managed residential proxies, pay-per-event billing, a $5/mo free credit, and a hosted remote MCP server.",
+          "Apify's official pricing lists a Free plan with $5 of monthly usage, Starter at $19/month, and residential proxies from $8/GB on Free. Store Actors cover targets that a generic Markdown crawler does not parse cleanly.",
         keyLimitation:
-          "Actor pricing models vary across community publishers, so unthrottled runs can burn credits if max-item caps are omitted.",
+          "Actor prices differ by publisher. Official docs say unused prepaid usage expires at the end of the billing cycle, so set a spend cap before scheduled runs. Source: https://apify.com/pricing.",
         bestForLine:
           "High-friction anti-bot targets, social/academic/procurement registries, and scheduled cloud scraping jobs.",
       },
       {
         rank: 3,
         toolSlug: "crawl4ai",
-        awardLabel: "Best Open-Source Self-Hosted Crawler ($0 Per-Page Fees)",
+        awardLabel: "RAG extraction stage: self-hosted Python crawl",
         whyItWon:
-          "Apache-2.0 async Python Playwright crawler with built-in BM25 content pruning that produces lean LLM Markdown on your own VPS or laptop at zero per-page API cost.",
+          "Use Crawl4AI in the extraction stage when the RAG stack is already Python and you want the Apache-2.0 crawler on your own machine. The official repository also lists a hosted cloud API with 1,000 free credits per month.",
         keyLimitation:
           "Requires managing your own browser RAM, concurrency, and external proxy pool when hitting strict WAFs.",
         bestForLine:
@@ -135,7 +135,7 @@ export const BEST_GUIDES_WAVE3B: BestGuide[] = [
       {
         rank: 4,
         toolSlug: "jina-reader",
-        awardLabel: "Fastest Zero-Friction Single-URL Markdown Fetcher",
+        awardLabel: "RAG extraction stage: one known URL",
         whyItWon:
           "Prepending `https://r.jina.ai/` to any URL returns clean, ad-free Markdown (including hosted PDFs) immediately, with token-based paid scaling and an official MCP server.",
         keyLimitation:
@@ -146,7 +146,7 @@ export const BEST_GUIDES_WAVE3B: BestGuide[] = [
       {
         rank: 5,
         toolSlug: "browserbase",
-        awardLabel: "Best Cloud Stealth Browser Sessions for Interactive Agents",
+        awardLabel: "RAG extraction stage: logged-in browser session",
         whyItWon:
           "Offers persistent remote Chromium sessions, stealth fingerprinting, CAPTCHA handling, and visual session replay for agents that must log in and click through multi-step UIs.",
         keyLimitation:
@@ -157,9 +157,9 @@ export const BEST_GUIDES_WAVE3B: BestGuide[] = [
       {
         rank: 6,
         toolSlug: "tavily",
-        awardLabel: "Best Agent Web Search API to Feed Downstream Scrapers",
+        awardLabel: "RAG discovery stage: find URLs before extraction",
         whyItWon:
-          "1,000 recurring free credits/month (~$8 per 1k paid credits) return ranked URLs and grounded snippets so your agent knows which pages are worth scraping in full.",
+          "Tavily's official pricing lists 1,000 free API credits per month, pay-as-you-go at $0.008 per credit, and a Project plan at $30/month for 4,000 credits. Use it to find URLs, then extract those pages with a crawler.",
         keyLimitation:
           "Built for web search and concise extraction rather than full-site recursive crawling.",
         bestForLine:
@@ -178,22 +178,22 @@ export const BEST_GUIDES_WAVE3B: BestGuide[] = [
     ],
     faqs: [
       {
-        question: "What is the cheapest way to scrape 10,000 pages per month for RAG?",
+        question: "What does Firecrawl currently charge for a 10,000-page RAG crawl?",
         answer:
-          "Self-hosting Crawl4AI on a $10–$20/month VPS gives you $0 per-page API fees for public, non-WAF sites. If you want managed cloud without DevOps, Firecrawl and Jina Reader typically cost $50–$160 at 10k pages depending on JS rendering and token length.",
+          "Firecrawl's official pricing says 1 credit equals 1 page on a basic scrape or crawl. The free plan includes 1,000 credits per month. Hobby includes 15,000 credits for $19/month, or $16/month billed annually, so a 10,000-page basic crawl fits inside Hobby if no extra JSON format credits are used. Source: https://www.firecrawl.dev/pricing.",
       },
       {
-        question: "Why do RAG pipelines pair Tavily with Firecrawl or Crawl4AI?",
+        question: "Why pair Tavily with Firecrawl instead of using one API for both jobs?",
         answer:
-          "Tavily excels at open-ended web discovery (finding the right URLs for a query), while Firecrawl and Crawl4AI excel at extracting complete, clean Markdown and tables from those specific URLs.",
+          "Tavily is priced and documented as a search API: 1,000 free credits per month, then $0.008 per credit. Firecrawl is priced per scraped page and is built to return Markdown from known URLs. Discovery and extraction are different jobs. Sources: https://www.tavily.com/pricing and https://www.firecrawl.dev/pricing.",
       },
       {
-        question: "Which tool handles Cloudflare and strict anti-bot sites most reliably?",
+        question: "When should a RAG pipeline skip a hosted Markdown API?",
         answer:
-          "Apify (with residential proxies and specialized Actors) and Browserbase (with stealth remote sessions) have the highest pass rates on aggressively protected targets.",
+          "Use Crawl4AI when you can run the Apache-2.0 crawler yourself and want $0 per-page API fees. The official GitHub repository describes both the open-source crawler and a hosted cloud option with 1,000 free credits per month. Source: https://github.com/unclecode/crawl4ai.",
       },
     ],
-    lastVerified: "2026-12-26",
+    lastVerified: "2026-12-27",
   },
   {
     slug: "best-chrome-extensions-for-academic-citations-and-ai-math-2026",
@@ -394,188 +394,187 @@ export const BEST_GUIDES_WAVE3B: BestGuide[] = [
     title: "Best Firecrawl Alternatives for LLM Markdown Extraction (2026)",
     shortTitle: "Best Firecrawl Alternatives for LLM Markdown",
     metaDescription:
-      "2026 guide to Firecrawl alternatives for LLM Markdown extraction: Apify, Crawl4AI, Jina Reader, Browserbase, Tavily, and when to stick with Firecrawl.",
+      "When to leave Firecrawl: Crawl4AI for self-hosting, Apify for anti-bot Actors, Jina Reader for one URL, Browserbase for logins, and Playwright MCP for local click-through.",
     pillar: "developer",
     categoryLabel: "Web Scraping & Workflow Automation",
     testedVerdict:
-      "If you outgrow Firecrawl's credit pricing or hit strict anti-bot walls, Crawl4AI is the best zero-fee open-source self-hosted alternative in Python, Apify is the strongest managed alternative for anti-bot targets and pre-built scrapers, and Jina Reader is the fastest drop-in for single-URL Markdown extraction. Stick with Firecrawl when you want turnkey recursive `/crawl` + `/extract` without operating browsers.",
+      "Leave Firecrawl only for a specific constraint. Stay if you want hosted `/scrape`, `/crawl`, `/map`, and `/extract` with the official limits on https://www.firecrawl.dev/pricing: 1,000 free credits per month, Hobby at $19/month or $16/month billed annually, and 2 concurrent browsers on Free. Switch to Crawl4AI to self-host the Apache-2.0 crawler, Apify when a Store Actor or residential proxy is the real requirement, Jina Reader for a single URL, Browserbase for logged-in sessions, and Tavily when the agent needs search snippets rather than a full-site crawl.",
     testingNotes:
-      "We tested each Firecrawl alternative on SPA documentation trees, PDF links, and WAF-protected pages, comparing Markdown cleanliness, token efficiency, self-hosting effort, MCP availability, and monthly cost at 10,000 scraped pages.",
+      "This alternatives guide is organized by the reason a team would stop using Firecrawl. It uses official pricing and project documentation checked on 2026-12-27. It does not report a new side-by-side crawl test.",
     picks: [
       {
         rank: 1,
         toolSlug: "apify",
-        awardLabel: "Best Managed Alternative for Anti-Bot Sites & Scale",
+        awardLabel: "Leave Firecrawl when the blocker is anti-bot access",
         whyItWon:
-          "Apify's Website Content Crawler and thousands of specialized Store Actors pair managed residential proxies with pay-per-event pricing, $5/mo free credit, and a hosted MCP server.",
+          "Choose Apify only after Firecrawl fails on a protected target. Official Apify pricing lists Free with $5 monthly usage, Starter at $19/month, and residential proxies from $8/GB on Free. The reason to switch is Actor coverage and proxy billing, not a generic Markdown feature checklist.",
         keyLimitation:
-          "Platform UI and Actor configuration have a slightly steeper initial learning curve than Firecrawl's single `/scrape` endpoint.",
+          "You give up Firecrawl's single credit-per-page model. Apify unused prepaid usage expires at cycle end, and Actor event prices vary by publisher. Source: https://apify.com/pricing.",
         bestForLine:
-          "Teams hitting Cloudflare/WAF blocks or needing specialized scrapers alongside generic Markdown extraction.",
+          "Teams whose Firecrawl jobs fail on Cloudflare, login walls, or registry sites that already have a maintained Actor.",
       },
       {
         rank: 2,
         toolSlug: "crawl4ai",
-        awardLabel: "Best Open-Source Self-Hosted Alternative ($0 API Fees)",
+        awardLabel: "Leave Firecrawl when the constraint is recurring API spend",
         whyItWon:
-          "Apache-2.0 Python async Playwright engine with built-in BM25/pruning filters that yields cleaner, shorter LLM Markdown than naive HTML-to-MD converters at zero per-page cost.",
+          "Self-host Crawl4AI when Firecrawl credit burn is the problem. The official repository describes an Apache-2.0 crawler you can run yourself, so the bill becomes your own compute rather than Firecrawl Hobby at $19/month or Standard at $99/month.",
         keyLimitation:
-          "Requires hosting your own Docker/Python worker and supplying proxies for protected domains.",
+          "You operate Playwright, memory, and any proxy pool. The hosted Crawl4AI cloud option is a separate product with its own 1,000 free monthly credits. Source: https://github.com/unclecode/crawl4ai.",
         bestForLine:
-          "High-volume RAG ingestion and Python engineering teams eliminating recurring scraping API bills.",
+          "Python teams replacing a paid Firecrawl re-index with a crawler they already know how to run.",
       },
       {
         rank: 3,
         toolSlug: "jina-reader",
-        awardLabel: "Best Instant Zero-Setup Alternative for Single URLs",
+        awardLabel: "Leave Firecrawl when the job is one URL, not a site crawl",
         whyItWon:
-          "Just prepend `https://r.jina.ai/` to any web or PDF URL for immediate Markdown extraction, backed by token-based paid scaling and an official MCP server.",
+          "Jina Reader is the exit path for single-page reads. Official Reader docs show a free key and token budget, and `https://r.jina.ai/` returns Markdown for one URL or PDF without starting a Firecrawl crawl job.",
         keyLimitation:
-          "Not built for deep recursive site-wide crawling or multi-step browser interactions.",
+          "It does not replace Firecrawl `/crawl` or `/map` for a documentation tree. Source: https://jina.ai/reader/.",
         bestForLine:
-          "Lightweight agent URL-reading tools and rapid RAG prototypes.",
+          "Agents that only need the current page, not a recursive docs crawl.",
       },
       {
         rank: 4,
         toolSlug: "firecrawl",
-        awardLabel: "When to Stick With Firecrawl",
+        awardLabel: "Stay on Firecrawl when hosted crawl and extract are the job",
         whyItWon:
-          "Still the smoothest managed developer DX for recursive `/crawl`, `/map`, and Pydantic/Zod schema `/extract` with minimal configuration.",
+          "Keep Firecrawl if the requirement is a hosted API for scrape, crawl, map, and schema extract. Official pricing: Free 1,000 credits/month, Hobby $19/month or $16/month annually, Standard $99/month or $83/month annually, 1 credit per basic page.",
         keyLimitation:
-          "One-time 500-credit free tier and per-page cloud costs can pinch on continuous large-scale re-indexing.",
+          "Official pricing lists 1,000 free credits per month and no credit rollover on Hobby, Standard, or Growth. Continuous re-indexing needs a paid plan or pay-as-you-go. Source: https://www.firecrawl.dev/pricing.",
         bestForLine:
           "Teams wanting fast, reliable managed documentation ingestion without maintaining browser fleets.",
       },
       {
         rank: 5,
         toolSlug: "browserbase",
-        awardLabel: "Best Alternative for Logged-In & Interactive Web Apps",
+        awardLabel: "Leave Firecrawl when the page requires a logged-in browser",
         whyItWon:
-          "Full cloud stealth browsers with persistent auth contexts, CAPTCHA handling, and session replay when static URL scraping cannot reach behind logins.",
+          "Browserbase is the exit path for authenticated sessions. Firecrawl Interact can drive a page, but Browserbase is built around persistent cloud Chromium contexts, stealth sessions, and replay for multi-step logins.",
         keyLimitation:
-          "Overkill and pricier than Markdown fetchers for public unauthenticated pages.",
+          "Session billing is the wrong tool for public documentation that Firecrawl can already scrape as Markdown.",
         bestForLine:
-          "Agents extracting data from authenticated dashboards and multi-step JS web apps.",
+          "Workflows that failed on Firecrawl because the content sits behind a login or multi-step form.",
       },
       {
         rank: 6,
-        toolSlug: "tavily",
-        awardLabel: "Best Alternative When You Need Search + Snippets, Not Full Crawls",
+        toolSlug: "playwright-mcp",
+        awardLabel: "Leave Firecrawl when a local agent must click through the page",
         whyItWon:
-          "1,000 monthly free credits return pre-ranked, RAG-ready web snippets directly from a search query without crawling entire domains.",
+          "Playwright MCP is the local exit path when Firecrawl's Markdown extract is not enough because the agent must inspect the accessibility tree, fill a form, or verify a rendered page. The official package is free and Apache-2.0.",
         keyLimitation:
-          "Does not recursively crawl full documentation trees.",
+          "It runs a local browser and is not a hosted documentation crawler. Source: https://github.com/microsoft/playwright-mcp.",
         bestForLine:
-          "Live web Q&A agents where top-K search snippets beat full-site indexing.",
+          "Coding agents that need interactive page control rather than a Firecrawl Markdown response.",
       },
     ],
     relatedComparisonSlugs: [
       "firecrawl-vs-apify",
       "firecrawl-vs-tavily",
-      "tavily-vs-exa",
     ],
     relatedAnswerSlugs: [
-      "firecrawl-vs-apify-for-turning-docs-into-llm-markdown",
+      "how-to-use-playwright-mcp-and-browserbase-for-authenticated-scraping",
       "best-mcp-servers-for-web-scraping-and-browser-automation-2026",
-      "best-ai-search-apis-for-rag-and-research-agents",
+      "firecrawl-vs-apify-for-turning-docs-into-llm-markdown",
     ],
     faqs: [
       {
-        question: "Is Crawl4AI actually a drop-in replacement for Firecrawl?",
+        question: "Is Crawl4AI a drop-in replacement for Firecrawl's hosted API?",
         answer:
-          "For Python RAG pipelines, yes—Crawl4AI outputs clean LLM-ready Markdown and structured JSON with zero per-page fees. You just trade Firecrawl's managed cloud proxies and hosted scaling for managing your own Docker/Playwright container.",
+          "Only if you can operate the crawler yourself. The official Crawl4AI repository describes an Apache-2.0 crawler you can self-host, plus a hosted cloud API with 1,000 free credits per month. Firecrawl's hosted free plan is also 1,000 credits per month, but Crawl4AI is the option when you want to avoid a per-page vendor bill. Sources: https://github.com/unclecode/crawl4ai and https://www.firecrawl.dev/pricing.",
       },
       {
-        question: "Which Firecrawl alternative has the best ongoing free tier?",
+        question: "Which Firecrawl alternative has a recurring free allowance?",
         answer:
-          "Crawl4AI is completely free to self-host (Apache-2.0), Tavily gives 1,000 recurring free search credits monthly, Apify gives $5/month in free platform credit, and Jina Reader offers free rate-limited `r.jina.ai` fetches.",
+          "Firecrawl itself now lists 1,000 free credits per month. Tavily lists 1,000 free API credits per month. Apify lists $5 of free monthly usage. Jina Reader documents a free key and token budget on https://jina.ai/reader/. Self-hosted Crawl4AI has no per-page API fee.",
       },
       {
-        question: "When is Apify better than Firecrawl for LLM Markdown?",
+        question: "When is Apify the better Markdown path than Firecrawl?",
         answer:
-          "Choose Apify when your target sites use aggressive anti-bot protection, require specialized pre-built scrapers (procurement, SEC filings, social platforms), or need scheduled cloud runs with webhook delivery.",
+          "Use Apify when the target is an anti-bot site or a registry that already has a maintained Actor. Official Apify pricing lists Free with $5 monthly usage and Starter at $19/month, with residential proxies from $8/GB on the Free plan. Source: https://apify.com/pricing.",
       },
     ],
-    lastVerified: "2026-12-26",
+    lastVerified: "2026-12-27",
   },
   {
     slug: "best-apify-alternatives-for-scheduled-web-scraping-2026",
     title: "Best Apify Alternatives for Scheduled Web Scraping & AI Data (2026)",
     shortTitle: "Best Apify Alternatives for Scheduled Scraping",
     metaDescription:
-      "2026 guide to Apify alternatives for scheduled web scraping and AI data pipelines: Firecrawl, Browserbase, Crawl4AI, Playwright MCP, n8n, and when Apify Actor Store still wins.",
+      "Replace an Apify schedule only when the job needs a different runner: n8n cron, a Firecrawl HTTP call, a Browserbase Playwright session, or a self-hosted Crawl4AI worker.",
     pillar: "developer",
     categoryLabel: "Web Scraping & Workflow Automation",
     testedVerdict:
-      "If you want simpler API-first scraping without Actor compute-unit billing, Firecrawl leads for scheduled Markdown/JSON extraction and Browserbase leads for stealth remote browser automation. Self-hosted Crawl4AI + n8n eliminates cloud scraping fees entirely for technical teams—though Apify's Actor Store still wins whenever a vetted pay-per-event Actor already exists for your exact target registry.",
+      "A schedule needs a clock, a spend cap, and a place to store the run. Apify already combines those for Actor jobs: official pricing lists Free with $5 monthly usage and Starter at $19/month, and unused prepaid usage expires at cycle end. Leave Apify when the clock should live in n8n, the fetch should be a Firecrawl HTTP call, the browser session should be your own Playwright script on Browserbase, or the worker should be a self-hosted Crawl4AI container.",
     testingNotes:
-      "We compared recurring daily/hourly scraping jobs across all six tools, measuring scheduling ergonomics, webhook/alert routing, anti-bot reliability, self-hosting overhead, and predictable monthly cost.",
+      "This page follows a recurring job from trigger to stored output. It cites official Apify and Firecrawl pricing checked on 2026-12-27. It does not claim a new cron benchmark.",
     picks: [
       {
         rank: 1,
-        toolSlug: "firecrawl",
-        awardLabel: "Best API-First Alternative for Docs & Structured JSON",
+        toolSlug: "n8n",
+        awardLabel: "Self-hosted clock, webhook, and alert router",
         whyItWon:
-          "Clean REST/SDK/MCP interface for scraping, site mapping, and schema extraction without configuring Apify Actor memory or dataset storage.",
+          "n8n replaces the schedule around a scrape: cron trigger, HTTP call, dedupe, and Slack or email delivery. It is an orchestrator, not a crawler, so the fetch still comes from Firecrawl, Crawl4AI, Browserbase, or Apify.",
         keyLimitation:
-          "Does not include a 3,000+ Actor marketplace for niche vertical platforms or native cron scheduling UI (pair with n8n or GitHub Actions).",
+          "Self-hosting means you run the server, backups, and credentials. n8n does not supply residential proxies or a scraper marketplace.",
         bestForLine:
-          "Developers wanting a simple HTTP endpoint to feed scheduled web Markdown into RAG or LLM workflows.",
+          "Teams leaving Apify because they want the timetable and alert routing on their own infrastructure.",
       },
       {
         rank: 2,
         toolSlug: "browserbase",
-        awardLabel: "Best Cloud Infrastructure Alternative for Custom Playwright/Puppeteer",
+        awardLabel: "Scheduled Playwright sessions without Actor packaging",
         whyItWon:
-          "Gives your existing Playwright or Stagehand scripts managed cloud stealth browsers, persistent login sessions, and debugging replays without Actor packaging.",
+          "Use Browserbase when the recurring job is your own Playwright script and the missing piece is a hosted browser, login state, and a session replay. The clock still lives in n8n or another scheduler.",
         keyLimitation:
-          "You write and maintain the browser script yourself rather than renting a turnkey marketplace scraper.",
+          "You maintain the script. Browserbase does not provide an Actor marketplace or Apify-style dataset storage.",
         bestForLine:
-          "Engineering teams running custom Playwright automation at scale behind logins or CAPTCHAs.",
+          "Engineering teams whose scheduled scrape is custom browser code behind a login.",
       },
       {
         rank: 3,
         toolSlug: "crawl4ai",
         awardLabel: "Best Self-Hosted Open-Source Alternative for High Volume",
         whyItWon:
-          "Apache-2.0 Python crawler running on your own cron/VPS with zero compute-unit or per-page fees and built-in LLM Markdown pruning.",
+          "Crawl4AI is the fetch worker a cron job can start on your own machine. The Apache-2.0 project has no per-page fee; you supply the timetable, storage, and any proxy.",
         keyLimitation:
-          "Requires managing your own proxy subscriptions and browser container stability.",
+          "A failed overnight run is your incident. There is no hosted dataset, webhook, or usage cap unless you add them.",
         bestForLine:
-          "Cost-conscious engineering teams running high-frequency scrapes on predictable domains.",
+          "Predictable domains that should be crawled on a private schedule without Actor billing.",
       },
       {
         rank: 4,
         toolSlug: "apify",
-        awardLabel: "When Apify Actor Store Still Wins",
+        awardLabel: "Keep Apify when the Actor and schedule already exist",
         whyItWon:
-          "Unbeatable when a maintained pay-per-event Actor already parses your exact target (e.g., SEC EDGAR Form D, EU TED/UK tenders, BODACC, Google Scholar) with built-in scheduling, proxies, and hosted MCP.",
+          "Stay on Apify when a maintained pay-per-event Actor already parses the registry and the built-in schedule is enough. Official pricing lists Free with $5 monthly usage, Starter at $19/month, and residential proxies from $8/GB on Free.",
         keyLimitation:
-          "Compute-unit and third-party Actor pricing require explicit budget caps to avoid surprise overages.",
+          "Set a usage limit before the next run. Official docs say unused prepaid usage expires at the end of the billing cycle. Source: https://apify.com/pricing.",
         bestForLine:
           "Teams that prefer paying fractions of a cent per event over maintaining brittle custom scrapers.",
       },
       {
         rank: 5,
         toolSlug: "playwright-mcp",
-        awardLabel: "Best Free Local Alternative for Agent-Driven Browser Runs",
+        awardLabel: "Local browser checks between scheduled runs",
         whyItWon:
-          "Microsoft's official MCP server lets coding agents interactively test and scrape local or VPN-gated sites via accessibility snapshots at $0 cost.",
+          "Playwright MCP is useful when a person or coding agent needs to inspect a page between scheduled runs. It is a local browser tool, not a replacement for Apify's cloud timetable.",
         keyLimitation:
-          "Local stdio execution only—not a cloud scheduler or residential proxy network.",
+          "It has no hosted cron, dataset, or proxy pool. A recurring production scrape still needs a scheduler and a fetcher.",
         bestForLine:
-          "Interactive developer workflows, intranet scraping, and QA verification.",
+          "Debugging a scheduled target locally before the next timed run.",
       },
       {
         rank: 6,
-        toolSlug: "n8n",
-        awardLabel: "Best Self-Hosted Scheduler & Alerting Orchestrator",
+        toolSlug: "pipedream",
+        awardLabel: "Code-first hosted cron and webhook runner",
         whyItWon:
-          "Replaces Apify's scheduler + webhook glue with visual cron triggers, HTTP/Crawl4AI/Firecrawl calls, LLM diffing, deduplication, and Slack/Notion/CRM delivery.",
+          "Pipedream is the hosted alternative when the schedule should stay in the cloud but the scrape itself is an HTTP step. It runs timed workflows and can call a crawler API without an Apify Actor.",
         keyLimitation:
-          "Orchestrator rather than a stealth browser fleet—still pairs with Firecrawl, Crawl4AI, or Apify for heavy JS targets.",
+          "It does not crawl pages by itself. You still choose the fetch tool and pay Pipedream for workflow execution.",
         bestForLine:
-          "Running scheduled daily/hourly scraping and AI alerting pipelines on a $5–$10/mo VPS.",
+          "Developers who want a hosted timetable and custom code, without Apify Actor packaging.",
       },
     ],
     relatedComparisonSlugs: [
@@ -605,7 +604,7 @@ export const BEST_GUIDES_WAVE3B: BestGuide[] = [
           "Yes—trigger Firecrawl or Browserbase from n8n, Pipedream, or GitHub Actions cron workflows so you get full version-controlled scheduling and downstream routing.",
       },
     ],
-    lastVerified: "2026-12-26",
+    lastVerified: "2026-12-27",
   },
   {
     slug: "best-consensus-alternatives-for-evidence-based-academic-search-2026",

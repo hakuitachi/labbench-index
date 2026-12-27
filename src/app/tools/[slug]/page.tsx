@@ -33,6 +33,8 @@ import { JsonLd } from "@/components/JsonLd";
 import { EcosystemLinks } from "@/components/EcosystemLinks";
 import { EmbedBadgeBox } from "@/components/EmbedBadgeBox";
 import { withDefaultSocialImage } from "@/lib/seo";
+import { RelatedReading } from "@/components/RelatedReading";
+import { getAnswersForTool, getBestGuidesForTool } from "@/lib/related-links";
 
 interface ToolPageProps {
   params: Promise<{ slug: string }>;
@@ -90,6 +92,8 @@ export default async function ToolDetailPage({ params }: ToolPageProps) {
 
   const relatedComparisons = getComparisonsForTool(tool.slug);
   const relatedTools = getRelatedTools(tool, 4);
+  const relatedGuides = getBestGuidesForTool(tool.slug, 3);
+  const relatedAnswers = getAnswersForTool(tool.slug, 3);
 
   const softwareJsonLd = {
     "@context": "https://schema.org",
@@ -493,6 +497,24 @@ export default async function ToolDetailPage({ params }: ToolPageProps) {
           </div>
         </section>
       ) : null}
+
+      <RelatedReading
+        heading={`Guides and answers that include ${tool.name}`}
+        items={[
+          ...relatedGuides.map((guide) => ({
+            href: `/best/${guide.slug}`,
+            kicker: "Best-of-2026 guide",
+            title: guide.title,
+            summary: guide.testedVerdict,
+          })),
+          ...relatedAnswers.map((answer) => ({
+            href: `/answers/${answer.slug}`,
+            kicker: `AEO answer · ${answer.topicTag}`,
+            title: answer.question,
+            summary: answer.directAnswer,
+          })),
+        ]}
+      />
 
       <EmbedBadgeBox slug={tool.slug} toolName={tool.name} />
 

@@ -87,12 +87,29 @@ export function getBestGuideBySlug(slug: string): BestGuide | undefined {
 
 export function getRelatedTools(tool: ToolEntry, limit = 4): ToolEntry[] {
   const sameCategory = TOOLS.filter(
-    (candidate) =>
-      candidate.slug !== tool.slug && candidate.category === tool.category,
-  ).sort((a, b) => b.testedScore - a.testedScore);
+    (candidate) => candidate.category === tool.category,
+  );
+  const index = sameCategory.findIndex((candidate) => candidate.slug === tool.slug);
+  const neighbors: ToolEntry[] = [];
 
-  if (sameCategory.length >= limit) {
-    return sameCategory.slice(0, limit);
+  if (sameCategory.length > 1 && index >= 0) {
+    const next = sameCategory[(index + 1) % sameCategory.length];
+    const prev =
+      sameCategory[(index - 1 + sameCategory.length) % sameCategory.length];
+    if (next.slug !== tool.slug) neighbors.push(next);
+    if (prev.slug !== tool.slug && prev.slug !== next.slug) neighbors.push(prev);
+  }
+
+  const neighborSlugs = new Set(neighbors.map((candidate) => candidate.slug));
+  const scored = sameCategory
+    .filter(
+      (candidate) =>
+        candidate.slug !== tool.slug && !neighborSlugs.has(candidate.slug),
+    )
+    .sort((a, b) => b.testedScore - a.testedScore);
+
+  if (neighbors.length + scored.length >= limit) {
+    return [...neighbors, ...scored].slice(0, limit);
   }
 
   const samePillar = TOOLS.filter(
@@ -102,7 +119,7 @@ export function getRelatedTools(tool: ToolEntry, limit = 4): ToolEntry[] {
       candidate.pillar === tool.pillar,
   ).sort((a, b) => b.testedScore - a.testedScore);
 
-  return [...sameCategory, ...samePillar].slice(0, limit);
+  return [...neighbors, ...scored, ...samePillar].slice(0, limit);
 }
 
 export function getComparisonsForTool(slug: string): ComparisonPage[] {

@@ -19,6 +19,12 @@ import { UpdatedDate } from "@/components/UpdatedDate";
 import { getConversionOffers } from "@/lib/conversion-offers";
 import { getContentDates } from "@/lib/content-dates";
 import { articleDatesJsonLd, withDefaultSocialImage } from "@/lib/seo";
+import { RelatedReading } from "@/components/RelatedReading";
+import {
+  getBestGuidesForAnswer,
+  getComparisonsForAnswer,
+  getRelatedAnswers,
+} from "@/lib/related-links";
 
 interface AnswerDetailProps {
   params: Promise<{ slug: string }>;
@@ -66,6 +72,9 @@ export default async function AnswerDetailPage({ params }: AnswerDetailProps) {
 
   const dates = getContentDates(answer.slug);
   const conversionOffers = getConversionOffers("answers", answer.slug);
+  const relatedGuides = getBestGuidesForAnswer(answer.slug, 2);
+  const relatedAnswers = getRelatedAnswers(answer.slug, 3);
+  const relatedComparisons = getComparisonsForAnswer(answer.slug, 2);
   const articleJsonLd = articleDatesJsonLd({
     headline: answer.question,
     description: answer.metaDescription,
@@ -379,6 +388,30 @@ export default async function AnswerDetailPage({ params }: AnswerDetailProps) {
           </dl>
         </section>
       ) : null}
+
+      <RelatedReading
+        heading="Related guides, answers, and comparisons"
+        items={[
+          ...relatedGuides.map((guide) => ({
+            href: `/best/${guide.slug}`,
+            kicker: "Best-of-2026 guide",
+            title: guide.title,
+            summary: guide.testedVerdict,
+          })),
+          ...relatedAnswers.map((item) => ({
+            href: `/answers/${item.slug}`,
+            kicker: `AEO answer · ${item.topicTag}`,
+            title: item.question,
+            summary: item.directAnswer,
+          })),
+          ...relatedComparisons.map((comparison) => ({
+            href: `/compare/${comparison.slug}`,
+            kicker: "Head-to-head comparison",
+            title: comparison.title,
+            summary: comparison.summary,
+          })),
+        ]}
+      />
 
       <RelatedMakerTools slug={slug} />
       <MonetizationCta />

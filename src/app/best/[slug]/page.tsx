@@ -41,6 +41,8 @@ import { UpdatedDate } from "@/components/UpdatedDate";
 import { getConversionOffers } from "@/lib/conversion-offers";
 import { getContentDates } from "@/lib/content-dates";
 import { articleDatesJsonLd, withDefaultSocialImage } from "@/lib/seo";
+import { RelatedReading } from "@/components/RelatedReading";
+import { getRelatedBestGuides } from "@/lib/related-links";
 import type { AnswerPage, ComparisonPage } from "@/types/directory";
 
 interface BestGuideDetailProps {
@@ -102,6 +104,7 @@ export default async function BestGuideDetailPage({
 
   const dates = getContentDates(guide.slug);
   const conversionOffers = getConversionOffers("best", guide.slug);
+  const relatedGuides = getRelatedBestGuides(guide.slug, 3);
   const articleJsonLd = articleDatesJsonLd({
     headline: guide.title,
     description: guide.metaDescription,
@@ -493,8 +496,14 @@ export default async function BestGuideDetailPage({
             const outbound = tool
               ? getOutboundUrl(tool.slug, tool.website)
               : null;
+            const conversionHasAffiliate = conversionOffers.some(
+              (offer) => offer.kind === "affiliate" && offer.id === tool?.slug,
+            );
+            const outboundHref =
+              conversionHasAffiliate && tool ? tool.website : outbound?.url;
             const useSponsoredRel = Boolean(
               tool &&
+                !conversionHasAffiliate &&
                 (tool.hasRecurringAffiliate || outbound?.isAffiliateActive),
             );
 
@@ -659,7 +668,7 @@ export default async function BestGuideDetailPage({
 
                   {tool && outbound ? (
                     <a
-                      href={outbound.url}
+                      href={outboundHref ?? tool.website}
                       target="_blank"
                       rel={
                         useSponsoredRel
@@ -796,6 +805,16 @@ export default async function BestGuideDetailPage({
           </dl>
         </section>
       ) : null}
+
+      <RelatedReading
+        heading="Related Best-of-2026 guides"
+        items={relatedGuides.map((item) => ({
+          href: `/best/${item.slug}`,
+          kicker: item.categoryLabel,
+          title: item.title,
+          summary: item.testedVerdict,
+        }))}
+      />
 
       <MonetizationCta />
     </div>

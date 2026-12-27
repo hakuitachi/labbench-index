@@ -1222,25 +1222,25 @@ const BASE_ANSWERS: AnswerPage[] = [
     slug: "firecrawl-vs-apify-for-turning-docs-into-llm-markdown",
     question: "Firecrawl vs Apify: Which Is Better for Turning Docs into LLM Markdown?",
     metaDescription:
-      "Compare Firecrawl, Apify, and Playwright MCP for crawling technical documentation into clean Markdown for RAG, coding agents, and local research repos.",
+      "A docs-to-Markdown decision guide: Firecrawl for known documentation URLs and official credit pricing, Apify for Actor-backed or anti-bot crawls, and Context7 when the library docs are already indexed.",
     pillar: "developer",
     topicTag: "Web Scraping & RAG",
     directAnswer:
-      "Use Firecrawl for turning documentation sites into clean LLM Markdown because its `/crawl` and `/scrape` endpoints strip navbars automatically, support open-source self-hosting, and plug straight into MCP agents. Use Apify when you need scheduled large-scale crawls, managed residential proxies against anti-bot defenses, or pre-built site Actors.",
+      "Start with the docs themselves. If Context7 already serves that library, use it and skip the crawl. If the pages are public, fetch them with Firecrawl and keep the Markdown. If the portal blocks ordinary requests, switch to an Apify Actor. Check `/llms.txt` before spending crawl credits.",
     recommendations: [
       {
         toolSlug: "firecrawl",
         role: "Fastest Docs-to-Markdown API & MCP Server",
         whyItFits:
-          "Purpose-built for LLM ingestion: renders JS doc sites, strips boilerplate chrome, outputs clean Markdown, and offers Docker self-hosting.",
+          "A documentation crawl can start from a sitemap or root URL, keep path filters, and return Markdown with source URLs for later chunking.",
         watchOut:
-          "Heavy anti-bot sites outside standard docs portals can require higher credit tiers.",
+          "Official pricing bills 1 credit per basic page, and JSON format adds 4 credits per page. Check https://www.firecrawl.dev/pricing before a full-site run.",
       },
       {
         toolSlug: "apify",
         role: "Heavy-Duty Cloud Scraping & Actor Marketplace",
         whyItFits:
-          "Includes a dedicated Website Content Crawler Actor plus thousands of Actors with residential proxies and a recurring $5/mo free credit.",
+          "Official Apify pricing lists $5 free monthly usage, Starter at $19/month, and residential proxies from $8/GB on Free, plus Store Actors for sites a generic crawler misses.",
         watchOut:
           "More configuration overhead than Firecrawl's one-line `/scrape` API for simple docs.",
       },
@@ -1292,7 +1292,7 @@ const BASE_ANSWERS: AnswerPage[] = [
       {
         question: "Does Apify have a free tier I can use every month?",
         answer:
-          "Yes. Apify provides $5 in recurring monthly free platform credits, which covers modest scheduled documentation crawls.",
+          "Yes. Apify's official pricing lists a Free plan with $5 of usage that renews monthly, no credit card required. Unused prepaid usage expires at the end of the billing cycle. Source: https://apify.com/pricing.",
       },
       {
         question: "Should I crawl sites that already provide `/llms.txt`?",
@@ -1300,7 +1300,7 @@ const BASE_ANSWERS: AnswerPage[] = [
           "Always check `/llms.txt` or `/llms-full.txt` first—many modern developer doc sites publish clean Markdown indexes directly, saving both scrape credits and cleanup time.",
       },
     ],
-    lastVerified: "2026-12-26",
+    lastVerified: "2026-12-27",
   },
   {
     slug: "how-to-give-an-ai-coding-agent-access-to-zotero-and-papers",

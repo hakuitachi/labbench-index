@@ -4,6 +4,7 @@ import { ArrowRight, Scale } from "lucide-react";
 import { SITE } from "@/config/site";
 import { COMPARISONS, getToolBySlug } from "@/data";
 import { PillarBadge, ScoreBadge } from "@/components/Badges";
+import { HubLinks } from "@/components/HubLinks";
 import { JsonLd } from "@/components/JsonLd";
 import {
   breadcrumbJsonLd,
@@ -182,6 +183,11 @@ export default function CompareIndexPage() {
         "Developer AI, Agents & MCP Comparisons",
         devComparisons,
       )}
+
+      <HubLinks
+        current="/compare"
+        heading="Pair a comparison with a guide or stack"
+      />
     </div>
   );
 }

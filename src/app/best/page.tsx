@@ -8,6 +8,7 @@ import { MonetizationCta } from "@/components/MonetizationCta";
 import { UpdatedDate } from "@/components/UpdatedDate";
 import { JsonLd } from "@/components/JsonLd";
 import { LISTING_DATES } from "@/lib/content-dates";
+import { HubLinks } from "@/components/HubLinks";
 import {
   articleDatesJsonLd,
   breadcrumbJsonLd,
@@ -200,6 +201,11 @@ export default function BestGuidesIndexPage() {
         "Developer AI & MCP",
         devGuides,
       )}
+
+      <HubLinks
+        current="/best"
+        heading="Use a guide with an answer, comparison, or stack"
+      />
 
       <MonetizationCta />
     </div>

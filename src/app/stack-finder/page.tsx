@@ -5,6 +5,7 @@ import { SITE } from "@/config/site";
 import { BEST_GUIDES, COMPARISONS, TOOLS } from "@/data";
 import { StackFinder } from "@/components/StackFinder";
 import { MonetizationCta } from "@/components/MonetizationCta";
+import { HubLinks } from "@/components/HubLinks";
 
 export const metadata: Metadata = {
   title: "Interactive AI Research & Dev Stack Finder",
@@ -59,6 +60,11 @@ export default function StackFinderPage() {
           comparisons={COMPARISONS}
         />
       </Suspense>
+
+      <HubLinks
+        current="/stack-finder"
+        heading="Check the ranked guides behind a generated stack"
+      />
 
       <MonetizationCta />
     </div>

@@ -7,6 +7,7 @@ import { PillarBadge } from "@/components/Badges";
 import { JsonLd } from "@/components/JsonLd";
 import { UpdatedDate } from "@/components/UpdatedDate";
 import { LISTING_DATES } from "@/lib/content-dates";
+import { HubLinks } from "@/components/HubLinks";
 import {
   articleDatesJsonLd,
   breadcrumbJsonLd,
@@ -174,6 +175,11 @@ export default function AnswersIndexPage() {
         "Developer AI, Coding Agents & MCP Workflows",
         devAnswers,
       )}
+
+      <HubLinks
+        current="/answers"
+        heading="Move from a direct answer to a ranked guide"
+      />
     </div>
   );
 }

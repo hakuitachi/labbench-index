@@ -786,22 +786,22 @@ const BASE_COMPARISONS: ComparisonPage[] = [
     slug: "originality-ai-vs-gptzero",
     title: "Originality.ai vs GPTZero: Editorial AI Screening Compared",
     metaDescription:
-      "Compare Originality.ai and GPTZero on false-positive rates for ESL/STEM writing, plagiarism checks, pricing, and editorial screening workflows.",
+      "Originality.ai vs GPTZero for academic screening: Originality publishes Pro at $14.95/month or $12.95/month billed yearly; GPTZero publishes a free 10,000-word monthly plan and classroom writing reports.",
     pillar: "stem",
     toolASlug: "originality-ai",
     toolBSlug: "gptzero",
     summary:
-      "Originality.ai prioritizes high sensitivity with bundled plagiarism checks for publishers, while GPTZero focuses on education and academic workflows with sentence-level explanations and writing-process playback.",
+      "Use the product that matches the review setting. A publisher desk usually wants Originality.ai's combined AI and plagiarism credits. A classroom usually wants GPTZero's free monthly word allowance, sentence highlights, and Google Docs writing replay. A detector score is not a misconduct finding.",
     specRows: [
       {
         dimension: "Pricing",
-        toolAValue: "Pro from ~$14.95/mo or $30 pay-as-you-go credits",
-        toolBValue: "Essential from ~$10–$15/mo; Premium ~$16–$24/mo",
+        toolAValue: "Pro $14.95/mo, or $12.95/mo billed yearly; Enterprise $179/mo",
+        toolBValue: "Paid plans listed on gptzero.me/pricing; Premium valued at $288/year on the educator page",
       },
       {
         dimension: "Free Tier",
-        toolAValue: "Limited free trial scan credits",
-        toolBValue: "Up to 10,000 words/month free for basic scans",
+        toolAValue: "Free plan: 10K words, 100 one-time credits, 1 credit = 100 words",
+        toolBValue: "Free plan covers up to 10,000 words per month",
       },
       {
         dimension: "Deployment",
@@ -840,7 +840,7 @@ const BASE_COMPARISONS: ComparisonPage[] = [
       "You need transparent sentence-level highlighting to discuss drafts constructively with students or co-authors.",
     ],
     verdict:
-      "Treat every AI detector as a triage signal, never definitive proof. Choose GPTZero for academic and classroom contexts where lower false positives and Google Docs writing history matter; choose Originality.ai for publishing desks needing bundled plagiarism and API screening.",
+      "Use GPTZero when the workflow is classroom review: official pages document a 10,000-word monthly free plan, scans over 10,000 characters requiring a free account, Google Docs writing replay, and Canvas or Classroom integrations. Use Originality.ai when a publisher needs AI detection plus plagiarism checks in one credit system: official pricing lists Pro at $14.95/month or $12.95/month billed yearly, and Enterprise at $179/month with API access. Sources: https://gptzero.me/pricing, https://gptzero.me, and https://www.originality.ai/pricing. Treat either score as a conversation starter, not a misconduct verdict.",
     faqs: [
       {
         question: "Do AI detectors produce false positives on STEM or ESL papers?",
@@ -858,7 +858,7 @@ const BASE_COMPARISONS: ComparisonPage[] = [
           "Both Originality.ai and GPTZero offer REST APIs for batch scanning and CMS/submission-portal integration.",
       },
     ],
-    lastVerified: "2026-12-26",
+    lastVerified: "2026-12-27",
   },
   {
     slug: "mathpix-vs-mineru",
@@ -1410,22 +1410,22 @@ const BASE_COMPARISONS: ComparisonPage[] = [
     slug: "firecrawl-vs-apify",
     title: "Firecrawl vs Apify: LLM-Ready Markdown Crawling vs Full Scraping Infrastructure",
     metaDescription:
-      "Compare Firecrawl and Apify on docs-to-Markdown conversion, headless browser actors, MCP servers, pricing, and RAG ingestion pipelines.",
+      "Firecrawl vs Apify using official 2026 pricing: Firecrawl bills credits per scraped page, while Apify bills prepaid platform usage plus Actor events, proxies, and compute.",
     pillar: "developer",
     toolASlug: "firecrawl",
     toolBSlug: "apify",
     summary:
-      "Firecrawl is purpose-built to turn documentation sites and web pages into clean LLM Markdown with one API call, while Apify is a full-scale serverless scraping platform with thousands of pre-built Actors.",
+      "The practical split is the invoice line. Firecrawl charges credits for pages, maps, and searches. Apify charges prepaid platform usage, then Actor events, compute units, storage, and proxies. Pick Firecrawl for a documentation URL list; pick Apify for an Actor run with a dataset and a schedule.",
     specRows: [
       {
         dimension: "Pricing",
-        toolAValue: "Hobby from ~$16/mo (3,000 credits); open-source self-host option",
-        toolBValue: "Starter from ~$49/mo (pay-as-you-go compute units above free credit)",
+        toolAValue: "Hobby $19/mo, or $16/mo billed annually, for 15,000 credits; self-host option",
+        toolBValue: "Starter $19/mo with $19 prepaid usage, then pay as you go",
       },
       {
         dimension: "Free Tier",
-        toolAValue: "500 one-time free scrape credits + open-source self-hosting",
-        toolBValue: "$5/month recurring free platform credits",
+        toolAValue: "1,000 credits per month, about 1,000 basic pages, no card required",
+        toolBValue: "$5 free usage per month; unused prepaid usage does not roll over",
       },
       {
         dimension: "Deployment",
@@ -1464,7 +1464,7 @@ const BASE_COMPARISONS: ComparisonPage[] = [
       "You prefer a recurring $5/month free credit for ongoing small scraping jobs.",
     ],
     verdict:
-      "Choose Firecrawl when you need fast, clean docs-to-Markdown ingestion for LLMs and MCP agents; choose Apify when you need industrial-strength anti-bot proxies, pre-built site Actors, and scheduled scraping infrastructure.",
+      "Use Firecrawl when the input is a documentation site and the output should be Markdown or JSON for an agent. Official pricing effective 2026-12-21: Free 1,000 credits/month, Hobby $19/month or $16/month billed annually, Standard $99/month or $83/month billed annually. Use Apify when the target needs a Store Actor, residential proxy, or scheduled dataset run. Official Apify pricing: Free $5/month usage, Starter $19/month, residential proxies $8/GB on Free. Sources: https://www.firecrawl.dev/pricing and https://apify.com/pricing.",
     faqs: [
       {
         question: "Does Firecrawl handle JavaScript-rendered documentation sites?",
@@ -1482,7 +1482,7 @@ const BASE_COMPARISONS: ComparisonPage[] = [
           "Yes. Both Firecrawl and Apify maintain official MCP servers that plug straight into Claude Code, Cursor, and Windsurf.",
       },
     ],
-    lastVerified: "2026-12-26",
+    lastVerified: "2026-12-27",
   },
   {
     slug: "github-copilot-vs-cursor",
