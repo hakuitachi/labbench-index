@@ -79,7 +79,7 @@ export const STEM_WRITING_TOOLS: ToolEntry[] = [
     testedVerdict:
       "Paperpal is one of the strongest academic copy-editing tools available because it understands scholarly register instead of pushing marketing-style prose. Its pre-submission readiness checks and Word/Overleaf support make it a reliable final polish before peer review.",
     lastVerified: "2026-12-26",
-    hasRecurringAffiliate: false,
+    hasRecurringAffiliate: true,
   },
   {
     slug: "writefull",

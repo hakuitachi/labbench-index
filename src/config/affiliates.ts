@@ -124,6 +124,19 @@ export const VERIFIED_RECURRING_AFFILIATES: Record<string, AffiliateProgramMeta>
     payoutPlatform: "Tolt / Rewardful",
     payoutMethod: "PayPal",
     signupUrl: "https://wordvice.ai/affiliates",
+    referralUrl: "https://wordvice.ai/?ref=xiang",
+  },
+  paperpal: {
+    toolSlug: "paperpal",
+    programName: "Paperpal Affiliate Program",
+    commissionSummary: "Approved affiliate program",
+    recurringWindow: "Per approved partner terms",
+    cookieWindow: "Per approved partner terms",
+    payoutPlatform: "Per approved partner terms",
+    payoutMethod: "Per approved partner terms",
+    signupUrl: "https://paperpal.com",
+    referralUrl:
+      "https://paperpal.com/?linkId=lp_726731&sourceId=paperpilotlab&tenantId=paperpal",
   },
   heygen: {
     toolSlug: "heygen",

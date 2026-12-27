@@ -13,6 +13,7 @@ import {
 } from "@/components/Badges";
 import { JsonLd } from "@/components/JsonLd";
 import { RelatedMakerTools } from "@/components/RelatedMakerTools";
+import { OperatorFreeTools } from "@/components/OperatorFreeTools";
 import { MonetizationCta } from "@/components/MonetizationCta";
 import { ConversionOffer } from "@/components/ConversionOffer";
 import { UpdatedDate } from "@/components/UpdatedDate";
@@ -414,6 +415,7 @@ export default async function AnswerDetailPage({ params }: AnswerDetailProps) {
       />
 
       <RelatedMakerTools slug={slug} />
+      <OperatorFreeTools pageKey={`answers:${answer.slug}`} />
       <MonetizationCta />
     </div>
   );

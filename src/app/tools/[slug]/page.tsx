@@ -31,6 +31,7 @@ import {
 } from "@/components/Badges";
 import { JsonLd } from "@/components/JsonLd";
 import { EcosystemLinks } from "@/components/EcosystemLinks";
+import { OperatorFreeTools } from "@/components/OperatorFreeTools";
 import { EmbedBadgeBox } from "@/components/EmbedBadgeBox";
 import { withDefaultSocialImage } from "@/lib/seo";
 import { RelatedReading } from "@/components/RelatedReading";
@@ -564,6 +565,7 @@ export default async function ToolDetailPage({ params }: ToolPageProps) {
         </section>
       ) : null}
 
+      <OperatorFreeTools pageKey={`tools:${tool.slug}`} />
       <EcosystemLinks />
     </div>
   );
