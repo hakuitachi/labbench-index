@@ -14,6 +14,11 @@ import {
 import { JsonLd } from "@/components/JsonLd";
 import { RelatedMakerTools } from "@/components/RelatedMakerTools";
 import { MonetizationCta } from "@/components/MonetizationCta";
+import { ConversionOffer } from "@/components/ConversionOffer";
+import { UpdatedDate } from "@/components/UpdatedDate";
+import { getConversionOffers } from "@/lib/conversion-offers";
+import { getContentDates } from "@/lib/content-dates";
+import { articleDatesJsonLd, withDefaultSocialImage } from "@/lib/seo";
 
 interface AnswerDetailProps {
   params: Promise<{ slug: string }>;
@@ -32,7 +37,7 @@ export async function generateMetadata({
     return { title: "Answer Not Found" };
   }
 
-  return {
+  return withDefaultSocialImage({
     title: answer.question,
     description: answer.metaDescription,
     alternates: {
@@ -49,7 +54,7 @@ export async function generateMetadata({
       title: answer.question,
       description: answer.metaDescription,
     },
-  };
+  });
 }
 
 export default async function AnswerDetailPage({ params }: AnswerDetailProps) {
@@ -58,6 +63,16 @@ export default async function AnswerDetailPage({ params }: AnswerDetailProps) {
   if (!answer) {
     notFound();
   }
+
+  const dates = getContentDates(answer.slug);
+  const conversionOffers = getConversionOffers("answers", answer.slug);
+  const articleJsonLd = articleDatesJsonLd({
+    headline: answer.question,
+    description: answer.metaDescription,
+    url: `${SITE.url}/answers/${answer.slug}`,
+    datePublished: dates.datePublished,
+    dateModified: dates.dateModified,
+  });
 
   const faqJsonLd = {
     "@context": "https://schema.org",
@@ -111,6 +126,7 @@ export default async function AnswerDetailPage({ params }: AnswerDetailProps) {
     <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6 lg:px-8">
       <JsonLd data={faqJsonLd} />
       <JsonLd data={breadcrumbJsonLd} />
+      <JsonLd data={articleJsonLd} />
 
       {/* Breadcrumb */}
       <nav
@@ -138,6 +154,10 @@ export default async function AnswerDetailPage({ params }: AnswerDetailProps) {
           <span className="font-mono text-xs text-ink-500">
             Verified {answer.lastVerified}
           </span>
+          <UpdatedDate
+            datePublished={dates.datePublished}
+            dateModified={dates.dateModified}
+          />
         </div>
 
         <h1 className="mt-3 text-3xl font-semibold tracking-tight text-ink-950 sm:text-4xl">
@@ -158,6 +178,8 @@ export default async function AnswerDetailPage({ params }: AnswerDetailProps) {
           </p>
         </div>
       </header>
+
+      <ConversionOffer offers={conversionOffers} />
 
       {/* Tested Tools Comparison Table */}
       <section aria-labelledby="recommended-tools-heading" className="mt-10">

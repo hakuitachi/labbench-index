@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { SITE } from "@/config/site";
 import { ANSWERS, BEST_GUIDES, COMPARISONS, TOOLS } from "@/data";
+import { getContentDates, LISTING_DATES } from "@/lib/content-dates";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = SITE.url;
@@ -15,7 +16,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${baseUrl}/best`,
-      lastModified,
+      lastModified: new Date(LISTING_DATES.best.dateModified),
       changeFrequency: "weekly",
       priority: 0.95,
     },
@@ -33,7 +34,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${baseUrl}/answers`,
-      lastModified,
+      lastModified: new Date(LISTING_DATES.answers.dateModified),
       changeFrequency: "weekly",
       priority: 0.9,
     },
@@ -69,14 +70,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const answerRoutes: MetadataRoute.Sitemap = ANSWERS.map((answer) => ({
     url: `${baseUrl}/answers/${answer.slug}`,
-    lastModified: new Date(answer.lastVerified),
+    lastModified: new Date(getContentDates(answer.slug).dateModified),
     changeFrequency: "monthly",
     priority: 0.85,
   }));
 
   const bestGuideRoutes: MetadataRoute.Sitemap = BEST_GUIDES.map((guide) => ({
     url: `${baseUrl}/best/${guide.slug}`,
-    lastModified: new Date(guide.lastVerified),
+    lastModified: new Date(getContentDates(guide.slug).dateModified),
     changeFrequency: "monthly",
     priority: 0.9,
   }));

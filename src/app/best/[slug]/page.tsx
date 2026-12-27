@@ -36,6 +36,11 @@ import {
 } from "@/components/Badges";
 import { JsonLd } from "@/components/JsonLd";
 import { MonetizationCta } from "@/components/MonetizationCta";
+import { ConversionOffer } from "@/components/ConversionOffer";
+import { UpdatedDate } from "@/components/UpdatedDate";
+import { getConversionOffers } from "@/lib/conversion-offers";
+import { getContentDates } from "@/lib/content-dates";
+import { articleDatesJsonLd, withDefaultSocialImage } from "@/lib/seo";
 import type { AnswerPage, ComparisonPage } from "@/types/directory";
 
 interface BestGuideDetailProps {
@@ -55,7 +60,7 @@ export async function generateMetadata({
     return { title: "Guide Not Found" };
   }
 
-  return {
+  return withDefaultSocialImage({
     title: guide.title,
     description: guide.metaDescription,
     alternates: {
@@ -72,7 +77,7 @@ export async function generateMetadata({
       title: guide.title,
       description: guide.metaDescription,
     },
-  };
+  });
 }
 
 export default async function BestGuideDetailPage({
@@ -94,6 +99,16 @@ export default async function BestGuideDetailPage({
   const relatedAnswers = guide.relatedAnswerSlugs
     .map((aSlug) => getAnswerBySlug(aSlug))
     .filter((a): a is AnswerPage => Boolean(a));
+
+  const dates = getContentDates(guide.slug);
+  const conversionOffers = getConversionOffers("best", guide.slug);
+  const articleJsonLd = articleDatesJsonLd({
+    headline: guide.title,
+    description: guide.metaDescription,
+    url: `${SITE.url}/best/${guide.slug}`,
+    datePublished: dates.datePublished,
+    dateModified: dates.dateModified,
+  });
 
   const itemListJsonLd = {
     "@context": "https://schema.org",
@@ -156,6 +171,7 @@ export default async function BestGuideDetailPage({
       <JsonLd data={itemListJsonLd} />
       <JsonLd data={faqJsonLd} />
       <JsonLd data={breadcrumbJsonLd} />
+      <JsonLd data={articleJsonLd} />
 
       {/* Breadcrumb */}
       <nav
@@ -185,6 +201,10 @@ export default async function BestGuideDetailPage({
           <span className="font-mono text-xs text-ink-500">
             {sortedPicks.length} Tested Picks · Verified {guide.lastVerified}
           </span>
+          <UpdatedDate
+            datePublished={dates.datePublished}
+            dateModified={dates.dateModified}
+          />
         </div>
 
         <h1 className="mt-3 text-3xl font-semibold tracking-tight text-ink-950 sm:text-4xl">
@@ -208,6 +228,8 @@ export default async function BestGuideDetailPage({
           </p>
         </div>
       </header>
+
+      <ConversionOffer offers={conversionOffers} />
 
       {/* Quick-Pick Podium (Top 3 Ranked Awards) */}
       {podiumPicks.length > 0 ? (
