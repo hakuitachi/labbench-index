@@ -93,6 +93,7 @@ export const VERIFIED_RECURRING_AFFILIATES: Record<string, AffiliateProgramMeta>
     payoutPlatform: "Rewardful",
     payoutMethod: "PayPal (min $20 monthly)",
     signupUrl: "https://gptzero.getrewardful.com/signup",
+    referralUrl: "https://gptzero.me?via=xiang",
   },
   elevenlabs: {
     toolSlug: "elevenlabs",
