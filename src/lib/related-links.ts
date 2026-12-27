@@ -3,7 +3,6 @@ import {
   BEST_GUIDES,
   COMPARISONS,
   getAnswerBySlug,
-  getBestGuideBySlug,
   getComparisonBySlug,
 } from "@/data";
 import type { AnswerPage, BestGuide, ComparisonPage } from "@/types/directory";
@@ -115,25 +114,64 @@ export function getAnswersForComparison(
   }).slice(0, limit);
 }
 
-export function getRelatedBestGuides(guideSlug: string, limit = 3): BestGuide[] {
-  const guide = getBestGuideBySlug(guideSlug);
-  if (!guide) return [];
+const BEST_GUIDE_CLUSTERS: string[][] = [
+  [
+    "best-ai-voice-and-tts-apis-for-research-explainers-2026",
+    "best-elevenlabs-alternatives-for-developers-voice-agents-2026",
+  ],
+  [
+    "best-ai-workflow-automation-tools-2026",
+    "best-web-scraping-apis-for-ai-agents-and-rag-2026",
+    "best-firecrawl-alternatives-for-llm-markdown-extraction-2026",
+    "best-apify-alternatives-for-scheduled-web-scraping-2026",
+  ],
+  [
+    "best-ai-literature-review-tools-2026",
+    "best-consensus-alternatives-for-evidence-based-academic-search-2026",
+  ],
+  [
+    "best-ai-citation-and-retraction-checkers-2026",
+    "best-reference-managers-for-phd-and-ieee-2026",
+    "best-chrome-extensions-for-academic-citations-and-ai-math-2026",
+    "best-academic-writing-and-grammar-ai-tools-2026",
+  ],
+  [
+    "best-latex-editors-and-overleaf-alternatives-2026",
+    "best-pdf-to-latex-and-math-ocr-tools-2026",
+    "best-scientific-figure-and-diagram-tools-2026",
+  ],
+  [
+    "best-mcp-servers-for-coding-agents-2026",
+    "best-local-offline-ai-coding-assistants-2026",
+  ],
+];
 
-  const index = BEST_GUIDES.findIndex((item) => item.slug === guideSlug);
-  const neighbors: BestGuide[] = [];
-  if (BEST_GUIDES.length > 1 && index >= 0) {
-    neighbors.push(BEST_GUIDES[(index + 1) % BEST_GUIDES.length]);
-    neighbors.push(BEST_GUIDES[(index - 1 + BEST_GUIDES.length) % BEST_GUIDES.length]);
+function buildRelatedBestGuideMap(limit = 3): Map<string, BestGuide[]> {
+  const bySlug = new Map(BEST_GUIDES.map((guide) => [guide.slug, guide]));
+  const related = new Map<string, BestGuide[]>();
+
+  for (const cluster of BEST_GUIDE_CLUSTERS) {
+    for (const slug of cluster) {
+      const peers = cluster
+        .filter((peer) => peer !== slug)
+        .map((peer) => bySlug.get(peer))
+        .filter((guide): guide is BestGuide => Boolean(guide))
+        .slice(0, limit);
+      related.set(slug, peers);
+    }
   }
 
-  const sameCategory = BEST_GUIDES.filter(
-    (candidate) =>
-      candidate.slug !== guideSlug &&
-      candidate.categoryLabel === guide.categoryLabel &&
-      !neighbors.some((item) => item.slug === candidate.slug),
-  );
+  for (const guide of BEST_GUIDES) {
+    if (!related.has(guide.slug)) related.set(guide.slug, []);
+  }
 
-  return [...neighbors, ...sameCategory].slice(0, limit);
+  return related;
+}
+
+const RELATED_BEST_GUIDES = buildRelatedBestGuideMap();
+
+export function getRelatedBestGuides(guideSlug: string, limit = 3): BestGuide[] {
+  return (RELATED_BEST_GUIDES.get(guideSlug) ?? []).slice(0, limit);
 }
 
 export function getComparisonsForAnswer(

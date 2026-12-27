@@ -791,7 +791,7 @@ const BASE_COMPARISONS: ComparisonPage[] = [
     toolASlug: "originality-ai",
     toolBSlug: "gptzero",
     summary:
-      "These tools solve different screening jobs. Originality.ai's official pricing bundles AI detection and plagiarism checks, with a free limited plan and Pro at $14.95/month or $12.95/month billed yearly. GPTZero's official pages describe a free plan of 10,000 words per month, sentence highlights, Google Docs writing replay, and classroom integrations. Neither score is proof of misconduct.",
+      "Use the product that matches the review setting. A publisher desk usually wants Originality.ai's combined AI and plagiarism credits. A classroom usually wants GPTZero's free monthly word allowance, sentence highlights, and Google Docs writing replay. A detector score is not a misconduct finding.",
     specRows: [
       {
         dimension: "Pricing",
@@ -1415,7 +1415,7 @@ const BASE_COMPARISONS: ComparisonPage[] = [
     toolASlug: "firecrawl",
     toolBSlug: "apify",
     summary:
-      "Choose by billing unit and target type. Firecrawl's official pricing charges 1 credit per basic scraped or crawled page. Apify's official pricing charges prepaid platform usage, Actor events, compute units, and proxies. Firecrawl fits documentation-to-Markdown jobs; Apify fits Actor-backed or anti-bot targets.",
+      "The practical split is the invoice line. Firecrawl charges credits for pages, maps, and searches. Apify charges prepaid platform usage, then Actor events, compute units, storage, and proxies. Pick Firecrawl for a documentation URL list; pick Apify for an Actor run with a dataset and a schedule.",
     specRows: [
       {
         dimension: "Pricing",

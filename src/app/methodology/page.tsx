@@ -9,6 +9,7 @@ import {
 import { SITE } from "@/config/site";
 import { TOOLS } from "@/data";
 import { withDefaultSocialImage } from "@/lib/seo";
+import { HubLinks } from "@/components/HubLinks";
 
 export const metadata: Metadata = withDefaultSocialImage({
   title: "Editorial Methodology & FTC Disclosure — LabBench Index",
@@ -278,6 +279,8 @@ export default function MethodologyPage() {
           </p>
         </div>
       </section>
+
+      <HubLinks heading="Apply the rubric on guides, answers, and comparisons" />
     </div>
   );
 }

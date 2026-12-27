@@ -502,79 +502,79 @@ export const BEST_GUIDES_WAVE3B: BestGuide[] = [
     title: "Best Apify Alternatives for Scheduled Web Scraping & AI Data (2026)",
     shortTitle: "Best Apify Alternatives for Scheduled Scraping",
     metaDescription:
-      "Scheduled scraping alternatives to Apify: Firecrawl for API Markdown jobs, Browserbase for custom Playwright sessions, Crawl4AI plus n8n for self-hosted cron, and when an Apify Actor is still cheaper.",
+      "Replace an Apify schedule only when the job needs a different runner: n8n cron, a Firecrawl HTTP call, a Browserbase Playwright session, or a self-hosted Crawl4AI worker.",
     pillar: "developer",
     categoryLabel: "Web Scraping & Workflow Automation",
     testedVerdict:
-      "Treat this as a scheduling decision, not a Markdown-quality contest. Keep Apify when a maintained Actor already covers the registry and the official Free or Starter plan is enough. Move a recurring docs job to Firecrawl if you only need Markdown from known URLs. Use Browserbase when the schedule runs your own Playwright script. Use Crawl4AI with n8n when the cron, storage, and crawler should stay on your own server.",
+      "A schedule needs a clock, a spend cap, and a place to store the run. Apify already combines those for Actor jobs: official pricing lists Free with $5 monthly usage and Starter at $19/month, and unused prepaid usage expires at cycle end. Leave Apify when the clock should live in n8n, the fetch should be a Firecrawl HTTP call, the browser session should be your own Playwright script on Browserbase, or the worker should be a self-hosted Crawl4AI container.",
     testingNotes:
-      "This page is about recurring jobs, not one-off RAG ingestion. Limits and prices come from the vendors' public pricing pages checked on 2026-12-27. No new scheduled-run benchmark is claimed.",
+      "This page follows a recurring job from trigger to stored output. It cites official Apify and Firecrawl pricing checked on 2026-12-27. It does not claim a new cron benchmark.",
     picks: [
       {
         rank: 1,
-        toolSlug: "firecrawl",
-        awardLabel: "Best API-First Alternative for Docs & Structured JSON",
+        toolSlug: "n8n",
+        awardLabel: "Self-hosted clock, webhook, and alert router",
         whyItWon:
-          "Clean REST/SDK/MCP interface for scraping, site mapping, and schema extraction without configuring Apify Actor memory or dataset storage.",
+          "n8n replaces the schedule around a scrape: cron trigger, HTTP call, dedupe, and Slack or email delivery. It is an orchestrator, not a crawler, so the fetch still comes from Firecrawl, Crawl4AI, Browserbase, or Apify.",
         keyLimitation:
-          "Does not include a 3,000+ Actor marketplace for niche vertical platforms or native cron scheduling UI (pair with n8n or GitHub Actions).",
+          "Self-hosting means you run the server, backups, and credentials. n8n does not supply residential proxies or a scraper marketplace.",
         bestForLine:
-          "Developers wanting a simple HTTP endpoint to feed scheduled web Markdown into RAG or LLM workflows.",
+          "Teams leaving Apify because they want the timetable and alert routing on their own infrastructure.",
       },
       {
         rank: 2,
         toolSlug: "browserbase",
-        awardLabel: "Best Cloud Infrastructure Alternative for Custom Playwright/Puppeteer",
+        awardLabel: "Scheduled Playwright sessions without Actor packaging",
         whyItWon:
-          "Gives your existing Playwright or Stagehand scripts managed cloud stealth browsers, persistent login sessions, and debugging replays without Actor packaging.",
+          "Use Browserbase when the recurring job is your own Playwright script and the missing piece is a hosted browser, login state, and a session replay. The clock still lives in n8n or another scheduler.",
         keyLimitation:
-          "You write and maintain the browser script yourself rather than renting a turnkey marketplace scraper.",
+          "You maintain the script. Browserbase does not provide an Actor marketplace or Apify-style dataset storage.",
         bestForLine:
-          "Engineering teams running custom Playwright automation at scale behind logins or CAPTCHAs.",
+          "Engineering teams whose scheduled scrape is custom browser code behind a login.",
       },
       {
         rank: 3,
         toolSlug: "crawl4ai",
         awardLabel: "Best Self-Hosted Open-Source Alternative for High Volume",
         whyItWon:
-          "Apache-2.0 Python crawler running on your own cron/VPS with zero compute-unit or per-page fees and built-in LLM Markdown pruning.",
+          "Crawl4AI is the fetch worker a cron job can start on your own machine. The Apache-2.0 project has no per-page fee; you supply the timetable, storage, and any proxy.",
         keyLimitation:
-          "Requires managing your own proxy subscriptions and browser container stability.",
+          "A failed overnight run is your incident. There is no hosted dataset, webhook, or usage cap unless you add them.",
         bestForLine:
-          "Cost-conscious engineering teams running high-frequency scrapes on predictable domains.",
+          "Predictable domains that should be crawled on a private schedule without Actor billing.",
       },
       {
         rank: 4,
         toolSlug: "apify",
-        awardLabel: "When Apify Actor Store Still Wins",
+        awardLabel: "Keep Apify when the Actor and schedule already exist",
         whyItWon:
-          "Unbeatable when a maintained pay-per-event Actor already parses your exact target (e.g., SEC EDGAR Form D, EU TED/UK tenders, BODACC, Google Scholar) with built-in scheduling, proxies, and hosted MCP.",
+          "Stay on Apify when a maintained pay-per-event Actor already parses the registry and the built-in schedule is enough. Official pricing lists Free with $5 monthly usage, Starter at $19/month, and residential proxies from $8/GB on Free.",
         keyLimitation:
-          "Compute-unit and third-party Actor pricing require explicit budget caps to avoid surprise overages.",
+          "Set a usage limit before the next run. Official docs say unused prepaid usage expires at the end of the billing cycle. Source: https://apify.com/pricing.",
         bestForLine:
           "Teams that prefer paying fractions of a cent per event over maintaining brittle custom scrapers.",
       },
       {
         rank: 5,
         toolSlug: "playwright-mcp",
-        awardLabel: "Best Free Local Alternative for Agent-Driven Browser Runs",
+        awardLabel: "Local browser checks between scheduled runs",
         whyItWon:
-          "Microsoft's official MCP server lets coding agents interactively test and scrape local or VPN-gated sites via accessibility snapshots at $0 cost.",
+          "Playwright MCP is useful when a person or coding agent needs to inspect a page between scheduled runs. It is a local browser tool, not a replacement for Apify's cloud timetable.",
         keyLimitation:
-          "Local stdio execution only—not a cloud scheduler or residential proxy network.",
+          "It has no hosted cron, dataset, or proxy pool. A recurring production scrape still needs a scheduler and a fetcher.",
         bestForLine:
-          "Interactive developer workflows, intranet scraping, and QA verification.",
+          "Debugging a scheduled target locally before the next timed run.",
       },
       {
         rank: 6,
-        toolSlug: "n8n",
-        awardLabel: "Best Self-Hosted Scheduler & Alerting Orchestrator",
+        toolSlug: "pipedream",
+        awardLabel: "Code-first hosted cron and webhook runner",
         whyItWon:
-          "Replaces Apify's scheduler + webhook glue with visual cron triggers, HTTP/Crawl4AI/Firecrawl calls, LLM diffing, deduplication, and Slack/Notion/CRM delivery.",
+          "Pipedream is the hosted alternative when the schedule should stay in the cloud but the scrape itself is an HTTP step. It runs timed workflows and can call a crawler API without an Apify Actor.",
         keyLimitation:
-          "Orchestrator rather than a stealth browser fleet—still pairs with Firecrawl, Crawl4AI, or Apify for heavy JS targets.",
+          "It does not crawl pages by itself. You still choose the fetch tool and pay Pipedream for workflow execution.",
         bestForLine:
-          "Running scheduled daily/hourly scraping and AI alerting pipelines on a $5–$10/mo VPS.",
+          "Developers who want a hosted timetable and custom code, without Apify Actor packaging.",
       },
     ],
     relatedComparisonSlugs: [

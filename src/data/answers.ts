@@ -1226,7 +1226,7 @@ const BASE_ANSWERS: AnswerPage[] = [
     pillar: "developer",
     topicTag: "Web Scraping & RAG",
     directAnswer:
-      "If the target is a public docs site, Firecrawl is the shorter path: call `/scrape` or `/crawl`, keep Markdown, and check the official credit table before a large run. If the docs portal blocks ordinary fetches, move to Apify and its Website Content Crawler or a site-specific Actor. If Context7 already indexes that library, do not crawl it at all.",
+      "Start with the docs themselves. If Context7 already serves that library, use it and skip the crawl. If the pages are public, fetch them with Firecrawl and keep the Markdown. If the portal blocks ordinary requests, switch to an Apify Actor. Check `/llms.txt` before spending crawl credits.",
     recommendations: [
       {
         toolSlug: "firecrawl",

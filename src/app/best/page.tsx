@@ -8,6 +8,7 @@ import { MonetizationCta } from "@/components/MonetizationCta";
 import { UpdatedDate } from "@/components/UpdatedDate";
 import { JsonLd } from "@/components/JsonLd";
 import { LISTING_DATES } from "@/lib/content-dates";
+import { HubLinks } from "@/components/HubLinks";
 import {
   articleDatesJsonLd,
   breadcrumbJsonLd,
@@ -186,13 +187,6 @@ export default function BestGuidesIndexPage() {
             dateModified={dates.dateModified}
           />
         </div>
-        <p className="mt-3 text-sm leading-relaxed text-ink-700">
-          Prefer an interactive shortlist? Open the{" "}
-          <Link href="/stack-finder" className="font-medium text-indigo-600 hover:underline">
-            AI Research &amp; Dev Stack Finder
-          </Link>{" "}
-          to match a workflow, budget, and local-privacy constraint to verified tools.
-        </p>
       </header>
 
       {renderSection(
@@ -207,6 +201,11 @@ export default function BestGuidesIndexPage() {
         "Developer AI & MCP",
         devGuides,
       )}
+
+      <HubLinks
+        current="/best"
+        heading="Use a guide with an answer, comparison, or stack"
+      />
 
       <MonetizationCta />
     </div>
