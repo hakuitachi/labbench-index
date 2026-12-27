@@ -528,7 +528,8 @@ export default async function BestGuideDetailPage({
                       {tool?.isMakerProduct ? (
                         <FeaturedBadge label="Maker Product" />
                       ) : null}
-                      {tool?.hasRecurringAffiliate ? (
+                      {tool?.hasRecurringAffiliate ||
+                      outbound?.isAffiliateActive ? (
                         <SponsoredBadge label="Affiliate Eligible" />
                       ) : null}
                     </div>

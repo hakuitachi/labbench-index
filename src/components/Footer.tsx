@@ -31,7 +31,7 @@ export function Footer() {
               <span className="font-mono font-semibold uppercase tracking-wider text-ink-950">
                 Disclosure:{" "}
               </span>
-              Some outbound links may earn a recurring affiliate commission or
+              Some outbound links may earn an affiliate commission or
               appear in clearly labeled{" "}
               <span className="font-mono text-ink-900">Sponsored</span>{" "}
               placements (<code className="font-mono">rel=&quot;sponsored&quot;</code>

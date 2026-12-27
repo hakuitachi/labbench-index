@@ -78,17 +78,16 @@ export function OperatorFreeTools({ pageKey }: { pageKey: string }) {
       className="mt-10 rounded-xl border border-surface-200 bg-white p-5 shadow-sm sm:p-6"
     >
       <p className="font-mono text-[11px] font-semibold uppercase tracking-widest text-emerald-700">
-        Free tools from the LabBench Index operator
+        Free tools
       </p>
       <h2
         id={`operator-free-tools-${pageKey.replace(/[^a-z0-9]+/gi, "-")}`}
         className="mt-1 text-lg font-semibold tracking-tight text-ink-950 sm:text-xl"
       >
-        Specific maker tools for this workflow
+        Useful free tools for this workflow
       </h2>
       <p className="mt-2 text-sm leading-relaxed text-ink-700">
-        These are products made by the operator of LabBench Index. Each link
-        opens the specific free tool or plugin page, not a generic homepage.
+        These are products made by the operator of LabBench Index.
       </p>
       <ul className="mt-4 grid grid-cols-1 gap-3 md:grid-cols-2">
         {ids.map((id) => {
@@ -111,8 +110,7 @@ export function OperatorFreeTools({ pageKey }: { pageKey: string }) {
                 />
               </a>
               <p className="mt-1.5 text-xs leading-relaxed text-ink-700">
-                {tool.description} Product made by the operator of LabBench
-                Index.
+                {tool.description}
               </p>
             </li>
           );

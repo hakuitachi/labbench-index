@@ -12,7 +12,10 @@ import {
   XCircle,
 } from "lucide-react";
 import { SITE } from "@/config/site";
-import { getOutboundUrl } from "@/config/affiliates";
+import {
+  getActiveAffiliateDisclosure,
+  getOutboundUrl,
+} from "@/config/affiliates";
 import { SPONSORED_LINK_REL } from "@/config/monetization";
 import {
   TOOLS,
@@ -195,7 +198,7 @@ export default async function ToolDetailPage({ params }: ToolPageProps) {
           ) : tool.featured ? (
             <FeaturedBadge label="Featured" />
           ) : null}
-          {tool.hasRecurringAffiliate ? (
+          {tool.hasRecurringAffiliate || isAffiliateActive ? (
             <SponsoredBadge label="Affiliate Eligible" />
           ) : null}
         </div>
@@ -259,7 +262,7 @@ export default async function ToolDetailPage({ params }: ToolPageProps) {
               {tool.isMakerProduct
                 ? `${tool.name} is an open/maker utility maintained by LabFlow Studio, the team behind LabBench Index. It is evaluated under the same public 1–10 rubric as every third-party tool.`
                 : isAffiliateActive
-                  ? `The outbound link below is a verified affiliate link (rel="sponsored"). LabBench Index may earn a recurring commission if you subscribe, at no extra cost to you. Editorial scores remain independent.`
+                  ? getActiveAffiliateDisclosure(tool.slug)
                   : tool.hasRecurringAffiliate
                     ? `${tool.name} operates a verified partner/affiliate program. Outbound links are tagged rel="sponsored" in accordance with FTC guidelines; our 1–10 tested score is independent of partner status.`
                     : `LabBench Index is reader-supported. Outbound links go directly to ${tool.name}'s official website, and our 1–10 tested scores are never influenced by commercial relationships.`}{" "}

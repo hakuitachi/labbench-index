@@ -197,7 +197,7 @@ export default function MethodologyPage() {
                 />
                 <span>
                   <strong className="font-semibold text-ink-950">
-                    Recurring Affiliate Links:
+                    Affiliate Links:
                   </strong>{" "}
                   A subset of listed tools run verified affiliate programs.
                   Outbound links for active or eligible affiliate programs carry{" "}
