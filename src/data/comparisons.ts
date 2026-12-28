@@ -172,7 +172,7 @@ const BASE_COMPARISONS: ComparisonPage[] = [
       {
         dimension: "Pricing",
         toolAValue: "Unlimited plan from ~$12/mo (annual) or ~$20/mo",
-        toolBValue: "Prime from ~$11.50/mo (annual) or ~$25/mo",
+        toolBValue: "Prime from ~$12/mo billed annually or ~$25/mo",
       },
       {
         dimension: "Free Tier",
@@ -250,7 +250,7 @@ const BASE_COMPARISONS: ComparisonPage[] = [
       {
         dimension: "Pricing",
         toolAValue: "From ~$6–$15/mo depending on billing cycle; institutional licenses",
-        toolBValue: "Prime from ~$11.50/mo (annual) or ~$25/mo",
+        toolBValue: "Prime from ~$12/mo billed annually or ~$25/mo",
       },
       {
         dimension: "Free Tier",
