@@ -10,9 +10,11 @@ type CopyKind = "html" | "markdown";
 export function EmbedBadgeBox({
   slug,
   toolName,
+  hasTestedScore = true,
 }: {
   slug: string;
   toolName: string;
+  hasTestedScore?: boolean;
 }) {
   const [theme, setTheme] = useState<BadgeTheme>("light");
   const [copied, setCopied] = useState<CopyKind | null>(null);
@@ -60,7 +62,8 @@ export function EmbedBadgeBox({
           <p className="mt-2 text-sm leading-relaxed text-ink-700">
             Is {toolName} your product? Add this crisp &ldquo;Featured on
             LabBench Index&rdquo; badge to your website, docs, or GitHub README
-            and link it straight back to this tested profile.
+            and link it straight back to this{" "}
+            {hasTestedScore ? "tested profile" : "profile"}.
           </p>
 
           <div

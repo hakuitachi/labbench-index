@@ -143,11 +143,11 @@ export function DirectoryExplorer({
       if (sortBy === "free-first") {
         const rankDiff = pricingSortRank(a) - pricingSortRank(b);
         if (rankDiff !== 0) return rankDiff;
-        return b.testedScore - a.testedScore;
+        return (b.testedScore ?? -1) - (a.testedScore ?? -1);
       }
       // score-desc
-      if (b.testedScore !== a.testedScore) {
-        return b.testedScore - a.testedScore;
+      if ((b.testedScore ?? -1) !== (a.testedScore ?? -1)) {
+        return (b.testedScore ?? -1) - (a.testedScore ?? -1);
       }
       return a.name.localeCompare(b.name);
     });

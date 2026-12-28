@@ -117,7 +117,7 @@ export const COMPARISONS_WAVE3B: ComparisonPage[] = [
       },
       {
         dimension: "BibTeX & Citation Verification",
-        toolAValue: "BibTeX/RIS export per paper; pair with CiteGuard or CiteCheck BibTeX for retraction & DOI audits",
+        toolAValue: "BibTeX/RIS export per paper; pair with CiteGuard or CiteCheck for BibTeX for DOI audits",
         toolBValue: "Structured reference lists with DOIs and relevance scores; export and verify via Zotero + CiteGuard",
       },
       {
@@ -137,7 +137,7 @@ export const COMPARISONS_WAVE3B: ComparisonPage[] = [
       "You are willing to wait 3–6 minutes for an agent to read hundreds of candidate abstracts, chase citations, and rank the 20–50 most relevant papers.",
     ],
     verdict:
-      "Consensus and Undermind complement rather than replace each other: use Consensus for fast, everyday empirical sanity checks and evidence direction, and run Undermind when you need exhaustive prior-art recall on a narrow technical problem. Whichever you export BibTeX from, run CiteGuard or CiteCheck BibTeX before submission to catch retractions and stale arXiv entries.",
+      "Consensus and Undermind complement rather than replace each other: use Consensus for fast, everyday empirical sanity checks and evidence direction, and run Undermind when you need exhaustive prior-art recall on a narrow technical problem. Whichever you export BibTeX from, run CiteGuard or CiteCheck for BibTeX before submission. CiteCheck retraction and arXiv-to-published checks are Pro features.",
     faqs: [
       {
         question: "Why does Undermind take several minutes while Consensus answers in seconds?",
@@ -147,7 +147,7 @@ export const COMPARISONS_WAVE3B: ComparisonPage[] = [
       {
         question: "Can I export BibTeX from Consensus and Undermind directly into Overleaf?",
         answer:
-          "Yes, both provide DOI-backed references that can be exported to BibTeX or imported into Zotero. Before submitting to IEEE, ACM, or a journal, audit the resulting `.bib` file with CiteGuard or CiteCheck BibTeX to upgrade arXiv preprints to published venues and flag any retracted studies.",
+          "Yes, both provide DOI-backed references that can be exported to BibTeX or imported into Zotero. Before submitting to IEEE, ACM, or a journal, audit the resulting `.bib` file with CiteGuard or CiteCheck for BibTeX. CiteCheck Pro can flag retractions and arXiv preprints that have a published version.",
       },
       {
         question: "Which tool is better for biomedical systematic reviews?",
@@ -155,7 +155,7 @@ export const COMPARISONS_WAVE3B: ComparisonPage[] = [
           "Consensus is faster for initial scoping and filtering by RCT or meta-analysis design, while Undermind excels at catching hard-to-find edge studies. For full PRISMA tabular extraction across uploaded PDFs, pair either one with Elicit.",
       },
     ],
-    lastVerified: "2026-12-26",
+    lastVerified: "2026-12-28",
   },
   {
     slug: "firecrawl-vs-tavily",

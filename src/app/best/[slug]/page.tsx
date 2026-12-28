@@ -553,7 +553,7 @@ export default async function BestGuideDetailPage({
                     ) : null}
                   </div>
 
-                  {tool ? (
+                  {tool && typeof tool.testedScore === "number" ? (
                     <div className="flex shrink-0 flex-col items-start gap-1 sm:items-end">
                       <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-ink-500">
                         Tested Score
@@ -667,7 +667,10 @@ export default async function BestGuideDetailPage({
                     href={`/tools/${pick.toolSlug}`}
                     className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-indigo-600 hover:text-indigo-700 hover:underline"
                   >
-                    Read Full {tool ? tool.name : pick.toolSlug} Review
+                    Read Full {tool ? tool.name : pick.toolSlug}{" "}
+                    {tool && typeof tool.testedScore === "number"
+                      ? "Review"
+                      : "profile"}
                     <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </Link>
 

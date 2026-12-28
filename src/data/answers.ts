@@ -6,11 +6,11 @@ const BASE_ANSWERS: AnswerPage[] = [
     slug: "best-ai-tools-for-latex-academic-papers-with-citation-verification",
     question: "What Are the Best AI Tools for LaTeX Academic Papers with Citation Verification?",
     metaDescription:
-      "Verified stack of AI tools for writing LaTeX papers without broken macros or hallucinated citations: Overleaf, Writefull, Zotero, Scite, and CiteCheck BibTeX.",
+      "Stack of tools for writing LaTeX papers without broken macros or hallucinated citations: Overleaf, Writefull, Zotero, Scite, and CiteCheck for BibTeX.",
     pillar: "stem",
     topicTag: "LaTeX & Citations",
     directAnswer:
-      "For LaTeX manuscripts with verified citations, pair Overleaf or VS Code LaTeX Workshop for compilation, Writefull for LaTeX-safe copy-editing, Zotero for Better BibTeX management, and Scite or CiteCheck BibTeX to verify DOIs, retractions, and contrasting evidence. Never trust a general LLM to generate raw BibTeX entries without automated Crossref or DOI validation.",
+      "For LaTeX manuscripts with verified citations, pair Overleaf or VS Code LaTeX Workshop for compilation, Writefull for LaTeX-safe copy-editing, Zotero for Better BibTeX management, and Scite or CiteCheck for BibTeX to check DOIs and titles. CiteCheck for BibTeX retraction alerts are a Pro feature. Never trust a general LLM to generate raw BibTeX entries without Crossref or DOI validation.",
     recommendations: [
       {
         toolSlug: "overleaf",
@@ -40,7 +40,7 @@ const BASE_ANSWERS: AnswerPage[] = [
         toolSlug: "citecheck-bibtex",
         role: "Automated `.bib` DOI & Hallucination Checker",
         whyItFits:
-          "Validates every entry in your `.bib` file against Crossref, arXiv, and Semantic Scholar metadata to catch fabricated or mismatched citations.",
+          "Disclosure: made by the LabBench Index operator. Free checks cover offline `.bib` hygiene and Crossref verification for the first 30 entries of the current file. Pro adds OpenAlex, retractions, and arXiv-to-published detection.",
         watchOut:
           "Always manually inspect preprints and workshop papers that lack standard DOIs.",
       },
@@ -67,7 +67,7 @@ const BASE_ANSWERS: AnswerPage[] = [
       {
         step: "3. Audit your `.bib` file before submission",
         detail:
-          "Run CiteCheck BibTeX and Scite Reference Check to catch retracted papers, author typos, and missing venue fields.",
+          "Run CiteCheck for BibTeX Pro and Scite Reference Check to catch retracted papers, title mismatches, and missing required fields. Free CiteCheck checks do not include retractions.",
       },
       {
         step: "4. Compile cleanly in the target venue template",
@@ -84,7 +84,7 @@ const BASE_ANSWERS: AnswerPage[] = [
       {
         question: "Can I use Cursor or Claude Code to edit LaTeX papers safely?",
         answer:
-          "Yes, when paired with local LaTeX Workshop, Zotero MCP, and a final CiteCheck BibTeX pass so the agent only cites keys that already exist in your verified `.bib` file.",
+          "Yes, when paired with local LaTeX Workshop, Zotero MCP, and a final CiteCheck for BibTeX pass so the agent only cites keys that already exist in your `.bib` file.",
       },
       {
         question: "Do IEEE and Springer allow AI copy-editing in LaTeX?",
@@ -92,7 +92,7 @@ const BASE_ANSWERS: AnswerPage[] = [
           "Most major STEM publishers permit AI-assisted grammar and language polishing (such as Writefull or Paperpal) provided authors disclose the tool and verify all scientific claims.",
       },
     ],
-    lastVerified: "2026-12-26",
+    lastVerified: "2026-12-28",
   },
   {
     slug: "best-ai-literature-review-tools-that-cite-real-papers",
@@ -190,17 +190,17 @@ const BASE_ANSWERS: AnswerPage[] = [
     slug: "how-to-check-if-a-bibtex-citation-is-retracted-or-fake",
     question: "How Do You Check if a BibTeX Citation Is Retracted or Fake?",
     metaDescription:
-      "Step-by-step workflow to detect hallucinated, mismatched, or retracted BibTeX references using CiteCheck BibTeX, Zotero Retraction Watch, and Scite.",
+      "Step-by-step workflow to detect hallucinated, mismatched, or retracted BibTeX references using CiteCheck for BibTeX, Zotero Retraction Watch, and Scite.",
     pillar: "stem",
     topicTag: "Citation Integrity",
     directAnswer:
-      "To verify whether a BibTeX entry is fake or retracted, run your `.bib` file through CiteCheck BibTeX to match titles, authors, and DOIs against Crossref and Semantic Scholar, import the file into Zotero for automatic Retraction Watch alerts, and run a Scite Reference Check to flag retracted or contradicted papers before submission.",
+      "To verify whether a BibTeX entry is fake or retracted, run the current `.bib` file through CiteCheck for BibTeX for Crossref title and DOI checks, use CiteCheck Pro or Zotero Retraction Watch for retraction alerts, and run a Scite Reference Check to flag retracted or contradicted papers before submission.",
     recommendations: [
       {
         toolSlug: "citecheck-bibtex",
         role: "Automated `.bib` Existence & Metadata Verifier",
         whyItFits:
-          "Parses raw `.bib` files and cross-checks every DOI, arXiv ID, title, and author list against live bibliographic APIs.",
+          "Disclosure: made by the LabBench Index operator. Parses local `.bib` files. Free online checks use Crossref for the first 30 entries; Pro adds OpenAlex, retractions, and arXiv-to-published detection.",
         watchOut:
           "Manual review is still needed for technical reports, theses, and non-DOI workshop papers.",
       },
@@ -241,7 +241,7 @@ const BASE_ANSWERS: AnswerPage[] = [
       {
         step: "1. Validate every DOI and arXiv ID programmatically",
         detail:
-          "Run CiteCheck BibTeX to catch 404 DOIs, mismatched author lists, and AI-hallucinated titles in seconds.",
+          "Run CiteCheck for BibTeX to catch missing DOIs, title mismatches, and year mismatches. Free online checks cover the first 30 entries of the current file.",
       },
       {
         step: "2. Screen for retractions and expressions of concern",
@@ -276,7 +276,7 @@ const BASE_ANSWERS: AnswerPage[] = [
           "Only if you are explicitly discussing the retraction itself (e.g., in a meta-research or fraud-analysis section) and clearly label it as retracted.",
       },
     ],
-    lastVerified: "2026-12-26",
+    lastVerified: "2026-12-28",
   },
   {
     slug: "how-to-convert-pdf-equations-and-tables-to-latex",
@@ -366,19 +366,19 @@ const BASE_ANSWERS: AnswerPage[] = [
     slug: "how-to-anonymize-latex-manuscript-for-double-blind-review",
     question: "How Do You Anonymize a LaTeX Manuscript for Double-Blind Review?",
     metaDescription:
-      "Checklist and tools to scrub author names, GitHub URLs, PDF metadata, and self-identifying citations from a LaTeX submission using LaTeX Preflight and Overleaf.",
+      "Checklist and tools to scrub author names, GitHub URLs, PDF metadata fields, and self-identifying citations from a LaTeX submission using LaTeX Preflight Pro and Overleaf.",
     pillar: "stem",
     topicTag: "Double-Blind Submission",
     directAnswer:
-      "To anonymize a LaTeX manuscript for double-blind review, enable the venue's anonymous class option, strip author/acknowledgment blocks and personal GitHub links, scrub PDF `hyperref` metadata, neutralize first-person self-citations, and run an automated check with LaTeX Preflight before compiling the final PDF in Overleaf or LaTeX Workshop.",
+      "To anonymize a LaTeX manuscript for double-blind review, enable the venue's anonymous class option, strip author and acknowledgment blocks and personal GitHub links, clear PDF author metadata in the source, neutralize first-person self-citations, and run LaTeX Preflight Pro's double-blind audit. The free Preflight tier does not include anonymity checks.",
     recommendations: [
       {
         toolSlug: "latex-preflight",
         role: "Automated Double-Blind & Submission Leak Scanner",
         whyItFits:
-          "Audits your `.tex` tree and compiled PDF for leaked author names, institutional affiliations, GitHub usernames, and `pdfauthor` metadata.",
+          "Disclosure: made by the LabBench Index operator. Pro double-blind audit flags author blocks, affiliations, emails, ORCID, funding, repository URLs, self-identifying phrasing, and `pdfauthor` / `\\pdfinfo` `/Author` fields in LaTeX source.",
         watchOut:
-          "Still review figure screenshots and appendix logs manually, as text scanners cannot read rasterized images.",
+          "Double-blind checks are Pro-only. The extension does not inspect a compiled PDF file, and figure screenshots still need a manual review.",
       },
       {
         toolSlug: "overleaf",
@@ -400,7 +400,7 @@ const BASE_ANSWERS: AnswerPage[] = [
         toolSlug: "citecheck-bibtex",
         role: "Citation & Self-Reference Consistency Check",
         whyItFits:
-          "Ensures anonymized or third-person self-citations still resolve cleanly without broken keys or revealing local file paths.",
+          "Checks local `.bib` hygiene and, with online verification, whether cited DOIs and titles match Crossref records. It does not anonymize a manuscript.",
         watchOut:
           "Follow your venue's exact rule on whether prior work should be cited in third person rather than redacted as `[Anonymous]`.",
       },
@@ -424,7 +424,7 @@ const BASE_ANSWERS: AnswerPage[] = [
       {
         step: "4. Run an automated preflight scan on the final PDF",
         detail:
-          "Run LaTeX Preflight and inspect `pdfinfo` on the compiled PDF before uploading to OpenReview or HotCRP.",
+          "Run LaTeX Preflight Pro's double-blind audit on the `.tex` source, then inspect the compiled PDF metadata yourself before uploading to OpenReview or HotCRP.",
       },
     ],
     faqs: [
@@ -444,7 +444,7 @@ const BASE_ANSWERS: AnswerPage[] = [
           "Upload a stripped zip archive directly to the submission portal or host a clean mirror on Anonymous GitHub with commit history and author emails removed.",
       },
     ],
-    lastVerified: "2026-12-26",
+    lastVerified: "2026-12-28",
   },
   {
     slug: "free-ai-literature-review-tools-with-usable-free-tiers",
@@ -798,7 +798,7 @@ const BASE_ANSWERS: AnswerPage[] = [
     pillar: "stem",
     topicTag: "Research Integrity",
     directAnswer:
-      "No AI detector is accurate enough to serve as standalone proof of misconduct, especially on formulaic STEM or ESL prose. For responsible editorial triage, pair GPTZero (lower false positives, sentence highlights, writing history) or Originality.ai (strict API + plagiarism checks) with reference verification via Scite and CiteCheck BibTeX.",
+      "No AI detector is accurate enough to serve as standalone proof of misconduct, especially on formulaic STEM or ESL prose. For responsible editorial triage, pair GPTZero (lower false positives, sentence highlights, writing history) or Originality.ai (strict API + plagiarism checks) with reference verification via Scite and CiteCheck for BibTeX.",
     recommendations: [
       {
         toolSlug: "gptzero",
@@ -847,7 +847,7 @@ const BASE_ANSWERS: AnswerPage[] = [
       {
         step: "3. Prioritize deterministic integrity checks",
         detail:
-          "Check for fabricated citations (CiteCheck BibTeX), image manipulation, and statistical inconsistencies—these produce verifiable facts.",
+          "Check for fabricated citations with a `.bib` verifier such as CiteCheck for BibTeX, plus image and statistical review. These produce verifiable facts.",
       },
       {
         step: "4. Account for ESL and copy-editing false positives",
@@ -872,7 +872,7 @@ const BASE_ANSWERS: AnswerPage[] = [
           "Hallucinated DOIs, irrelevant citations that do not support the cited sentence, impossible experimental parameters, and leftover prompt phrases are far more reliable signals than prose-only scores.",
       },
     ],
-    lastVerified: "2026-12-26",
+    lastVerified: "2026-12-28",
   },
   {
     slug: "best-mcp-servers-for-local-codebases-and-research-pdfs",

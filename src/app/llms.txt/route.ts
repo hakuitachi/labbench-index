@@ -65,7 +65,7 @@ export function GET() {
         .join(", ");
       const capText = caps ? ` | Caps: ${caps}` : "";
       lines.push(
-        `- [${tool.name}](${SITE.url}/tools/${tool.slug}) (${tool.testedScore.toFixed(1)}/10 | ${tool.pricingModel}, ${tool.startingPrice} | ${tool.deployment}${capText}): ${tool.tagline}`,
+        `- [${tool.name}](${SITE.url}/tools/${tool.slug}) (${typeof tool.testedScore === "number" ? `${tool.testedScore.toFixed(1)}/10 | ` : ""}${tool.pricingModel}, ${tool.startingPrice} | ${tool.deployment}${capText}): ${tool.tagline}`,
       );
     }
     lines.push("");

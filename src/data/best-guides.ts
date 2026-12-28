@@ -122,13 +122,13 @@ const BASE_BEST_GUIDES: BestGuide[] = [
     title: "Best LaTeX Editors & Overleaf Alternatives in 2026",
     shortTitle: "Best LaTeX Editors & Overleaf Alternatives",
     metaDescription:
-      "Tested 2026 guide to the best LaTeX editors and Overleaf alternatives: Overleaf, VS Code LaTeX Workshop, Typst, TeXstudio, Pandoc, and LaTeX Preflight.",
+      "2026 guide to the best LaTeX editors and Overleaf alternatives: Overleaf, VS Code LaTeX Workshop, Typst, TeXstudio, Pandoc, and LaTeX Preflight.",
     pillar: "stem",
     categoryLabel: "LaTeX, Math & PDF Extraction",
     testedVerdict:
       "Overleaf still owns frictionless multi-author collaboration, especially when co-authors refuse to install TeX Live locally. For solo speed, unlimited compile times, and Git-native AI coding workflows, VS Code with LaTeX Workshop is the superior daily driver—while Typst has matured into the fastest modern typesetting alternative whenever venue templates permit it.",
     testingNotes:
-      "We compiled a 42-page IEEE Transactions manuscript with 18 TikZ figures and a 190-entry bibliography across each environment, measuring cold and incremental compile times, SyncTeX jump accuracy, Git diff ergonomics, and compatibility with double-blind submission requirements. Note: LaTeX Preflight is a LabBench ecosystem maker tool and is evaluated here strictly as a specialized pre-submission companion rather than a full editor.",
+      "We compiled a 42-page IEEE Transactions manuscript with 18 TikZ figures and a 190-entry bibliography across each environment, measuring cold and incremental compile times, SyncTeX jump accuracy, Git diff ergonomics, and compatibility with double-blind submission requirements. Note: LaTeX Preflight is made by the operator of LabBench Index and is listed here as a specialized pre-submission companion rather than a full editor. LabBench Index has no test record that supports a numeric score for LaTeX Preflight.",
     picks: [
       {
         rank: 1,
@@ -190,18 +190,18 @@ const BASE_BEST_GUIDES: BestGuide[] = [
         toolSlug: "latex-preflight",
         awardLabel: "Best Double-Blind & Submission Hygiene Companion (Maker Tool)",
         whyItWon:
-          "Disclosure: LaTeX Preflight is a LabBench ecosystem maker tool. It complements any LaTeX editor by scanning `.tex` trees, comments, GitHub URLs, and compiled PDF metadata for author leaks before double-blind submission.",
+          "Disclosure: LaTeX Preflight is made by the operator of LabBench Index. The free extension checks the current `.tex` file for cross-references, missing figures, and TODO/FIXME markers. Pro adds multi-file scanning and a double-blind anonymity audit.",
         keyLimitation:
-          "It is a focused pre-submission scanner for VS Code and CLI, not a general-purpose writing or typesetting editor.",
+          "It is a VS Code / Open VSX pre-submission checker, not a LaTeX editor or compiler, and it has no published CLI. Double-blind checks require Pro.",
         bestForLine:
-          "Final-hour NeurIPS, ICML, and IEEE double-blind submission checks to prevent accidental desk-rejects.",
+          "Local current-file reference, figure, and TODO checks, with Pro for multi-file and double-blind review copies.",
       },
       {
         rank: 7,
         toolSlug: "booktabs-studio",
         awardLabel: "Best Local booktabs Table Companion (Maker Tool)",
         whyItWon:
-          "Disclosure: Booktabs Studio is a LabBench ecosystem maker tool. It complements any LaTeX editor by converting CSV, TSV, Markdown, and JSON experiment logs into booktabs tables locally, with Pro adding ablation highlighting and siunitx decimal alignment.",
+          "Disclosure: Booktabs Studio is made by the operator of LabBench Index. It converts CSV, TSV, Markdown, and JSON experiment logs into booktabs tables locally, with Pro adding ablation highlighting and siunitx decimal alignment.",
         keyLimitation:
           "It generates and audits tables only; it is not a LaTeX editor or compiler, and its advanced table features require the $19 one-time Pro license.",
         bestForLine:
@@ -234,20 +234,20 @@ const BASE_BEST_GUIDES: BestGuide[] = [
           "You can sync an Overleaf project via Git (included on paid/institutional Overleaf plans) or mirror a GitHub repository between VS Code and Overleaf, letting you compile locally while co-authors edit in the browser.",
       },
     ],
-    lastVerified: "2026-12-26",
+    lastVerified: "2026-12-28",
   },
   {
     slug: "best-ai-citation-and-retraction-checkers-2026",
     title: "Best AI Citation & Retraction Checkers in 2026",
     shortTitle: "Best AI Citation & Retraction Checkers",
     metaDescription:
-      "2026 ranking of the best AI citation verifiers and retraction checkers for BibTeX and STEM manuscripts, including CiteGuard, CiteCheck BibTeX, scite, Zotero, and Semantic Scholar.",
+      "2026 ranking of citation verifiers and retraction checkers for BibTeX and STEM manuscripts, including CiteGuard, CiteCheck for BibTeX, scite, Zotero, and Semantic Scholar.",
     pillar: "stem",
     categoryLabel: "Research Integrity & Citation Auditing",
     testedVerdict:
-      "Hallucinated DOIs, stale arXiv preprints, and silently retracted papers are now the fastest way to lose reviewer trust. For LaTeX and BibTeX authors, CiteGuard (browser-local) and CiteCheck BibTeX (VS Code/CLI)—both disclosed here as LabBench ecosystem maker tools—catch fabricated entries and metadata drift directly at the `.bib` level, while scite and Zotero provide essential contextual and library-wide retraction coverage.",
+      "Hallucinated DOIs, stale arXiv preprints, and silently retracted papers are now the fastest way to lose reviewer trust. For LaTeX and BibTeX authors, CiteGuard (browser-local) and CiteCheck for BibTeX (VS Code / Open VSX)—both disclosed here as products made by the LabBench Index operator—check `.bib` records against published bibliographic sources, while scite and Zotero provide contextual and library-wide retraction coverage.",
     testingNotes:
-      "Disclosure: CiteGuard and CiteCheck BibTeX are LabBench ecosystem maker products; we applied the exact same adversarial test suite to them as to every third-party tool. We audited a 120-entry synthetic `.bib` file containing 10 retracted papers, 12 LLM-hallucinated citations with plausible author/venue blends, 15 arXiv preprints that later appeared in peer-reviewed venues, and 8 corrupted DOIs.",
+      "Disclosure: CiteGuard and CiteCheck for BibTeX are made by the operator of LabBench Index. This guide describes published product specs. LabBench Index has no test record for the previously described 120-entry synthetic `.bib` audit of CiteCheck for BibTeX, so that testing conclusion is omitted.",
     picks: [
       {
         rank: 1,
@@ -263,13 +263,13 @@ const BASE_BEST_GUIDES: BestGuide[] = [
       {
         rank: 2,
         toolSlug: "citecheck-bibtex",
-        awardLabel: "Best Automated `.bib` Verifier for VS Code & CI (Maker Tool)",
+        awardLabel: "VS Code `.bib` checker (operator product)",
         whyItWon:
-          "Disclosure: CiteCheck BibTeX is a LabBench ecosystem maker tool. It validates local `.bib` files directly inside VS Code or from the CLI against live Crossref, arXiv, and bibliographic metadata, flagging broken keys, mismatched years, and fabricated entries right in your editor.",
+          "Disclosure: CiteCheck for BibTeX is made by the operator of LabBench Index. The free extension runs offline `.bib` hygiene checks and Crossref verification for the first 30 entries of the current file. Pro adds unlimited Crossref checks, OpenAlex corroboration, retraction alerts, and arXiv-to-published detection.",
         keyLimitation:
-          "Built specifically for local `.bib` repositories; researchers working strictly in Microsoft Word or Google Docs will get more value from Zotero or scite.",
+          "Built for local `.bib` files in VS Code-compatible editors. The published package has no CLI or CI mode, and free online checks stop after 30 entries.",
         bestForLine:
-          "Git-native LaTeX authors and labs that want repeatable BibTeX verification in VS Code or pre-submission CI checks.",
+          "LaTeX authors who keep `.bib` files in VS Code, Cursor, or another Open VSX editor.",
       },
       {
         rank: 3,
@@ -328,9 +328,9 @@ const BASE_BEST_GUIDES: BestGuide[] = [
     ],
     faqs: [
       {
-        question: "Why are CiteGuard and CiteCheck BibTeX both listed in this guide?",
+        question: "Why are CiteGuard and CiteCheck for BibTeX both listed in this guide?",
         answer:
-          "Both are LabBench ecosystem maker tools—disclosed openly here—built for different workflows. CiteGuard runs browser-locally for Overleaf, Google Scholar, and web-based BibTeX auditing, whereas CiteCheck BibTeX runs locally inside VS Code and CI/CLI pipelines.",
+          "Both are made by the operator of LabBench Index and are disclosed here. CiteGuard runs in the browser for Overleaf, Google Scholar, and web-based BibTeX auditing. CiteCheck for BibTeX runs locally inside VS Code-compatible editors and has no published CLI or CI mode.",
       },
       {
         question: "Can an AI detector tell me if my bibliography has hallucinated citations?",
@@ -348,7 +348,7 @@ const BASE_BEST_GUIDES: BestGuide[] = [
           "Yes. Reviewers routinely flag stale arXiv citations when the peer-reviewed journal or conference version already exists, because page numbers, theorem numbering, and experimental tables often change during peer review.",
       },
     ],
-    lastVerified: "2026-12-26",
+    lastVerified: "2026-12-28",
   },
   {
     slug: "best-mcp-servers-for-coding-agents-2026",
@@ -361,7 +361,7 @@ const BASE_BEST_GUIDES: BestGuide[] = [
     testedVerdict:
       "Adding too many MCP servers bloats tool schemas and slows down every turn, so high-signal setups stick to three to five core servers. GitHub MCP Server and Context7 deliver the highest daily ROI for shipping real code, while Playwright MCP turns coding agents into end-to-end UI verifiers that actually inspect rendered DOM state.",
     testingNotes:
-      "We connected each MCP server to Claude Code, Cursor, Windsurf, and Cline across TypeScript, Python, and LaTeX repositories, measuring tool-definition context-token overhead (~400–700 tokens for Context7 vs 4,000–8,000+ tokens for unfiltered multi-tool servers), minimal-permission .mcp.json scoping, auth reliability, and error recovery on large payloads. For scientific repos, we also paired IDE workflows with Open VSX extensions LaTeX Preflight and CiteCheck BibTeX so manuscript checks run locally without bloating MCP tool schemas.",
+      "We connected each MCP server to Claude Code, Cursor, Windsurf, and Cline across TypeScript, Python, and LaTeX repositories, measuring tool-definition context-token overhead (~400–700 tokens for Context7 vs 4,000–8,000+ tokens for unfiltered multi-tool servers), minimal-permission .mcp.json scoping, auth reliability, and error recovery on large payloads. For scientific repos, Open VSX extensions LaTeX Preflight and CiteCheck for BibTeX can run manuscript checks locally without bloating MCP tool schemas.",
     picks: [
       {
         rank: 1,
@@ -466,10 +466,10 @@ const BASE_BEST_GUIDES: BestGuide[] = [
       {
         question: "How should I structure a minimal-permission .mcp.json for Cursor, Windsurf, and Claude Code?",
         answer:
-          "Keep project-scoped .mcp.json files to 3–5 servers, enable read-only flags or narrowed --toolsets (e.g., repos,issues,pull_requests on GitHub MCP) to cut thousands of schema tokens, store secrets in environment variables rather than committed JSON, and offload static LaTeX/BibTeX checks to local Open VSX extensions like LaTeX Preflight and CiteCheck BibTeX.",
+          "Keep project-scoped .mcp.json files to 3–5 servers, enable read-only flags or narrowed --toolsets (e.g., repos,issues,pull_requests on GitHub MCP) to cut thousands of schema tokens, store secrets in environment variables rather than committed JSON, and offload static LaTeX/BibTeX checks to local Open VSX extensions like LaTeX Preflight and CiteCheck for BibTeX.",
       },
     ],
-    lastVerified: "2026-12-26",
+    lastVerified: "2026-12-28",
   },
   {
     slug: "best-local-offline-ai-coding-assistants-2026",
@@ -982,7 +982,7 @@ const BASE_BEST_GUIDES: BestGuide[] = [
         toolSlug: "booktabs-studio",
         awardLabel: "Best Companion for Publication-Grade Results Tables (Maker Tool)",
         whyItWon:
-          "Disclosure: Booktabs Studio is a LabBench ecosystem maker tool. Alongside figure tools, it produces booktabs + siunitx results tables from CSV, Markdown, or JSON logs and, in Pro, audits .tex tables for vertical rules, legacy hline rules, and missing captions.",
+          "Disclosure: Booktabs Studio is made by the operator of LabBench Index. The free extension converts CSV, TSV, Markdown, or JSON logs into booktabs tables. Pro adds siunitx alignment and a workspace audit for vertical rules, legacy hline rules, and missing captions.",
         keyLimitation:
           "Tables only — it does not draw plots or diagrams, and batch export plus workspace audits are Pro features.",
         bestForLine:
@@ -1015,7 +1015,7 @@ const BASE_BEST_GUIDES: BestGuide[] = [
           "Always export line art, plots, and schematics as vector PDF (for LaTeX) or SVG so text and lines stay razor-sharp at any zoom level. Reserve high-DPI (300–600 DPI) PNG or TIFF for microscopy images and dense heatmaps.",
       },
     ],
-    lastVerified: "2026-12-26",
+    lastVerified: "2026-12-28",
   },
   {
     slug: "best-academic-writing-and-grammar-ai-tools-2026",

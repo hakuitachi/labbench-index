@@ -37,7 +37,9 @@ export interface ToolEntry {
   latexSupport: CapabilitySpec;
   citationSupport: CapabilitySpec;
   mcpSupport: CapabilitySpec;
-  testedScore: number; // 1.0 - 10.0 editorial rubric
+  /** 1.0–10.0 editorial rubric. Omit when no test record supports a score. */
+  testedScore?: number;
+  additionalLinks?: Array<{ label: string; url: string }>;
   pros: [string, string, string];
   cons: string[];
   bestFor: string;

@@ -232,17 +232,32 @@ export default async function CompareDetailPage({
             <tbody className="divide-y divide-surface-200">
               {toolA && toolB ? (
                 <>
-                  <tr>
-                    <th className="bg-surface-50/60 px-4 py-3 font-mono text-xs font-semibold text-ink-700">
-                      Tested Score
-                    </th>
-                    <td className="px-4 py-3">
-                      <ScoreBadge score={toolA.testedScore} />
-                    </td>
-                    <td className="px-4 py-3">
-                      <ScoreBadge score={toolB.testedScore} />
-                    </td>
-                  </tr>
+                  {typeof toolA.testedScore === "number" ||
+                  typeof toolB.testedScore === "number" ? (
+                    <tr>
+                      <th className="bg-surface-50/60 px-4 py-3 font-mono text-xs font-semibold text-ink-700">
+                        Tested Score
+                      </th>
+                      <td className="px-4 py-3">
+                        {typeof toolA.testedScore === "number" ? (
+                          <ScoreBadge score={toolA.testedScore} />
+                        ) : (
+                          <span className="font-mono text-xs text-ink-500">
+                            No tested score
+                          </span>
+                        )}
+                      </td>
+                      <td className="px-4 py-3">
+                        {typeof toolB.testedScore === "number" ? (
+                          <ScoreBadge score={toolB.testedScore} />
+                        ) : (
+                          <span className="font-mono text-xs text-ink-500">
+                            No tested score
+                          </span>
+                        )}
+                      </td>
+                    </tr>
+                  ) : null}
                   <tr>
                     <th className="bg-surface-50/60 px-4 py-3 font-mono text-xs font-semibold text-ink-700">
                       Pricing &amp; Starting Price

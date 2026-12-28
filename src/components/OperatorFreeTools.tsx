@@ -35,7 +35,7 @@ const OPERATOR_TOOLS = {
     href: "https://open-vsx.org/extension/draftledger/booktabs-studio",
     name: "Booktabs Studio",
     description:
-      "Open VSX extension for VS Code and Cursor that converts CSV, TSV, Markdown, and JSON logs into local booktabs LaTeX tables.",
+      "Open VSX extension for VS Code and Cursor that converts CSV, TSV, Markdown, and JSON logs into local booktabs LaTeX tables. Product page: https://draftledger.store/products/booktabs-studio.",
   },
 } as const satisfies Record<string, OperatorTool>;
 

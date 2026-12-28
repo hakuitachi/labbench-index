@@ -5,9 +5,12 @@ export function ScoreBadge({
   score,
   size = "sm",
 }: {
-  score: number;
+  score?: number;
   size?: "sm" | "md" | "lg";
 }) {
+  if (typeof score !== "number") {
+    return null;
+  }
   const tone =
     score >= 8.8
       ? "border-emerald-200 bg-emerald-50 text-emerald-800"

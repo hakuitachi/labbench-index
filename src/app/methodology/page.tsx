@@ -238,10 +238,12 @@ export default function MethodologyPage() {
                   <strong className="font-semibold text-ink-950">
                     Maker Utilities:
                   </strong>{" "}
-                  Tools maintained by LabFlow Studio (such as CiteCheck for
-                  BibTeX and LaTeX Preflight) are explicitly labeled as{" "}
-                  <span className="font-mono text-ink-950">Maker Product</span>{" "}
-                  and evaluated with the same transparent pros and honest cons.
+                  Tools maintained by LabFlow Studio / Draft &amp; Ledger (such
+                  as CiteCheck for BibTeX, LaTeX Preflight, and Booktabs Studio)
+                  are explicitly labeled as{" "}
+                  <span className="font-mono text-ink-950">Maker Product</span>.
+                  Where a 1–10 tested score is not backed by a test record, the
+                  listing omits that score.
                 </span>
               </li>
             </ul>

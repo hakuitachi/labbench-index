@@ -6,11 +6,11 @@ export const ANSWERS_WAVE3B: AnswerPage[] = [
     question:
       "What Are the Best AI Coding Agents for Scientific Python and LaTeX Repositories in 2026?",
     metaDescription:
-      "Tested 2026 stack of AI coding agents for .ipynb, matplotlib, NumPy, and .tex repositories: Claude Code, Cursor, Codex CLI, Aider, LaTeX Preflight, and CiteCheck BibTeX.",
+      "2026 stack of AI coding agents for .ipynb, matplotlib, NumPy, and .tex repositories: Claude Code, Cursor, Codex CLI, Aider, LaTeX Preflight, and CiteCheck for BibTeX.",
     pillar: "stem",
     topicTag: "Scientific Coding & LaTeX",
     directAnswer:
-      "For hybrid scientific Python and LaTeX repositories (`.ipynb`, matplotlib figure scripts, and `.tex` manuscripts), Claude Code and Cursor lead on multi-file refactors and figure-to-paper synchronization. Use Codex CLI or Aider when you need lightweight terminal diffs or local open-weight privacy, and pair your editor with Open VSX extensions LaTeX Preflight and CiteCheck BibTeX before submission.",
+      "For hybrid scientific Python and LaTeX repositories (`.ipynb`, matplotlib figure scripts, and `.tex` manuscripts), Claude Code and Cursor lead on multi-file refactors and figure-to-paper synchronization. Use Codex CLI or Aider when you need lightweight terminal diffs or local open-weight privacy, and pair your editor with Open VSX extensions LaTeX Preflight and CiteCheck for BibTeX before submission.",
     recommendations: [
       {
         toolSlug: "claude-code",
@@ -48,7 +48,7 @@ export const ANSWERS_WAVE3B: AnswerPage[] = [
         toolSlug: "latex-preflight",
         role: "Pre-Submission Double-Blind & Metadata Auditor (Open VSX / VS Code)",
         whyItFits:
-          "Scans `.tex` trees and compiled PDFs locally for author leaks, broken `\\ref{}` labels, and uncompiled TODOs before NeurIPS, ICML, or IEEE uploads.",
+          "Disclosure: made by the LabBench Index operator. Free checks cover the current `.tex` file for broken references, missing figures, and TODO/FIXME markers. Pro adds multi-file scanning and double-blind source checks.",
         watchOut:
           "Not a compiler or prose rewriter; run it alongside LaTeX Workshop as your final submission gate.",
       },
@@ -56,7 +56,7 @@ export const ANSWERS_WAVE3B: AnswerPage[] = [
         toolSlug: "citecheck-bibtex",
         role: "Deterministic `.bib` Hallucination & DOI Verifier (Open VSX / VS Code)",
         whyItFits:
-          "Catches fabricated or mismatched BibTeX entries that coding agents occasionally invent by checking every record against Crossref, arXiv, and Semantic Scholar.",
+          "Disclosure: made by the LabBench Index operator. Free checks cover offline `.bib` hygiene and Crossref verification for the first 30 entries of the current file. Pro adds OpenAlex, retractions, and arXiv-to-published detection.",
         watchOut:
           "Needs live internet access to query bibliographic APIs during the verification pass.",
       },
@@ -75,7 +75,7 @@ export const ANSWERS_WAVE3B: AnswerPage[] = [
       {
         step: "3. Enforce local privacy and deterministic pre-submission checks",
         detail:
-          "For embargoed or clinical datasets, run Aider with local models; before every upload, run LaTeX Preflight and CiteCheck BibTeX from Open VSX or VS Code.",
+          "For embargoed or clinical datasets, run Aider with local models; before every upload, run LaTeX Preflight and CiteCheck for BibTeX from Open VSX.",
       },
     ],
     faqs: [
@@ -87,7 +87,7 @@ export const ANSWERS_WAVE3B: AnswerPage[] = [
       {
         question: "How do I stop a coding agent from hallucinating BibTeX citations in `.tex` files?",
         answer:
-          "Never ask a coding agent to invent `.bib` entries from memory. Pull entries from Zotero or OpenAlex, and run CiteCheck BibTeX in VS Code or Open VSX to verify every DOI, author list, and venue before submission.",
+          "Never ask a coding agent to invent `.bib` entries from memory. Pull entries from Zotero or OpenAlex, and run CiteCheck for BibTeX in VS Code or Open VSX to check DOIs and titles. Free online checks cover the first 30 entries of the current file.",
       },
       {
         question: "Which setup works best for air-gapped or HIPAA-sensitive lab repositories?",
@@ -95,7 +95,7 @@ export const ANSWERS_WAVE3B: AnswerPage[] = [
           "Pair Aider or Continue with a local Ollama/vLLM server running open-weight coding models, and keep LaTeX compilation and LaTeX Preflight checks 100% local.",
       },
     ],
-    lastVerified: "2026-12-26",
+    lastVerified: "2026-12-28",
   },
   {
     slug: "best-ai-tools-for-reading-and-summarizing-stem-pdfs-2026",
@@ -198,7 +198,7 @@ export const ANSWERS_WAVE3B: AnswerPage[] = [
     question:
       "What Are the Best AI Grant Writing and Academic Editing Tools in 2026?",
     metaDescription:
-      "Tested 2026 guide to LaTeX-safe academic editing and grant polishing tools: Paperpal, Writefull, Trinka, Wordvice AI, LanguageTool, and LaTeX Preflight.",
+      "2026 guide to LaTeX-safe academic editing and grant polishing tools: Paperpal, Writefull, Trinka, Wordvice AI, LanguageTool, and LaTeX Preflight.",
     pillar: "stem",
     topicTag: "Academic Editing & Grants",
     directAnswer:
@@ -248,7 +248,7 @@ export const ANSWERS_WAVE3B: AnswerPage[] = [
         toolSlug: "latex-preflight",
         role: "Local Pre-Submission & Anonymity Gate for LaTeX Grants and Papers",
         whyItFits:
-          "Audits `.tex` sources and PDF metadata locally for broken cross-references, leftover comments, and double-blind leaks prior to portal upload.",
+          "Disclosure: made by the LabBench Index operator. Free checks cover current-file cross-references, missing figures, and TODO/FIXME markers. Pro adds double-blind source checks, including `pdfauthor` fields.",
         watchOut:
           "Complements prose editors rather than checking English grammar.",
       },
@@ -287,7 +287,7 @@ export const ANSWERS_WAVE3B: AnswerPage[] = [
           "Stick to targeted grammar, preposition, and conciseness fixes rather than full-paragraph 'rewrite' buttons, which flatten sentence variety and can trigger noisy AI detectors.",
       },
     ],
-    lastVerified: "2026-12-26",
+    lastVerified: "2026-12-28",
   },
   {
     slug: "best-mcp-servers-for-web-scraping-and-browser-automation-2026",

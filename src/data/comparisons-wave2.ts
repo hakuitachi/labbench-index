@@ -35,7 +35,7 @@ export const COMPARISONS_WAVE2: ComparisonPage[] = [
       {
         dimension: "Citation Verification",
         toolAValue: "Native .bib editing; Zotero/Mendeley sync requires paid plan",
-        toolBValue: ".bib autocomplete and hover previews; pairs with CiteCheck BibTeX",
+        toolBValue: ".bib autocomplete and hover previews; can sit alongside CiteCheck for BibTeX",
       },
       {
         dimension: "MCP Support",
@@ -56,7 +56,7 @@ export const COMPARISONS_WAVE2: ComparisonPage[] = [
     chooseBIf: [
       "You are hitting Overleaf's free compile timeouts on TikZ figures, heavy bibliographies, or multi-chapter theses.",
       "You want full Git history, offline airplane editing, and custom latexmk or Docker build scripts.",
-      "You rely on local AI coding agents, MCP servers, LTeX grammar checks, or CiteCheck BibTeX right inside your editor.",
+      "You rely on local AI coding agents, MCP servers, LTeX grammar checks, or CiteCheck for BibTeX right inside your editor.",
     ],
     verdict:
       "Overleaf wins whenever cross-disciplinary co-authors need frictionless real-time collaboration without touching a local TeX installation. LaTeX Workshop is the superior daily driver for technical authors who want instant local builds, Git discipline, and direct AI agent integration at $0. Many labs use both by syncing an Overleaf project over Git to local VS Code.",
@@ -77,7 +77,7 @@ export const COMPARISONS_WAVE2: ComparisonPage[] = [
           "Installing TeX Live (or MacTeX/MiKTeX) plus the LaTeX Workshop extension takes about 15 minutes and works out of the box for standard pdflatex and latexmk builds. You can also point LaTeX Workshop at a Dockerized TeX Live image for reproducible team builds.",
       },
     ],
-    lastVerified: "2026-12-26",
+    lastVerified: "2026-12-28",
   },
   {
     slug: "zotero-vs-endnote",
@@ -393,14 +393,14 @@ export const COMPARISONS_WAVE2: ComparisonPage[] = [
   },
   {
     slug: "citeguard-vs-citecheck-bibtex",
-    title: "CiteGuard vs CiteCheck BibTeX: Browser-Local Citation Audits or VS Code & CLI .bib Verification?",
+    title: "CiteGuard vs CiteCheck for BibTeX: Browser-Local Citation Audits or VS Code .bib Checks?",
     metaDescription:
-      "Compare LabBench ecosystem maker tools CiteGuard and CiteCheck BibTeX on retraction alerts, fake DOI detection, Overleaf vs local VS Code workflows, and one-time pricing.",
+      "Compare LabBench operator tools CiteGuard and CiteCheck for BibTeX on retraction alerts, fake DOI detection, Overleaf vs local VS Code workflows, and one-time pricing.",
     pillar: "stem",
     toolASlug: "citeguard",
     toolBSlug: "citecheck-bibtex",
     summary:
-      "Both are LabBench ecosystem maker tools that catch hallucinated DOIs and broken references locally without uploading manuscripts: CiteGuard works live in the browser across Scholar, arXiv, IEEE Xplore, and Overleaf, while CiteCheck BibTeX audits local .bib files inside VS Code and CI.",
+      "Both are LabBench operator tools that check references locally without uploading manuscripts: CiteGuard works in the browser across Scholar, arXiv, IEEE Xplore, and Overleaf, while CiteCheck for BibTeX audits local .bib files inside VS Code-compatible editors.",
     specRows: [
       {
         dimension: "Pricing",
@@ -410,32 +410,32 @@ export const COMPARISONS_WAVE2: ComparisonPage[] = [
       {
         dimension: "Free Tier",
         toolAValue: "Free single-paper audit, BibTeX cleanup, and free web retraction auditor",
-        toolBValue: "Free local .bib validation against live metadata in VS Code/Open VSX",
+        toolBValue: "Unlimited offline .bib hygiene checks, plus Crossref verification for the first 30 entries of the current .bib file",
       },
       {
         dimension: "Deployment",
         toolAValue: "Browser-local Manifest V3 extension (Chrome/Firefox/Edge) + web micro-tool",
-        toolBValue: "Local VS Code / Open VSX extension and standalone CLI",
+        toolBValue: "Local VS Code / Open VSX extension; no published CLI",
       },
       {
         dimension: "LaTeX Support",
         toolAValue: "Audits inside Overleaf, upgrades arXiv preprints to journal BibTeX, protects acronyms",
-        toolBValue: "Parses raw local .bib files, flags broken keys, missing fields, and syntax errors",
+        toolBValue: "Parses raw local .bib files and flags duplicate keys, missing fields, and brace errors",
       },
       {
         dimension: "Citation Verification",
         toolAValue: "Live Crossref updated-by + OpenAlex is_retracted, 404/mismatched DOIs, arXiv upgrades",
-        toolBValue: "Deterministic DOI, arXiv ID, title, author, and year checks via Crossref, arXiv, Semantic Scholar",
+        toolBValue: "Free Crossref DOI/title/year checks; Pro adds OpenAlex, retractions, and arXiv-to-published detection",
       },
       {
         dimension: "MCP Support",
         toolAValue: "No — browser extension and browser-local web auditor",
-        toolBValue: "No — native VS Code / Open VSX extension and CLI",
+        toolBValue: "No — VS Code / Open VSX extension",
       },
       {
         dimension: "Best Workflow",
         toolAValue: "In-page screening on Google Scholar, arXiv, IEEE Xplore, and Overleaf",
-        toolBValue: "Pre-submission .bib audits in local Git LaTeX repos and CI pipelines",
+        toolBValue: "Pre-submission .bib audits in a local VS Code, Cursor, or Windsurf workspace",
       },
     ],
     chooseAIf: [
@@ -444,30 +444,30 @@ export const COMPARISONS_WAVE2: ComparisonPage[] = [
       "You want automatic IEEE/ACM/APA acronym brace protection without leaving the browser.",
     ],
     chooseBIf: [
-      "Your manuscript lives in a local Git repository edited in VS Code, Windsurf, or VSCodium with LaTeX Workshop.",
-      "You want inline editor diagnostics on raw .bib files and a CLI mode you can wire into pre-commit hooks or CI.",
-      "You need deterministic author, year, title, and DOI cross-checks across Crossref, arXiv, and Semantic Scholar.",
+      "Your manuscript lives in a local Git repository edited in VS Code, Cursor, Windsurf, or VSCodium.",
+      "You want inline editor diagnostics on raw .bib files, with free Crossref checks limited to the first 30 entries of the current file.",
+      "You want Pro features such as OpenAlex corroboration, retraction alerts, workspace scans, and report export.",
     ],
     verdict:
-      "CiteGuard and CiteCheck BibTeX are complementary LabBench ecosystem maker tools built around the same privacy-first, one-time-license philosophy. Pick CiteGuard if your bibliography workflow happens in the browser across Scholar, arXiv, IEEE Xplore, and Overleaf; pick CiteCheck BibTeX if you maintain .bib files locally in VS Code and Git. At $15 each for lifetime/one-time Pro, teams using both Overleaf and local CI often run them side by side.",
+      "Disclosure: CiteGuard and CiteCheck for BibTeX are made by the operator of LabBench Index. Pick CiteGuard if the bibliography workflow happens in the browser across Scholar, arXiv, IEEE Xplore, and Overleaf; pick CiteCheck for BibTeX if you maintain .bib files locally in VS Code. CiteCheck for BibTeX has no published CLI or CI mode. LabBench Index has no test record that supports a numeric score for CiteCheck for BibTeX.",
     faqs: [
       {
-        question: "Do CiteGuard or CiteCheck BibTeX upload my unpublished manuscript to a server?",
+        question: "Do CiteGuard or CiteCheck for BibTeX upload my unpublished manuscript to a server?",
         answer:
-          "No. Both tools run locally (in your browser for CiteGuard, in VS Code or CLI for CiteCheck BibTeX) and only query public bibliographic metadata endpoints like Crossref, OpenAlex, arXiv, or Semantic Scholar.",
+          "No. CiteGuard runs in the browser. CiteCheck for BibTeX runs in the editor; online checks send citation DOIs, titles, and first-author names to Crossref and, in Pro, OpenAlex. The published package can also query the arXiv API for arXiv IDs.",
       },
       {
         question: "Which tool upgrades stale arXiv preprints to their published journal BibTeX?",
         answer:
-          "CiteGuard includes built-in arXiv-to-published journal BibTeX upgrades alongside acronym casing protection, making it especially handy when pulling references from arXiv or auditing an Overleaf project.",
+          "CiteGuard includes arXiv-to-published journal BibTeX upgrades. CiteCheck for BibTeX Pro can detect that an arXiv preprint has a published version and suggest a backup-first fix; it does not replace CiteGuard's browser upgrade workflow.",
       },
       {
         question: "Can I automate citation checks in GitHub Actions or a pre-commit hook?",
         answer:
-          "Yes, with CiteCheck BibTeX Pro's CLI mode. CiteGuard is designed for interactive browser and Overleaf auditing rather than headless CI pipelines.",
+          "Not with the published CiteCheck for BibTeX package. It is a VS Code / Open VSX extension and does not ship a CLI or CI runner. CiteGuard is designed for interactive browser and Overleaf auditing.",
       },
     ],
-    lastVerified: "2026-12-26",
+    lastVerified: "2026-12-28",
   },
   {
     slug: "texclip-vs-mathpix",
@@ -698,10 +698,10 @@ export const COMPARISONS_WAVE2: ComparisonPage[] = [
       {
         question: "Do Turnitin or iThenticate catch hallucinated AI references?",
         answer:
-          "No. Both are text-similarity engines that match overlapping prose against published and web corpora. To catch fabricated DOIs or retracted citations, pair them with a bibliographic verifier like CiteCheck BibTeX or CiteGuard.",
+          "No. Both are text-similarity engines that match overlapping prose against published and web corpora. To catch fabricated DOIs or retracted citations, pair them with a bibliographic verifier like CiteCheck for BibTeX or CiteGuard. CiteCheck retraction alerts are a Pro feature.",
       },
     ],
-    lastVerified: "2026-12-26",
+    lastVerified: "2026-12-28",
   },
   {
     slug: "obsidian-vs-readwise",
