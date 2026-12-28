@@ -49,7 +49,7 @@ export const STEM_WRITING_TOOLS: ToolEntry[] = [
     category: "Academic & STEM Writing",
     website: "https://paperpal.com",
     pricingModel: "Freemium",
-    startingPrice: "$11.50/mo (Prime, billed annually)",
+    startingPrice: "$12/mo billed annually",
     freeTierDetails: "200 free language suggestions per month and limited AI writing and consistency checks",
     deployment: "Cloud",
     latexSupport: {

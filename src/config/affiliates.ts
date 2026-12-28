@@ -5,7 +5,8 @@
  * Rules:
  * - Prefer verified recurring programs with PayPal/Wise or major network payouts.
  * - Paperpal is an approved non-recurring exception: 30% per sale, 60-day cookie,
- *   PayPal and Payoneer.
+ *   PayPal and Payoneer. Paperpal affiliate links are used only on the dedicated
+ *   Paperpal tool page; comparison and roundup pages use the official Paperpal URL.
  * - Strictly excludes discontinued programs (Cursor, Notion).
  * - Drop in approved referral URLs into `referralUrl` once partner applications are accepted.
  *   Until populated, outbound buttons route cleanly to the tool's official website.
@@ -152,10 +153,31 @@ export const VERIFIED_RECURRING_AFFILIATES: Record<string, AffiliateProgramMeta>
   },
 };
 
-export function getOutboundUrl(toolSlug: string, officialWebsite: string): {
+/** Official Paperpal URL used when affiliate tracking is not allowed. */
+export const PAPERPAL_OFFICIAL_URL = "https://paperpal.com/";
+
+export function getOutboundUrl(
+  toolSlug: string,
+  officialWebsite: string,
+  options?: {
+    /**
+     * Paperpal's affiliate terms prohibit cross-promotion with competing
+     * products. Keep the Paperpal affiliate URL only on the dedicated
+     * Paperpal tool page.
+     */
+    allowPaperpalAffiliate?: boolean;
+  },
+): {
   url: string;
   isAffiliateActive: boolean;
 } {
+  if (toolSlug === "paperpal" && !options?.allowPaperpalAffiliate) {
+    return {
+      url: PAPERPAL_OFFICIAL_URL,
+      isAffiliateActive: false,
+    };
+  }
+
   const meta = VERIFIED_RECURRING_AFFILIATES[toolSlug];
   if (meta?.referralUrl) {
     return { url: meta.referralUrl, isAffiliateActive: true };

@@ -479,7 +479,10 @@ export default async function BestGuideDetailPage({
               </code>{" "}
               and may earn a commission at no extra cost to you. Maker tools
               built by LabFlow Studio are explicitly badged. Rankings and 1–10
-              tested scores are never influenced by commercial relationships.{" "}
+              tested scores are never influenced by commercial relationships.
+              {guide.picks.some((pick) => pick.toolSlug === "paperpal")
+                ? " Paperpal is included here for comparison; its outbound link on this roundup goes to the official Paperpal site and is not an affiliate link."
+                : ""}{" "}
               <Link
                 href="/methodology"
                 className="font-medium text-indigo-600 underline decoration-indigo-300 underline-offset-2 hover:text-indigo-700"

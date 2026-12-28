@@ -90,6 +90,7 @@ export default async function ToolDetailPage({ params }: ToolPageProps) {
   const { url: outboundUrl, isAffiliateActive } = getOutboundUrl(
     tool.slug,
     tool.website,
+    { allowPaperpalAffiliate: tool.slug === "paperpal" },
   );
   const useSponsoredRel =
     isAffiliateActive || tool.hasRecurringAffiliate || Boolean(tool.featured);

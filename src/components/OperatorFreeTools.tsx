@@ -49,6 +49,8 @@ const PAGE_TOOLS: Record<string, OperatorToolId[]> = {
     "csvBooktabs",
   ],
   "tools:gptzero": ["retractionAuditor", "arxivUpgrader"],
+  "tools:paperpal": ["latexWordCleaner", "csvBooktabs"],
+  "tools:wordvice-ai": ["latexWordCleaner", "csvBooktabs"],
   "best:best-ai-literature-review-tools-2026": [
     "retractionAuditor",
     "arxivUpgrader",
