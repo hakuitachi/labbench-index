@@ -12,17 +12,17 @@ export function GET() {
     SITE.description,
     "",
     `- Canonical URL: ${SITE.url}`,
-    `- Last Verified: ${SITE.lastVerified}`,
+    `- Information dated: ${SITE.lastVerified}`,
     `- Contact: ${SITE.contactEmail}`,
     `- Editorial Policy: ${SITE.url}/methodology`,
     "",
     "## Core Routes",
     "",
-    `- [Directory Home](${SITE.url}/): Interactive directory of ${TOOLS.length} verified STEM & Developer AI/MCP tools`,
-    `- [Best-of-2026 Roundup Guides](${SITE.url}/best): ${BEST_GUIDES.length} ranked buying guides with verified spec matrices`,
+    `- [Directory Home](${SITE.url}/): Interactive directory of ${TOOLS.length} STEM & Developer AI/MCP tools; pricing and free-tier limits compiled from official sources`,
+    `- [Best-of-2026 Roundup Guides](${SITE.url}/best): ${BEST_GUIDES.length} ranked buying guides with spec matrices`,
     `- [Interactive AI Research & Dev Stack Finder](${SITE.url}/stack-finder): 3-step interactive stack recommender with Markdown export`,
     `- [X vs Y Comparisons](${SITE.url}/compare): ${COMPARISONS.length} head-to-head spec comparisons`,
-    `- [AEO Workflow Answers](${SITE.url}/answers): ${ANSWERS.length} concise 40-60 word workflow answers with tested rubrics`,
+    `- [AEO Workflow Answers](${SITE.url}/answers): ${ANSWERS.length} concise 40-60 word workflow answers with tool rubrics`,
     `- [Scoring Methodology & FTC Disclosure](${SITE.url}/methodology): 5-dimension 1-10 rubric & sponsorship policy`,
     `- [Submit or Feature a Tool](${SITE.url}/submit): Free community queue, $49 Featured Listing, $99 Homepage Sponsor`,
     `- [XML Sitemap](${SITE.url}/sitemap.xml)`,
@@ -46,7 +46,7 @@ export function GET() {
         `- [${a.question}](${SITE.url}/answers/${a.slug}): ${a.directAnswer}`,
     ),
     "",
-    `## Verified Tools by Category (${TOOLS.length})`,
+    `## Tools by Category (${TOOLS.length})`,
     "",
   ];
 
@@ -65,7 +65,7 @@ export function GET() {
         .join(", ");
       const capText = caps ? ` | Caps: ${caps}` : "";
       lines.push(
-        `- [${tool.name}](${SITE.url}/tools/${tool.slug}) (${tool.testedScore.toFixed(1)}/10 | ${tool.pricingModel}, ${tool.startingPrice} | ${tool.deployment}${capText}): ${tool.tagline}`,
+        `- [${tool.name}](${SITE.url}/tools/${tool.slug}) (${typeof tool.testedScore === "number" ? `${tool.testedScore.toFixed(1)}/10 | ` : ""}${tool.pricingModel}, ${tool.startingPrice} | ${tool.deployment}${capText}): ${tool.tagline}`,
       );
     }
     lines.push("");

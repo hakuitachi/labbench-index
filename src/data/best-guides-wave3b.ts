@@ -6,13 +6,13 @@ export const BEST_GUIDES_WAVE3B: BestGuide[] = [
     title: "Best AI Voice & TTS APIs for Research Explainers in 2026",
     shortTitle: "Best AI Voice & TTS APIs for Research Explainers",
     metaDescription:
-      "2026 benchmark of AI voice & TTS APIs for research explainers and voice agents: ElevenLabs, Cartesia Sonic, Deepgram Aura, and HeyGen compared on latency, cost, and STEM pronunciation.",
+      "2026 comparison of AI voice & TTS APIs for research explainers and voice agents: ElevenLabs, Cartesia Sonic, Deepgram Aura, and HeyGen compared on latency, cost, and STEM pronunciation.",
     pillar: "developer",
     categoryLabel: "LLM APIs, Search & Voice",
     testedVerdict:
-      "ElevenLabs remains the benchmark for expressive long-form research narration and nuanced pacing, while Cartesia Sonic wins on sub-100ms WebSocket streaming latency for interactive voice agents. Deepgram Aura delivers the lowest cloud cost per million characters with a $200 free starter credit, and HeyGen is the fastest path when your explainer needs a synchronized presenter video rather than audio alone.",
+      "ElevenLabs remains the benchmark for expressive long-form research narration and nuanced pacing, while Cartesia Sonic is positioned for low-latency WebSocket streaming in interactive voice agents. Deepgram Aura delivers the lowest cloud cost per million characters with a $200 free starter credit, and HeyGen is the fastest path when your explainer needs a synchronized presenter video rather than audio alone.",
     testingNotes:
-      "We synthesized the same 2,400-character STEM abstract—packed with Greek symbols, IUPAC terms, arXiv acronyms, and equation readings—across all four platforms, measuring streaming p50 time-to-first-byte, effective per-1M-character cost, pronunciation accuracy, and cloud vs open-weights deployment tradeoffs.",
+      "This guide compares voice and TTS APIs on published streaming behavior, per-character pricing, pronunciation controls, and cloud versus open-weights deployment. This comparison uses published product information, official pricing pages, and documented limits.",
     picks: [
       {
         rank: 1,
@@ -30,7 +30,7 @@ export const BEST_GUIDES_WAVE3B: BestGuide[] = [
         toolSlug: "cartesia",
         awardLabel: "Best Ultra-Low-Latency Streaming TTS API",
         whyItWon:
-          "Built on State Space Models with ~40–90ms streaming p50 time-to-first-byte over WebSockets, crisp technical articulation, word-level timestamps, and lower per-1M-char rates than ElevenLabs.",
+          "Built on state space models for WebSocket streaming, with technical articulation, word-level timestamps, and published per-character pricing.",
         keyLimitation:
           "Smaller pre-built community voice marketplace than ElevenLabs, and dense equations still need text normalization before synthesis.",
         bestForLine:
@@ -206,7 +206,7 @@ export const BEST_GUIDES_WAVE3B: BestGuide[] = [
     testedVerdict:
       "Browser extensions now handle the two most error-prone steps in STEM writing: catching retracted or hallucinated citations directly on Scholar/Overleaf and exporting AI-chat equations cleanly into Word or LaTeX. CiteGuard and TeXClip (LabBench ecosystem maker tools from CiteFlow at https://citeflow-web-hub.vercel.app) prioritize zero-upload local privacy and one-time $15 lifetime Pro pricing, while Zotero Connector, Paperpile, Scite, and Mathpix round out library sync, citation-context badges, and PDF math OCR.",
     testingNotes:
-      "We tested each extension across Google Scholar, arXiv, IEEE Xplore, Overleaf, ChatGPT, and Claude, checking whether files stay local without backend uploads, Crossref/OpenAlex retraction accuracy, Microsoft Word OMML equation fidelity, and one-time vs recurring subscription costs. Full disclosure: CiteGuard and TeXClip are LabBench ecosystem maker products (https://citeflow-web-hub.vercel.app).",
+      "This guide compares browser extensions used with Google Scholar, arXiv, IEEE Xplore, Overleaf, ChatGPT, and Claude, including whether files stay local, Crossref/OpenAlex retraction checks, Microsoft Word OMML equation export, and one-time vs recurring subscription costs. This comparison uses published product information, official pricing pages, and documented limits. Full disclosure: CiteGuard and TeXClip are LabBench ecosystem maker products (https://citeflow-web-hub.vercel.app).",
     picks: [
       {
         rank: 1,
@@ -313,16 +313,16 @@ export const BEST_GUIDES_WAVE3B: BestGuide[] = [
     pillar: "developer",
     categoryLabel: "LLM APIs, Search & Voice",
     testedVerdict:
-      "Developers usually leave ElevenLabs for two reasons: real-time conversational latency and per-million-character API spend at scale. Cartesia Sonic is the top overall alternative for sub-100ms WebSocket voice agents, Deepgram Aura wins on lowest cloud cost per million characters plus unified STT/TTS billing, and HeyGen replaces custom audio pipelines when you actually need presenter video.",
+      "Developers usually leave ElevenLabs for two reasons: real-time conversational latency and per-million-character API spend at scale. Cartesia Sonic is a WebSocket voice-agent alternative aimed at low-latency streaming, Deepgram Aura wins on lowest cloud cost per million characters plus unified STT/TTS billing, and HeyGen replaces custom audio pipelines when you actually need presenter video.",
     testingNotes:
-      "We compared streaming p50 time-to-first-byte over WebSockets, cost per 1M characters at production volume, voice cloning commercial terms, and SDK ergonomics across LiveKit, Pipecat, and custom Node/Python backends.",
+      "This guide compares published streaming latency, cost per 1M characters, voice cloning commercial terms, and SDK support across LiveKit, Pipecat, and custom Node/Python backends. This comparison uses published product information, official pricing pages, and documented limits.",
     picks: [
       {
         rank: 1,
         toolSlug: "cartesia",
-        awardLabel: "Best Overall Alternative for Sub-100ms Voice Agents",
+        awardLabel: "Best Overall Alternative for Low-Latency Voice Agents",
         whyItWon:
-          "State Space Model architecture hits ~40–90ms streaming TTFB over WebSockets with expressive voices, instant cloning, word-level timestamps, and lower per-1M-char pricing than ElevenLabs.",
+          "Its state space model architecture supports WebSocket streaming, expressive voices, voice cloning, and word-level timestamps.",
         keyLimitation:
           "Smaller community voice catalog than ElevenLabs for niche character acting and audiobook narration.",
         bestForLine:
@@ -374,12 +374,12 @@ export const BEST_GUIDES_WAVE3B: BestGuide[] = [
       {
         question: "Which ElevenLabs alternative has the lowest streaming latency?",
         answer:
-          "Cartesia Sonic consistently delivers the fastest WebSocket time-to-first-byte (~40–90ms p50), making it the top drop-in replacement for real-time voice agents where turn-taking pauses feel awkward.",
+          "Cartesia Sonic is aimed at low-latency WebSocket streaming for real-time voice agents where turn-taking pauses feel awkward.",
       },
       {
         question: "How much can I save per 1M characters by switching from ElevenLabs?",
         answer:
-          "Depending on your ElevenLabs tier and model, switching high-volume voice agent traffic to Deepgram Aura (~$15–$30/1M chars) or Cartesia Sonic can reduce monthly TTS bills by 50–80%.",
+          "Depending on your ElevenLabs tier and model, Deepgram Aura or Cartesia Sonic may have a different published per-character price. Compare the vendors' current pricing pages before switching high-volume traffic.",
       },
       {
         question: "Do Cartesia and Deepgram allow commercial voice cloning?",
@@ -617,7 +617,7 @@ export const BEST_GUIDES_WAVE3B: BestGuide[] = [
     testedVerdict:
       "Consensus excels at rapid directional consensus checks, but deeper STEM workflows often need different tools: Elicit is the top alternative for structured multi-paper extraction tables, Undermind wins on exhaustive multi-round recall for niche technical topics, and Scite is essential for checking whether later studies support or contradict a paper. Pair free open indexes (Semantic Scholar, OpenAlex) with CiteGuard before submitting.",
     testingNotes:
-      "We ran identical empirical and engineering literature queries across all seven tools, comparing recall on narrow STEM subfields, tabular data extraction, citation-stance verification, free tier generosity, and BibTeX export hygiene.",
+      "This guide compares literature-search tools on narrow STEM subfields, tabular data extraction, citation-stance checks, free-tier limits, and BibTeX export. This comparison uses published product information, official pricing pages, and documented limits.",
     picks: [
       {
         rank: 1,
@@ -635,7 +635,7 @@ export const BEST_GUIDES_WAVE3B: BestGuide[] = [
         toolSlug: "undermind",
         awardLabel: "Best Alternative for Exhaustive Recall on Niche STEM Problems",
         whyItWon:
-          "Runs autonomous multi-round searches and citation-graph traversal over 3–6 minutes to uncover obscure, high-signal engineering and ML papers that single-pass search misses.",
+          "Runs autonomous multi-round searches and citation-graph traversal to look for obscure engineering and ML papers that a single-pass search can miss.",
         keyLimitation:
           "Slower per query and limited free deep-search reports per month compared to instant Consensus searches.",
         bestForLine:
@@ -722,7 +722,7 @@ export const BEST_GUIDES_WAVE3B: BestGuide[] = [
       {
         question: "How does Undermind differ from Consensus?",
         answer:
-          "Consensus answers in seconds using single-pass semantic retrieval and a directional Consensus Meter. Undermind spends 3–6 minutes running multi-round agentic queries and citation-graph traversal to maximize recall on narrow, multi-constraint STEM topics.",
+          "Consensus answers in seconds using single-pass semantic retrieval and a directional Consensus Meter. Undermind runs multi-round agentic queries and citation-graph traversal, which takes longer than a single-pass search, on narrow, multi-constraint STEM topics.",
       },
     ],
     lastVerified: "2026-12-26",

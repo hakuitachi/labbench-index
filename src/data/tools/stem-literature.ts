@@ -351,7 +351,7 @@ export const STEM_LITERATURE_TOOLS: ToolEntry[] = [
       "Estimates saturation so you know how completely the search space has been covered",
     ],
     cons: [
-      "Searches take 3-5 minutes to complete, making it unsuitable for quick fact lookups",
+      "Deep searches take longer than a quick lookup, making it unsuitable for quick fact lookups",
       "Monthly search quotas are tight even on paid plans compared to instant search engines",
       "Relies primarily on abstracts and metadata when full-text access is paywalled",
     ],

@@ -141,7 +141,7 @@ export default async function CompareDetailPage({
         <div className="flex flex-wrap items-center gap-2.5">
           <PillarBadge pillar={comparison.pillar} />
           <span className="font-mono text-xs text-ink-500">
-            Verified {comparison.lastVerified}
+            Information dated {comparison.lastVerified}
           </span>
         </div>
 
@@ -232,17 +232,32 @@ export default async function CompareDetailPage({
             <tbody className="divide-y divide-surface-200">
               {toolA && toolB ? (
                 <>
-                  <tr>
-                    <th className="bg-surface-50/60 px-4 py-3 font-mono text-xs font-semibold text-ink-700">
-                      Tested Score
-                    </th>
-                    <td className="px-4 py-3">
-                      <ScoreBadge score={toolA.testedScore} />
-                    </td>
-                    <td className="px-4 py-3">
-                      <ScoreBadge score={toolB.testedScore} />
-                    </td>
-                  </tr>
+                  {typeof toolA.testedScore === "number" ||
+                  typeof toolB.testedScore === "number" ? (
+                    <tr>
+                      <th className="bg-surface-50/60 px-4 py-3 font-mono text-xs font-semibold text-ink-700">
+                        Editorial Score
+                      </th>
+                      <td className="px-4 py-3">
+                        {typeof toolA.testedScore === "number" ? (
+                          <ScoreBadge score={toolA.testedScore} />
+                        ) : (
+                          <span className="font-mono text-xs text-ink-500">
+                            No editorial score
+                          </span>
+                        )}
+                      </td>
+                      <td className="px-4 py-3">
+                        {typeof toolB.testedScore === "number" ? (
+                          <ScoreBadge score={toolB.testedScore} />
+                        ) : (
+                          <span className="font-mono text-xs text-ink-500">
+                            No editorial score
+                          </span>
+                        )}
+                      </td>
+                    </tr>
+                  ) : null}
                   <tr>
                     <th className="bg-surface-50/60 px-4 py-3 font-mono text-xs font-semibold text-ink-700">
                       Pricing &amp; Starting Price
@@ -437,6 +452,19 @@ export default async function CompareDetailPage({
           <p className="mt-2 text-sm leading-relaxed text-ink-900 sm:text-base">
             {comparison.verdict}
           </p>
+          {comparison.slug === "tavily-vs-exa" ? (
+            <p className="mt-3 text-sm leading-relaxed text-ink-700">
+              If the next step is full-page Markdown for RAG, see the{" "}
+              <Link
+                href="/tools/firecrawl"
+                className="font-medium text-indigo-600 underline decoration-indigo-300 underline-offset-2 hover:text-indigo-700"
+              >
+                Firecrawl profile
+              </Link>
+              . Tavily and Exa remain the search step; Firecrawl is the
+              extraction step after you choose the URLs.
+            </p>
+          ) : null}
         </div>
       </section>
 
@@ -462,6 +490,21 @@ export default async function CompareDetailPage({
                 </dt>
                 <dd className="mt-2 text-sm leading-relaxed text-ink-700">
                   {faq.answer}
+                  {comparison.slug === "tavily-vs-exa" &&
+                  faq.question ===
+                    "Can either API extract full page text, not just short snippets?" ? (
+                    <>
+                      {" "}
+                      See the{" "}
+                      <Link
+                        href="/tools/firecrawl"
+                        className="font-medium text-indigo-600 underline decoration-indigo-300 underline-offset-2 hover:text-indigo-700"
+                      >
+                        Firecrawl profile
+                      </Link>
+                      .
+                    </>
+                  ) : null}
                 </dd>
               </div>
             ))}

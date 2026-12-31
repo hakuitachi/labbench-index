@@ -162,7 +162,7 @@ export default async function AnswerDetailPage({ params }: AnswerDetailProps) {
             {answer.topicTag}
           </span>
           <span className="font-mono text-xs text-ink-500">
-            Verified {answer.lastVerified}
+            Information dated {answer.lastVerified}
           </span>
           <UpdatedDate
             datePublished={dates.datePublished}
@@ -198,10 +198,10 @@ export default async function AnswerDetailPage({ params }: AnswerDetailProps) {
             id="recommended-tools-heading"
             className="text-xl font-semibold tracking-tight text-ink-950"
           >
-            Tested Tools Comparison ({answer.recommendations.length} Picks)
+            Tools Comparison ({answer.recommendations.length} Picks)
           </h2>
           <span className="font-mono text-xs text-ink-500">
-            Verified specs &amp; caveats
+            Specs &amp; caveats
           </span>
         </div>
 
@@ -273,9 +273,13 @@ export default async function AnswerDetailPage({ params }: AnswerDetailProps) {
                             pricingModel={tool.pricingModel}
                             startingPrice={tool.startingPrice}
                           />
-                          <p className="text-xs leading-relaxed text-ink-700">
-                            {tool.freeTierDetails}
-                          </p>
+                          {answer.slug ===
+                            "best-ai-search-apis-for-rag-and-research-agents" &&
+                          tool.slug === "firecrawl" ? null : (
+                            <p className="text-xs leading-relaxed text-ink-700">
+                              {tool.freeTierDetails}
+                            </p>
+                          )}
                         </div>
                       ) : (
                         <span className="font-mono text-xs text-ink-500">—</span>

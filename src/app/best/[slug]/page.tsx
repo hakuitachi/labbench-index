@@ -203,7 +203,7 @@ export default async function BestGuideDetailPage({
             {guide.categoryLabel}
           </span>
           <span className="font-mono text-xs text-ink-500">
-            {sortedPicks.length} Tested Picks · Verified {guide.lastVerified}
+            {sortedPicks.length} Ranked Picks · Information dated {guide.lastVerified}
           </span>
           <UpdatedDate
             datePublished={dates.datePublished}
@@ -218,14 +218,14 @@ export default async function BestGuideDetailPage({
           {guide.testingNotes}
         </p>
 
-        {/* Top Tested Verdict Callout */}
+        {/* Top Editorial Verdict Callout */}
         <div
           role="region"
-          aria-label="Top Tested Verdict"
+          aria-label="Top Editorial Verdict"
           className="mt-6 rounded-lg border-l-4 border-emerald-600 border-y border-r border-y-emerald-200/80 border-r-emerald-200/80 bg-white p-6 shadow-sm"
         >
           <p className="font-mono text-[11px] font-semibold uppercase tracking-widest text-emerald-700">
-            Top Tested Verdict
+            Top Editorial Verdict
           </p>
           <p className="mt-2 text-base font-medium leading-relaxed text-ink-950">
             {guide.testedVerdict}
@@ -332,10 +332,10 @@ export default async function BestGuideDetailPage({
             id="spec-comparison-heading"
             className="text-xl font-semibold tracking-tight text-ink-950"
           >
-            Verified Specification Comparison
+            Specification Comparison
           </h2>
           <span className="font-mono text-xs text-ink-500">
-            Live specs · Verified {guide.lastVerified}
+            Specs · Information dated {guide.lastVerified}
           </span>
         </div>
 
@@ -454,7 +454,7 @@ export default async function BestGuideDetailPage({
             id="ranked-reviews-heading"
             className="text-xl font-semibold tracking-tight text-ink-950"
           >
-            Hands-On Ranked Reviews (#1–#{sortedPicks.length})
+            Ranked Reviews (#1–#{sortedPicks.length})
           </h2>
           <span className="font-mono text-xs text-ink-500">
             Independent 1–10 rubric
@@ -479,7 +479,7 @@ export default async function BestGuideDetailPage({
               </code>{" "}
               and may earn a commission at no extra cost to you. Maker tools
               built by LabFlow Studio are explicitly badged. Rankings and 1–10
-              tested scores are never influenced by commercial relationships.
+              editorial scores are never influenced by commercial relationships.
               {guide.picks.some((pick) => pick.toolSlug === "paperpal")
                 ? " Paperpal is included here for comparison; its outbound link on this roundup goes to the official Paperpal site and is not an affiliate link."
                 : ""}{" "}
@@ -553,10 +553,10 @@ export default async function BestGuideDetailPage({
                     ) : null}
                   </div>
 
-                  {tool ? (
+                  {tool && typeof tool.testedScore === "number" ? (
                     <div className="flex shrink-0 flex-col items-start gap-1 sm:items-end">
                       <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-ink-500">
-                        Tested Score
+                        Editorial Score
                       </span>
                       <ScoreBadge score={tool.testedScore} size="lg" />
                     </div>
@@ -629,7 +629,7 @@ export default async function BestGuideDetailPage({
                           className="h-3.5 w-3.5"
                           aria-hidden="true"
                         />
-                        Verified Pros
+                        Pros
                       </h4>
                       <ul className="mt-3 space-y-2 text-xs leading-relaxed text-ink-700">
                         {tool.pros.map((pro, idx) => (
@@ -667,7 +667,10 @@ export default async function BestGuideDetailPage({
                     href={`/tools/${pick.toolSlug}`}
                     className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-indigo-600 hover:text-indigo-700 hover:underline"
                   >
-                    Read Full {tool ? tool.name : pick.toolSlug} Review
+                    Read Full {tool ? tool.name : pick.toolSlug}{" "}
+                    {tool && typeof tool.testedScore === "number"
+                      ? "Review"
+                      : "profile"}
                     <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </Link>
 

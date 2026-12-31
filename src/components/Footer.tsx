@@ -23,9 +23,9 @@ export function Footer() {
               </span>
             </div>
             <p className="text-sm leading-relaxed text-ink-700">
-              {SITE.tagline}. Independent hands-on testing of {TOOLS.length}{" "}
+              {SITE.tagline}. Pricing and free-tier limits for {TOOLS.length}{" "}
               tools across STEM literature, LaTeX, citations, AI coding, and MCP
-              workflows.
+              workflows are compiled from official sources.
             </p>
             <div className="rounded-md border border-surface-200 bg-surface-50 p-3.5 text-xs leading-relaxed text-ink-700">
               <span className="font-mono font-semibold uppercase tracking-wider text-ink-950">
@@ -66,7 +66,7 @@ export function Footer() {
                   href="/#directory"
                   className="hover:text-ink-950 hover:underline"
                 >
-                  All Verified Tools ({TOOLS.length})
+                  All Listed Tools ({TOOLS.length})
                 </Link>
               </li>
               <li>
@@ -205,8 +205,8 @@ export function Footer() {
 
         <div className="mt-8 flex flex-col items-start justify-between gap-3 border-t border-surface-200 pt-6 text-xs text-ink-500 sm:flex-row sm:items-center">
           <p>
-            © {new Date().getFullYear()} {SITE.name}. Specs independently
-            verified{" "}
+            © {new Date().getFullYear()} {SITE.name}. Pricing and free-tier
+            notes dated{" "}
             <span className="font-mono text-ink-700">{SITE.lastVerified}</span>.
           </p>
           <div className="flex flex-col items-start gap-3 sm:items-end">
@@ -225,7 +225,7 @@ export function Footer() {
               />
             </a>
             <p className="font-mono text-[11px] text-ink-500">
-              Zero pay-to-rank · Verified pricing &amp; local/MCP specs
+              Zero pay-to-rank · Pricing and free-tier limits from official sources
             </p>
           </div>
         </div>

@@ -82,10 +82,33 @@ const BEST_AND_ANSWER_SLUGS = [
   "best-mcp-servers-for-postgres-supabase-and-sqlite-databases-2026",
 ] as const;
 
+const CORRECTED_ON = "2026-12-28";
+
+const CORRECTED_SLUGS = new Set([
+  "best-latex-editors-and-overleaf-alternatives-2026",
+  "best-ai-citation-and-retraction-checkers-2026",
+  "best-mcp-servers-for-coding-agents-2026",
+  "best-scientific-figure-and-diagram-tools-2026",
+  "best-ai-tools-for-latex-academic-papers-with-citation-verification",
+  "how-to-check-if-a-bibtex-citation-is-retracted-or-fake",
+  "how-to-anonymize-latex-manuscript-for-double-blind-review",
+  "best-ai-detectors-for-academic-editorial-screening",
+  "best-ai-tools-for-ieee-and-neurips-latex-papers",
+  "best-free-bibtex-retraction-and-doi-audit-tools",
+  "best-local-offline-ai-tools-for-sensitive-lab-data",
+  "how-to-upgrade-arxiv-preprint-citations-to-published-journal-bibtex",
+  "how-to-fix-broken-capitalization-and-duplicate-keys-in-bibtex",
+  "best-ai-coding-agents-for-scientific-python-and-latex-2026",
+  "best-ai-grant-writing-and-academic-editing-tools-2026",
+]);
+
 const DATES_BY_SLUG: Record<string, ContentDates> = Object.fromEntries(
   BEST_AND_ANSWER_SLUGS.map((slug) => [
     slug,
-    { datePublished: PUBLISHED, dateModified: MODIFIED },
+    {
+      datePublished: PUBLISHED,
+      dateModified: CORRECTED_SLUGS.has(slug) ? CORRECTED_ON : MODIFIED,
+    },
   ]),
 );
 

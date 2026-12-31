@@ -24,7 +24,7 @@ export function MonetizationCta() {
             </span>
           </div>
           <h2 className="mt-2.5 text-lg font-semibold tracking-tight text-ink-950">
-            Get Hands-On Tested &amp; Featured on LabBench Index
+            Get Listed &amp; Featured on LabBench Index
           </h2>
           <p className="mt-1.5 text-sm leading-relaxed text-ink-700">
             Reach researchers, LaTeX authors, and AI engineers comparing tools

@@ -2,9 +2,9 @@
 
 ![LabBench Index Homepage](docs/preview-hero.png)
 
-**Tested Directory of STEM Research Writing & Developer AI / MCP Tools**
+**Directory of STEM Research Writing & Developer AI / MCP Tools**
 
-LabBench Index is an independent, hands-on directory of STEM academic writing, LaTeX, citation, developer AI, and MCP tools — with verified pricing, real free-tier limits, local vs. cloud deployment, LaTeX / citation / MCP support, X vs Y comparisons, and AEO workflow answers.
+LabBench Index is an independent directory of STEM academic writing, LaTeX, citation, developer AI, and MCP tools. Pricing and free-tier limits are compiled from official sources, with local vs. cloud deployment, LaTeX / citation / MCP support, X vs Y comparisons, and AEO workflow answers.
 
 **Live site:** [https://labbench-index.vercel.app](https://labbench-index.vercel.app)
 
@@ -20,11 +20,11 @@ LabBench Index is an independent, hands-on directory of STEM academic writing, L
 | Submit / Feature Your Tool | [/submit](https://labbench-index.vercel.app/submit) |
 | LLM-readable index | [/llms.txt](https://labbench-index.vercel.app/llms.txt) |
 
-## Verified stats
+## Directory stats
 
 | Metric | Count |
 | --- | ---: |
-| Verified tools | 125 |
+| Listed tools | 125 |
 | Best-of-2026 guides | 17 |
 | X vs Y comparisons | 45 |
 | AEO answers | 46 |
@@ -44,7 +44,7 @@ Every tool profile includes a **Featured on LabBench Index** badge you can embed
 HTML:
 
 ```html
-<a href="https://labbench-index.vercel.app/tools/consensus" target="_blank" rel="noopener"><img src="https://labbench-index.vercel.app/badges/featured-light.svg" alt="Featured on LabBench Index — Tested STEM & MCP AI Directory" width="240" height="52" /></a>
+<a href="https://labbench-index.vercel.app/tools/consensus" target="_blank" rel="noopener"><img src="https://labbench-index.vercel.app/badges/featured-light.svg" alt="Featured on LabBench Index — STEM & MCP AI Directory" width="240" height="52" /></a>
 ```
 
 Markdown:

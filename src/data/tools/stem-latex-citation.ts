@@ -38,7 +38,7 @@ export const STEM_LATEX_CITATION_TOOLS: ToolEntry[] = [
     ],
     bestFor: "Researchers who want in-page BibTeX and DOI checks for retractions, fake DOIs, and stale arXiv records before IEEE, ACM, or journal submission",
     testedVerdict:
-      "CiteGuard is a LabBench ecosystem maker tool for citation integrity in the browser. The published feature set covers retraction and correction alerts, hallucinated or missing DOIs, arXiv-to-published BibTeX upgrades, and acronym protection, with a free single-paper tier and Pro at $15 lifetime or $29/year. It complements file-based auditors such as CiteCheck BibTeX when the bibliography is being checked on Scholar, arXiv, IEEE Xplore, or Overleaf.",
+      "CiteGuard is a LabBench ecosystem maker tool for citation integrity in the browser. The published feature set covers retraction and correction alerts, hallucinated or missing DOIs, arXiv-to-published BibTeX upgrades, and acronym protection, with a free single-paper tier and Pro at $15 lifetime or $29/year. It complements file-based auditors such as CiteCheck for BibTeX when the bibliography is being checked on Scholar, arXiv, IEEE Xplore, or Overleaf.",
     lastVerified: "2026-12-26",
     hasRecurringAffiliate: false,
     isMakerProduct: true,
@@ -89,42 +89,50 @@ export const STEM_LATEX_CITATION_TOOLS: ToolEntry[] = [
   },
   {
     slug: "citecheck-bibtex",
-    name: "CiteCheck BibTeX",
-    tagline: "Automated `.bib` DOI, arXiv, and hallucinated-citation verifier for VS Code and CLI",
+    name: "CiteCheck for BibTeX",
+    tagline:
+      "VS Code and Cursor extension for offline `.bib` hygiene plus Crossref DOI checks, with Pro adding OpenAlex, retractions, and arXiv-to-published detection",
     pillar: "stem",
     category: "Reference & Citation Management",
     website: "https://draftledger.store/products/citecheck-bibtex",
+    additionalLinks: [
+      {
+        label: "Open VSX listing",
+        url: "https://open-vsx.org/extension/draftledger/citecheck-bibtex",
+      },
+    ],
     pricingModel: "Freemium",
     startingPrice: "Free (Open VSX) / $15 Pro one-time",
-    freeTierDetails: "Free Open VSX extension validates `.bib` entries against live bibliographic metadata; $15 one-time Pro unlocks batch CI/CLI audits and advanced repair rules",
+    freeTierDetails:
+      "Free: unlimited offline `.bib` hygiene checks, plus online Crossref verification for the first 30 entries of the current `.bib` file. Pro is a $15 one-time license for up to 3 devices and adds unlimited Crossref verification, OpenAlex corroboration, workspace-wide `.bib` scans, retraction and withdrawal alerts, arXiv-to-published detection, backup-first safe fix, and Markdown/JSON report export.",
     deployment: "Local",
     latexSupport: {
       supported: true,
-      note: "Parses raw `.bib` files directly in local LaTeX workspaces and flags broken keys, missing fields, and syntax errors.",
+      note: "Parses local `.bib` files in VS Code-compatible editors and flags duplicate citekeys, duplicate DOIs, near-duplicate titles, missing required fields, bad citekeys, unbalanced braces, and placeholders.",
     },
     citationSupport: {
       supported: true,
-      note: "Cross-checks every DOI, arXiv ID, title, author list, and year against Crossref, arXiv, and Semantic Scholar APIs.",
+      note: "Free online checks use Crossref for the first 30 entries of the current `.bib` file and flag missing DOIs, title mismatches, and year mismatches. Pro adds OpenAlex corroboration, retraction alerts, and arXiv-to-published detection. The published 0.1.10 package also queries the arXiv API for arXiv IDs.",
     },
     mcpSupport: {
       supported: false,
-      note: "Runs natively as a local VS Code / Open VSX extension and CLI rather than an MCP server.",
+      note: "Shipped as a VS Code / Open VSX extension. The published package does not include a CLI, CI runner, or MCP server.",
     },
-    testedScore: 9.4,
     pros: [
-      "Catches fabricated DOIs, mismatched author/year pairs, and hallucinated LLM references with deterministic API verification",
-      "Runs locally right inside VS Code/Cursor/VSCodium without uploading unpublished manuscripts to cloud platforms",
-      "One-time $15 Pro license avoids subscription fatigue for PhD students and labs",
+      "Free offline hygiene checks cover duplicate keys, missing fields, unbalanced braces, and placeholder entries without uploading the manuscript",
+      "Online verification flags DOIs that do not resolve and titles that do not match the DOI record, with evidence links in the editor",
+      "Pro is a one-time $15 license and adds OpenAlex corroboration, retraction alerts, arXiv-to-published detection, workspace scans, and report export",
     ],
     cons: [
-      "Requires internet access to query live Crossref, arXiv, and Semantic Scholar metadata endpoints",
-      "Focused strictly on `.bib` verification rather than full PDF library management like Zotero",
-      "Very niche or non-DOI gray literature still requires manual confirmation",
+      "Free online Crossref verification stops after the first 30 entries of the current `.bib` file; retractions are not checked on the free tier",
+      "The published extension does not query Semantic Scholar and does not ship a CLI or CI mode",
+      "Entries without a DOI, or gray literature that Crossref and OpenAlex do not index, still need manual confirmation",
     ],
-    bestFor: "LaTeX authors and labs auditing `.bib` files for hallucinated or broken references before submission",
+    bestFor:
+      "LaTeX authors checking a local `.bib` file in VS Code, Cursor, or another Open VSX editor before submission",
     testedVerdict:
-      "CiteCheck BibTeX solves one of the most dangerous failure modes in modern STEM writing: silent citation errors and LLM-hallucinated BibTeX entries. Because it verifies every `.bib` record deterministically against Crossref, arXiv, and Semantic Scholar right inside your editor, it belongs in every pre-submission checklist.",
-    lastVerified: "2026-12-26",
+      "Disclosure: CiteCheck for BibTeX is made by Draft & Ledger, the operator of LabBench Index. The free extension runs unlimited offline `.bib` hygiene checks and Crossref verification for the first 30 entries of the current file. Pro ($15 one-time) adds unlimited online verification, OpenAlex cross-checking, retraction alerts, arXiv-to-published detection, workspace scanning, backup-first safe fix, and report export. This listing describes published specs; LabBench Index has no test record that supports a numeric score for this plugin.",
+    lastVerified: "2026-12-28",
     hasRecurringAffiliate: false,
     isMakerProduct: true,
     featured: true,
@@ -132,41 +140,49 @@ export const STEM_LATEX_CITATION_TOOLS: ToolEntry[] = [
   {
     slug: "latex-preflight",
     name: "LaTeX Preflight",
-    tagline: "Automated double-blind anonymization, PDF metadata, and submission leak scanner for LaTeX",
+    tagline:
+      "Local VS Code and Cursor checks for broken cross-references, missing figures, and leftover TODO/FIXME notes, with Pro adding multi-file, double-blind, and venue checks",
     pillar: "stem",
     category: "LaTeX, Math & PDF Extraction",
     website: "https://draftledger.store/products/latex-preflight",
+    additionalLinks: [
+      {
+        label: "Open VSX listing",
+        url: "https://open-vsx.org/extension/draftledger/latex-preflight",
+      },
+    ],
     pricingModel: "Freemium",
     startingPrice: "Free (Open VSX) / $19 Pro one-time",
-    freeTierDetails: "Free Open VSX extension checks core `.tex` anonymization and submission hygiene; $19 one-time Pro adds deep PDF metadata inspection, custom venue profiles, and CLI/CI gating",
+    freeTierDetails:
+      "Free: unlimited local checks of the current `.tex` file for cross-references (`\\ref` / `\\label`), missing figures, and TODO/FIXME markers. The published 0.1.10 package also flags duplicate labels and leftover TBD, XXX, `??`, red markup, and draft macros in the current file. Pro is a $19 one-time license for up to 3 devices and adds multi-file scanning, double-blind anonymity checks, venue presets, and local report export.",
     deployment: "Local",
     latexSupport: {
       supported: true,
-      note: "Audits multi-file `.tex` trees, macros, comments, and compiled PDFs for submission readiness.",
+      note: "Free checks stay on the current `.tex` file. Pro follows `\\input`, `\\include`, and `\\subfile`, applies venue presets, and can export a local Markdown/JSON report. Checks are heuristic source checks and do not compile the paper.",
     },
     citationSupport: {
-      supported: true,
-      note: "Detects un-anonymized first-person self-citations and leaking repository URLs in `.bib` and `.tex` files.",
+      supported: false,
+      note: "Does not verify bibliography records. The Pro double-blind audit can flag self-identifying phrasing and repository URLs in `.tex` source.",
     },
     mcpSupport: {
       supported: false,
-      note: "Delivered as a local VS Code / Open VSX extension and CLI pre-submission check.",
+      note: "Shipped as a VS Code / Open VSX extension. The published package does not include a CLI, CI gate, or MCP server.",
     },
-    testedScore: 9.3,
     pros: [
-      "Catches desk-reject leaks including author names, institutional grants, GitHub usernames, and `pdfauthor` hyperref metadata",
-      "Checks figure resolution, overfull boxes, unresolved references, and leftover TODO comments in one pass",
-      "Runs 100% locally on your machine with a single $19 one-time Pro upgrade",
+      "Free current-file checks catch undefined references, missing `\\includegraphics` files, and leftover TODO/FIXME notes without uploading the manuscript",
+      "Pro adds multi-file project scanning, a double-blind anonymity audit, venue presets for IEEE, NeurIPS, CVPR, ICML, Springer, and Elsevier, and local report export",
+      "Paper analysis runs locally; the published package does not include a CLI or CI runner",
     ],
     cons: [
-      "Not a LaTeX compiler or visual editor—pairs alongside LaTeX Workshop or Overleaf",
-      "Custom conference-specific macros occasionally need a quick ignore-list entry",
-      "Final visual layout inspection of compiled PDFs is still advisable before uploading to OpenReview or arXiv",
+      "Double-blind anonymity checks, multi-file scanning, venue presets, and report export require the $19 Pro license",
+      "PDF metadata checks look at `pdfauthor` and `\\pdfinfo` `/Author` fields in LaTeX source; the extension does not inspect a compiled PDF file",
+      "Heuristic source checks do not replace the venue's current author guidelines or a visual review of the compiled PDF",
     ],
-    bestFor: "ML, CS, and STEM authors preparing double-blind conference or journal submissions (NeurIPS, ICML, IEEE, arXiv)",
+    bestFor:
+      "Authors checking a local LaTeX manuscript in VS Code or Cursor before a journal or double-blind conference upload",
     testedVerdict:
-      "LaTeX Preflight eliminates the pre-deadline panic of accidentally leaking your identity or leaving broken references in a double-blind submission. Scanning both the raw `.tex` tree and compiled PDF metadata locally makes it an essential safety net before every OpenReview or arXiv upload.",
-    lastVerified: "2026-12-26",
+      "Disclosure: LaTeX Preflight is made by Draft & Ledger, the operator of LabBench Index. The free extension checks the current `.tex` file for cross-references, missing figures, and TODO/FIXME markers. Double-blind anonymity checks are Pro. Pro ($19 one-time) adds multi-file scanning, double-blind checks, journal presets, and local report export. This listing describes published specs; LabBench Index has no test record that supports a numeric score for this plugin.",
+    lastVerified: "2026-12-28",
     hasRecurringAffiliate: false,
     isMakerProduct: true,
     featured: true,
@@ -276,7 +292,7 @@ export const STEM_LATEX_CITATION_TOOLS: ToolEntry[] = [
     },
     testedScore: 9.2,
     pros: [
-      "Incremental Rust compiler previews 100-page math documents in milliseconds instead of LaTeX's multi-second cycles",
+      "Incremental compiler designed for fast previews of math documents",
       "Clean, readable markup and built-in scripting eliminate cryptic TeX macro debugging",
       "Supports `.bib` files natively alongside both a free local CLI and an Overleaf-style collaborative web app",
     ],
@@ -588,7 +604,7 @@ export const STEM_LATEX_CITATION_TOOLS: ToolEntry[] = [
     },
     citationSupport: {
       supported: true,
-      note: "Autocompletes `.bib` keys with hover metadata previews and pairs seamlessly with CiteCheck BibTeX.",
+      note: "Autocompletes `.bib` keys with hover metadata previews and can sit alongside CiteCheck for BibTeX in the same editor.",
     },
     mcpSupport: {
       supported: true,
@@ -607,7 +623,7 @@ export const STEM_LATEX_CITATION_TOOLS: ToolEntry[] = [
     ],
     bestFor: "Technical STEM authors, CS researchers, and AI-assisted writers building LaTeX papers in Git",
     testedVerdict:
-      "LaTeX Workshop is the premier local LaTeX environment for modern researchers. Running your manuscript inside VS Code or Cursor alongside Git, CiteCheck BibTeX, LaTeX Preflight, and AI agents unlocks a level of speed and reproducibility that browser editors cannot match.",
+      "LaTeX Workshop is the premier local LaTeX environment for modern researchers. Running your manuscript inside VS Code or Cursor alongside Git, CiteCheck for BibTeX, LaTeX Preflight, and AI agents unlocks a level of speed and reproducibility that browser editors cannot match.",
     lastVerified: "2026-12-26",
     hasRecurringAffiliate: false,
   },

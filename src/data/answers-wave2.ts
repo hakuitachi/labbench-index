@@ -6,11 +6,11 @@ export const ANSWERS_WAVE2: AnswerPage[] = [
     question:
       "What Are the Best AI Tools for IEEE and NeurIPS LaTeX Papers?",
     metaDescription:
-      "Verified AI and LaTeX stack for IEEE, ACM, and NeurIPS submissions: Overleaf, Writefull, LaTeX Preflight, CiteCheck BibTeX, and LaTeX Workshop.",
+      "AI and LaTeX stack for IEEE, ACM, and NeurIPS submissions: Overleaf, Writefull, LaTeX Preflight, CiteCheck for BibTeX, and LaTeX Workshop.",
     pillar: "stem",
     topicTag: "LaTeX & Conferences",
     directAnswer:
-      "For IEEE and NeurIPS LaTeX papers, combine Overleaf or VS Code LaTeX Workshop for venue template compilation, Writefull for LaTeX-safe prose editing, LaTeX Preflight for double-blind anonymization and PDF metadata leak checks, and CiteCheck BibTeX to verify every DOI and arXiv citation before camera-ready upload.",
+      "For IEEE and NeurIPS LaTeX papers, combine Overleaf or VS Code LaTeX Workshop for venue template compilation, Writefull for LaTeX-safe prose editing, LaTeX Preflight for current-file reference and TODO checks, and CiteCheck for BibTeX to check `.bib` DOIs. Double-blind anonymity checks and CiteCheck retraction alerts are Pro features.",
     recommendations: [
       {
         toolSlug: "overleaf",
@@ -32,15 +32,15 @@ export const ANSWERS_WAVE2: AnswerPage[] = [
         toolSlug: "latex-preflight",
         role: "Maker / LabBench Ecosystem Tool — Double-Blind & Submission Leak Scanner",
         whyItFits:
-          "Maker / LabBench ecosystem tool (Free Open VSX / $19 Pro one-time) that scans multi-file `.tex` trees, comments, self-citations, GitHub URLs, and compiled PDF metadata before NeurIPS or IEEE submission.",
+          "Disclosure: made by the LabBench Index operator. Free checks cover the current `.tex` file for cross-references, missing figures, and TODO/FIXME markers. Pro ($19) adds multi-file scanning, double-blind checks, venue presets, and report export.",
         watchOut:
-          "Runs locally in VS Code or via CLI, so Overleaf-only teams must pull their repo or export a ZIP first.",
+          "There is no published CLI. Overleaf-only teams must download the source and open it in VS Code or another Open VSX editor.",
       },
       {
         toolSlug: "citecheck-bibtex",
         role: "Maker / LabBench Ecosystem Tool — `.bib` DOI & Hallucination Auditor",
         whyItFits:
-          "Maker / LabBench ecosystem tool (Free Open VSX / $15 Pro one-time) that cross-checks every `.bib` entry against Crossref, arXiv, and Semantic Scholar to eliminate LLM-hallucinated references.",
+          "Disclosure: made by the LabBench Index operator. Free checks include offline `.bib` hygiene and Crossref verification for the first 30 entries of the current file. Pro ($15) adds unlimited Crossref checks, OpenAlex, retractions, and arXiv-to-published detection.",
         watchOut:
           "Workshop papers and technical reports without DOIs still require manual spot-checking.",
       },
@@ -67,12 +67,12 @@ export const ANSWERS_WAVE2: AnswerPage[] = [
       {
         step: "3. Audit your `.bib` file against live scholarly APIs",
         detail:
-          "Run CiteCheck BibTeX before the abstract deadline to catch mismatched years, broken DOIs, and incomplete conference venue fields.",
+          "Run CiteCheck for BibTeX before the abstract deadline to catch mismatched years, broken DOIs, and missing required fields. Free online checks cover the first 30 entries of the current file.",
       },
       {
         step: "4. Run a double-blind preflight on the final PDF",
         detail:
-          "Scan both `.tex` source and compiled PDF metadata with LaTeX Preflight to strip author names, acknowledgments, and de-anonymizing links.",
+          "Use LaTeX Preflight Pro to flag author names, acknowledgments, repository links, and `pdfauthor` fields in the `.tex` source. The extension reports issues; it does not strip them or inspect a compiled PDF.",
       },
     ],
     faqs: [
@@ -84,7 +84,7 @@ export const ANSWERS_WAVE2: AnswerPage[] = [
       {
         question: "How do I prevent accidental double-blind leaks in a LaTeX PDF?",
         answer:
-          "Check `\\hypersetup` PDF author fields, commented-out acknowledgments, GitHub links, and first-person self-citations using LaTeX Preflight before uploading to OpenReview.",
+          "Use LaTeX Preflight Pro to check `pdfauthor` fields, acknowledgments, GitHub links, and self-identifying phrasing before uploading to OpenReview. Free Preflight does not run the double-blind audit.",
       },
       {
         question: "Should I compile my NeurIPS paper in Overleaf or locally?",
@@ -92,18 +92,18 @@ export const ANSWERS_WAVE2: AnswerPage[] = [
           "Use Overleaf during collaborative drafting, then mirror to local LaTeX Workshop near the deadline so cloud compile queues and timeouts never block your submission.",
       },
     ],
-    lastVerified: "2026-12-26",
+    lastVerified: "2026-12-28",
   },
   {
     slug: "best-free-bibtex-retraction-and-doi-audit-tools",
     question:
       "What Are the Best Free BibTeX Retraction and DOI Audit Tools?",
     metaDescription:
-      "Compare the best free tools to audit `.bib` files for retracted papers, 404 DOIs, and AI-hallucinated citations: CiteGuard, CiteCheck BibTeX, Zotero, Scite, and JabRef.",
+      "Compare free tools that audit `.bib` files for retracted papers, 404 DOIs, and AI-hallucinated citations: CiteGuard, CiteCheck for BibTeX, Zotero, Scite, and JabRef.",
     pillar: "stem",
     topicTag: "Citation Auditing",
     directAnswer:
-      "The best free BibTeX retraction and DOI audit tools are CiteGuard for browser-local Crossref and OpenAlex checks, CiteCheck BibTeX for local VS Code `.bib` verification, and Zotero for built-in Retraction Watch alerts. Pair them with Scite for citation context and JabRef for deterministic desktop bibliography cleanup.",
+      "Useful free BibTeX DOI audit options include CiteGuard for browser-local Crossref and OpenAlex checks, CiteCheck for BibTeX for local VS Code hygiene plus Crossref checks on the first 30 entries of the current file, and Zotero for Retraction Watch alerts. CiteCheck retraction alerts are Pro. Pair them with Scite for citation context and JabRef for desktop bibliography cleanup.",
     recommendations: [
       {
         toolSlug: "citeguard",
@@ -115,11 +115,11 @@ export const ANSWERS_WAVE2: AnswerPage[] = [
       },
       {
         toolSlug: "citecheck-bibtex",
-        role: "Maker / LabBench Ecosystem Tool — VS Code & CLI `.bib` Verifier",
+        role: "Operator product — VS Code `.bib` checker",
         whyItFits:
-          "Maker / LabBench ecosystem tool (Free Open VSX extension / $15 Pro one-time) that checks local `.bib` files against Crossref, arXiv, and Semantic Scholar without uploading your draft manuscript.",
+          "Disclosure: made by the LabBench Index operator. Free Open VSX extension with offline `.bib` hygiene checks and Crossref verification for the first 30 entries of the current file. Pro is $15 one-time.",
         watchOut:
-          "Automated CI/CD batch auditing and advanced repair rules sit in the $15 Pro tier.",
+          "Retraction alerts, OpenAlex corroboration, workspace scans, and safe fix require Pro. There is no published CLI or CI mode.",
       },
       {
         toolSlug: "zotero",
@@ -150,7 +150,7 @@ export const ANSWERS_WAVE2: AnswerPage[] = [
       {
         step: "1. Audit every DOI against live Crossref and OpenAlex records",
         detail:
-          "Run your `.bib` file through CiteGuard or CiteCheck BibTeX to confirm each DOI resolves to the exact title, authors, and year you cited.",
+          "Run your `.bib` file through CiteGuard or CiteCheck for BibTeX to confirm each DOI resolves to the title and year you cited. CiteCheck free online checks cover the first 30 entries of the current file.",
       },
       {
         step: "2. Check for retractions and editorial notices",
@@ -172,7 +172,7 @@ export const ANSWERS_WAVE2: AnswerPage[] = [
       {
         question: "Can free tools catch AI-hallucinated BibTeX entries?",
         answer:
-          "Yes. CiteCheck BibTeX and CiteGuard cross-check titles, author surnames, years, and DOIs against Crossref, OpenAlex, and Semantic Scholar, immediately flagging fabricated or blended citations.",
+          "Yes. CiteGuard checks Crossref and OpenAlex. CiteCheck for BibTeX free checks Crossref for the first 30 entries of the current file; Pro adds OpenAlex. Neither published CiteCheck package queries Semantic Scholar.",
       },
       {
         question: "Why is checking only for valid DOI syntax not enough?",
@@ -182,10 +182,10 @@ export const ANSWERS_WAVE2: AnswerPage[] = [
       {
         question: "Does Zotero automatically warn about retracted papers in BibTeX?",
         answer:
-          "Zotero flags retracted papers inside its desktop interface via Retraction Watch, but you still need a `.bib` auditor like CiteGuard or CiteCheck BibTeX for manually edited entries.",
+          "Zotero flags retracted papers inside its desktop interface via Retraction Watch. For manually edited `.bib` entries, use CiteGuard or CiteCheck for BibTeX Pro; free CiteCheck does not check retractions.",
       },
     ],
-    lastVerified: "2026-12-26",
+    lastVerified: "2026-12-28",
   },
   {
     slug: "zotero-vs-paperpile-vs-mendeley-for-phd-thesis-writing",
@@ -404,7 +404,7 @@ export const ANSWERS_WAVE2: AnswerPage[] = [
         toolSlug: "latex-preflight",
         role: "Maker / LabBench Ecosystem Tool — Offline Submission & Leak Scanner",
         whyItFits:
-          "Maker / LabBench ecosystem tool (Free Open VSX / $19 Pro one-time) that inspects local `.tex` files and PDFs completely offline to catch leaked paths, author names, and internal comments.",
+          "Disclosure: made by the LabBench Index operator. Free checks inspect the current `.tex` file locally for broken references, missing figures, and TODO/FIXME markers. Pro adds multi-file and double-blind source checks.",
         watchOut:
           "Audits LaTeX and PDF hygiene only; pair with local LLM runners if you also need offline prose drafting.",
       },
@@ -428,7 +428,7 @@ export const ANSWERS_WAVE2: AnswerPage[] = [
       {
         step: "4. Audit compiled artifacts before external sharing",
         detail:
-          "Run LaTeX Preflight locally to strip workstation paths, usernames, and hidden PDF metadata before sending preprints outside the lab.",
+          "Run LaTeX Preflight Pro locally to flag author names, repository URLs, and `pdfauthor` fields in `.tex` source before sending a preprint. The extension reports issues; it does not strip them.",
       },
     ],
     faqs: [
@@ -448,18 +448,18 @@ export const ANSWERS_WAVE2: AnswerPage[] = [
           "Browser-local tools process your text inside your local browser memory without uploading manuscript bodies to a backend database, though DOI lookups still query public scholarly APIs.",
       },
     ],
-    lastVerified: "2026-12-26",
+    lastVerified: "2026-12-28",
   },
   {
     slug: "how-to-upgrade-arxiv-preprint-citations-to-published-journal-bibtex",
     question:
       "How Do You Upgrade arXiv Preprint Citations to Published Journal BibTeX?",
     metaDescription:
-      "Automatically replace outdated arXiv preprint citations with published journal and conference BibTeX entries using CiteGuard, CiteCheck BibTeX, Zotero, and OpenAlex.",
+      "Find outdated arXiv preprint citations and published journal or conference versions using CiteGuard, CiteCheck for BibTeX Pro, Zotero, and OpenAlex.",
     pillar: "stem",
     topicTag: "BibTeX & Preprints",
     directAnswer:
-      "To upgrade arXiv preprint citations to published journal or conference BibTeX, scan your `.bib` file with CiteGuard or CiteCheck BibTeX to match arXiv IDs and titles against Crossref and OpenAlex records. Always preserve your original citation keys when replacing metadata so existing `\\cite{}` commands never break.",
+      "To find published versions of arXiv preprint citations, scan your `.bib` file with CiteGuard or CiteCheck for BibTeX Pro. CiteCheck Pro can detect that an arXiv preprint has a published version. Preserve original citation keys when replacing metadata so existing `\\cite{}` commands never break.",
     recommendations: [
       {
         toolSlug: "citeguard",
@@ -473,7 +473,7 @@ export const ANSWERS_WAVE2: AnswerPage[] = [
         toolSlug: "citecheck-bibtex",
         role: "Maker / LabBench Ecosystem Tool — Local `.bib` Preprint & DOI Verifier",
         whyItFits:
-          "Maker / LabBench ecosystem tool (Free Open VSX / $15 Pro one-time) that flags arXiv-only entries in VS Code, cross-checks Semantic Scholar and Crossref, and keeps citation keys synchronized.",
+          "Disclosure: made by the LabBench Index operator. CiteCheck for BibTeX Pro can flag arXiv preprints that have a published version. Free online checks are Crossref-only and limited to the first 30 entries of the current file.",
         watchOut:
           "Verify whether a newly published conference proceedings paper changed its title slightly from the original arXiv draft.",
       },
@@ -503,7 +503,7 @@ export const ANSWERS_WAVE2: AnswerPage[] = [
       {
         step: "2. Query Crossref and OpenAlex for peer-reviewed matches",
         detail:
-          "Use CiteGuard or CiteCheck BibTeX to match each preprint's title, authors, and arXiv ID to its published journal or proceedings DOI.",
+          "Use CiteGuard or CiteCheck for BibTeX Pro to match a preprint's title and arXiv ID to a published journal or proceedings DOI.",
       },
       {
         step: "3. Preserve original citation keys during replacement",
@@ -533,14 +533,14 @@ export const ANSWERS_WAVE2: AnswerPage[] = [
           "Keep it as a clean preprint entry with the full arXiv ID, version year, and `doi` (`10.48550/arXiv.xxxx.xxxxx`) so readers can resolve it reliably.",
       },
     ],
-    lastVerified: "2026-12-26",
+    lastVerified: "2026-12-28",
   },
   {
     slug: "best-ai-tools-for-systematic-reviews-and-meta-analyses",
     question:
       "What Are the Best AI Tools for Systematic Reviews and Meta-Analyses?",
     metaDescription:
-      "Verified AI workflow for PRISMA-compliant systematic reviews and meta-analyses: Elicit, Undermind, Consensus, Scite, and Litmaps.",
+      "AI workflow for PRISMA-compliant systematic reviews and meta-analyses: Elicit, Undermind, Consensus, Scite, and Litmaps.",
     pillar: "stem",
     topicTag: "Systematic Reviews",
     directAnswer:
@@ -633,11 +633,11 @@ export const ANSWERS_WAVE2: AnswerPage[] = [
     question:
       "How Do You Fix Broken Capitalization and Duplicate Keys in BibTeX?",
     metaDescription:
-      "Fix BibTeX lowercased acronyms (IEEE, DNA, LLM) and duplicate citation keys reliably using CiteGuard, JabRef, Zotero Better BibTeX, and CiteCheck BibTeX.",
+      "Fix BibTeX lowercased acronyms (IEEE, DNA, LLM) and duplicate citation keys using CiteGuard, JabRef, Zotero Better BibTeX, and CiteCheck for BibTeX.",
     pillar: "stem",
     topicTag: "BibTeX Hygiene",
     directAnswer:
-      "BibTeX styles like `plain` and `IEEEtran` automatically lowercase title words unless protected in curly braces (`{DNA}`, `{LLM}`, `{IEEE}`). Fix broken capitalization and duplicate keys automatically with CiteGuard for acronym-safe cleanup, JabRef for deterministic desktop deduplication, or Zotero Better BibTeX paired with CiteCheck BibTeX.",
+      "BibTeX styles like `plain` and `IEEEtran` automatically lowercase title words unless protected in curly braces (`{DNA}`, `{LLM}`, `{IEEE}`). Use CiteGuard for acronym-safe cleanup, JabRef for desktop deduplication, or Zotero Better BibTeX, then run CiteCheck for BibTeX to flag duplicate keys.",
     recommendations: [
       {
         toolSlug: "citeguard",
@@ -667,9 +667,9 @@ export const ANSWERS_WAVE2: AnswerPage[] = [
         toolSlug: "citecheck-bibtex",
         role: "Maker / LabBench Ecosystem Tool — Duplicate & Syntax Linter for VS Code",
         whyItFits:
-          "Maker / LabBench ecosystem tool (Free Open VSX / $15 Pro one-time) that highlights duplicate `.bib` keys, missing commas, and malformed braces right inside your LaTeX workspace.",
+          "Disclosure: made by the LabBench Index operator. Free offline hygiene checks flag duplicate citekeys, duplicate DOIs, near-duplicate titles, missing required fields, and unbalanced braces.",
         watchOut:
-          "Focused on local VS Code and CLI workflows rather than standalone GUI reference browsing.",
+          "Focused on local VS Code-compatible editors. There is no published CLI, and it does not rewrite acronym capitalization.",
       },
     ],
     selectionRubric: [
@@ -691,7 +691,7 @@ export const ANSWERS_WAVE2: AnswerPage[] = [
       {
         step: "4. Lint `.bib` syntax before every submission",
         detail:
-          "Run CiteCheck BibTeX or CiteGuard to catch unescaped `%` or `&` characters, trailing commas, and non-ASCII encoding glitches.",
+          "Run CiteCheck for BibTeX or CiteGuard to catch duplicate keys, missing fields, and unbalanced braces. CiteCheck's published hygiene checks do not advertise unescaped `%` or `&` repair.",
       },
     ],
     faqs: [
@@ -711,7 +711,7 @@ export const ANSWERS_WAVE2: AnswerPage[] = [
           "Co-authors often export Google Scholar BibTeX separately, producing identical default keys like `smith2024deep` for two different papers, which causes BibTeX to silently drop one entry.",
       },
     ],
-    lastVerified: "2026-12-26",
+    lastVerified: "2026-12-28",
   },
   {
     slug: "best-pdf-to-markdown-and-latex-parsers-for-multi-column-papers",

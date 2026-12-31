@@ -225,7 +225,7 @@ function scoreTool(
   budget: BudgetOption,
   requirements: RequirementKey[],
 ): number {
-  let score = tool.testedScore * 10;
+  let score = (tool.testedScore ?? 0) * 10;
 
   // Exclude maker products from core/companion slots so they appear cleanly in their dedicated disclosed pairing section
   if (tool.isMakerProduct) {
@@ -265,7 +265,7 @@ function scoreTool(
       score += 14;
     else score -= 8;
   } else if (budget === "pro-lab") {
-    if (tool.testedScore >= 9.0) score += 12;
+    if ((tool.testedScore ?? 0) >= 9.0) score += 12;
   } else if (budget === "strict-local") {
     if (tool.deployment === "Local") score += 40;
     else if (tool.deployment === "Hybrid") score += 10;
@@ -490,7 +490,7 @@ export function StackFinder({
     const automationCandidates = nonMakerTools
       .filter((t) => !usedSlugs.has(t.slug) && isAutomationOrMcpTool(t))
       .map((tool) => {
-        let s = tool.testedScore * 10;
+        let s = (tool.testedScore ?? 0) * 10;
         if (tool.mcpSupport.supported) s += 20;
         if (requirements.includes("mcp") && tool.mcpSupport.supported) s += 15;
         if (
@@ -541,7 +541,7 @@ export function StackFinder({
           .filter((t): t is ToolEntry => Boolean(t))
           .sort((a, b) => {
             const scoreMaker = (t: ToolEntry) => {
-              let s = t.testedScore;
+              let s = t.testedScore ?? 0;
               if (
                 requirements.includes("citation") &&
                 (t.slug === "citeguard" || t.slug === "citecheck-bibtex")
@@ -671,7 +671,7 @@ export function StackFinder({
     if (stack.coreTool) {
       lines.push("## 1. Core Primary Tool");
       lines.push(
-        `- **${stack.coreTool.name}** (${stack.coreTool.testedScore.toFixed(1)}/10 · ${stack.coreTool.pricingModel} · ${stack.coreTool.deployment}) — ${stack.coreTool.tagline}`,
+        `- **${stack.coreTool.name}** (${typeof stack.coreTool.testedScore === "number" ? `${stack.coreTool.testedScore.toFixed(1)}/10 · ` : ""}${stack.coreTool.pricingModel} · ${stack.coreTool.deployment}) — ${stack.coreTool.tagline}`,
       );
       lines.push(`  Review: ${SITE.url}/tools/${stack.coreTool.slug}`);
       lines.push("");
@@ -681,7 +681,7 @@ export function StackFinder({
       lines.push("## 2. Companion Utilities");
       for (const tool of stack.companions) {
         lines.push(
-          `- **${tool.name}** (${tool.testedScore.toFixed(1)}/10 · ${tool.pricingModel} · ${tool.deployment}) — ${tool.tagline} (${SITE.url}/tools/${tool.slug})`,
+          `- **${tool.name}** (${typeof tool.testedScore === "number" ? `${tool.testedScore.toFixed(1)}/10 · ` : ""}${tool.pricingModel} · ${tool.deployment}) — ${tool.tagline} (${SITE.url}/tools/${tool.slug})`,
         );
       }
       lines.push("");
@@ -691,7 +691,7 @@ export function StackFinder({
       lines.push("## 3. Workflow Automation / MCP Layer");
       for (const tool of stack.automationLayer) {
         lines.push(
-          `- **${tool.name}** (${tool.testedScore.toFixed(1)}/10 · ${tool.pricingModel} · ${tool.deployment}) — ${tool.tagline} (${SITE.url}/tools/${tool.slug})`,
+          `- **${tool.name}** (${typeof tool.testedScore === "number" ? `${tool.testedScore.toFixed(1)}/10 · ` : ""}${tool.pricingModel} · ${tool.deployment}) — ${tool.tagline} (${SITE.url}/tools/${tool.slug})`,
         );
       }
       lines.push("");
@@ -701,7 +701,7 @@ export function StackFinder({
       lines.push("## 4. LabBench Maker Companion Pairing (Disclosed)");
       for (const tool of stack.makerTools) {
         lines.push(
-          `- **${tool.name}** (${tool.testedScore.toFixed(1)}/10 · ${tool.startingPrice}) — ${tool.tagline} (${SITE.url}/tools/${tool.slug})`,
+          `- **${tool.name}** (${typeof tool.testedScore === "number" ? `${tool.testedScore.toFixed(1)}/10 · ` : ""}${tool.startingPrice}) — ${tool.tagline} (${SITE.url}/tools/${tool.slug})`,
         );
       }
       lines.push("");
@@ -1140,7 +1140,7 @@ export function StackFinder({
               <strong className="font-semibold text-ink-950">
                 Maker Disclosure:{" "}
               </strong>
-              CiteGuard, TeXClip, CiteCheck BibTeX, LaTeX Preflight, Booktabs
+              CiteGuard, TeXClip, CiteCheck for BibTeX, LaTeX Preflight, Booktabs
               Studio, Worktree Workbench, Sheet Bench, and the Complete
               Academic Publishing Bundle are built by LabFlow Studio / Draft
               &amp; Ledger, the team behind LabBench Index. Each appears only
@@ -1264,7 +1264,7 @@ export function StackFinder({
         <div className="flex flex-wrap items-center gap-x-5 gap-y-2 rounded-md border border-surface-200 bg-surface-50 px-4 py-3 font-mono text-[11px] text-ink-500">
           <span className="inline-flex items-center gap-1.5">
             <ShieldCheck className="h-3.5 w-3.5 text-emerald-600" aria-hidden="true" />
-            All specs verified {SITE.lastVerified}
+            Information dated {SITE.lastVerified}
           </span>
           <span className="inline-flex items-center gap-1.5">
             <FileCode2 className="h-3.5 w-3.5 text-indigo-600" aria-hidden="true" />

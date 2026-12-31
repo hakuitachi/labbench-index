@@ -10,16 +10,18 @@ type CopyKind = "html" | "markdown";
 export function EmbedBadgeBox({
   slug,
   toolName,
+  hasTestedScore = true,
 }: {
   slug: string;
   toolName: string;
+  hasTestedScore?: boolean;
 }) {
   const [theme, setTheme] = useState<BadgeTheme>("light");
   const [copied, setCopied] = useState<CopyKind | null>(null);
 
   const toolUrl = `${SITE.url}/tools/${slug}`;
   const badgeUrl = `${SITE.url}/badges/featured-${theme}.svg`;
-  const alt = "Featured on LabBench Index — Tested STEM & MCP AI Directory";
+  const alt = "Featured on LabBench Index — STEM & MCP AI Directory";
 
   const htmlSnippet = `<a href="${toolUrl}" target="_blank" rel="noopener"><img src="${badgeUrl}" alt="${alt}" width="240" height="52" /></a>`;
   const markdownSnippet = `[![Featured on LabBench Index](${badgeUrl})](${toolUrl})`;
@@ -60,7 +62,8 @@ export function EmbedBadgeBox({
           <p className="mt-2 text-sm leading-relaxed text-ink-700">
             Is {toolName} your product? Add this crisp &ldquo;Featured on
             LabBench Index&rdquo; badge to your website, docs, or GitHub README
-            and link it straight back to this tested profile.
+            and link it straight back to this{" "}
+            {"profile"}.
           </p>
 
           <div

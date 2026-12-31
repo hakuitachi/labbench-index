@@ -2,7 +2,7 @@ import { ImageResponse } from "next/og";
 import { ANSWERS, BEST_GUIDES, COMPARISONS, TOOLS } from "@/data";
 
 export const alt =
-  "LabBench Index — Tested Directory of STEM Research Writing & Developer AI / MCP Tools";
+  "LabBench Index — Directory of STEM Research Writing & Developer AI / MCP Tools";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -11,7 +11,7 @@ const SANS =
 
 export default function OpengraphImage() {
   const stats = [
-    { value: TOOLS.length, label: "Verified Tools" },
+    { value: TOOLS.length, label: "Listed Tools" },
     { value: BEST_GUIDES.length, label: "Best Guides" },
     { value: COMPARISONS.length, label: "Comparisons" },
     { value: ANSWERS.length, label: "AEO Answers" },
@@ -137,7 +137,7 @@ export default function OpengraphImage() {
                   marginRight: 12,
                 }}
               />
-              INDEPENDENT BENCHMARK &amp; DIRECTORY
+              INDEPENDENT DIRECTORY
             </div>
             <div
               style={{
@@ -151,7 +151,7 @@ export default function OpengraphImage() {
                 maxWidth: 1000,
               }}
             >
-              Tested Directory of STEM Research Writing &amp; Developer AI / MCP
+              Directory of STEM Research Writing &amp; Developer AI / MCP
               Tools
             </div>
           </div>

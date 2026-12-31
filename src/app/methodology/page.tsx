@@ -98,10 +98,10 @@ export default function MethodologyPage() {
           Scoring Methodology &amp; FTC Disclosure
         </h1>
         <p className="mt-3 text-base leading-relaxed text-ink-700">
-          Every one of the {TOOLS.length} tools on {SITE.name} is evaluated
-          against a fixed 1.0–10.0 rubric designed for researchers, technical
-          writers, and software engineers who care about reproducibility and
-          verifiable specs.
+          {SITE.name} lists {TOOLS.length} STEM and developer tools. Pricing and
+          free-tier limits are compiled from official sources. Where a listing
+          shows a 1.0–10.0 editorial rubric score, that score is an editorial
+          rating, not a record of hands-on testing.
         </p>
       </header>
 
@@ -111,7 +111,7 @@ export default function MethodologyPage() {
           id="rubric-dimensions-heading"
           className="text-2xl font-semibold tracking-tight text-ink-950"
         >
-          1. How 1–10 Tested Scores Are Calculated
+          1. How 1–10 Editorial Scores Are Calculated
         </h2>
         <div className="mt-4 space-y-3">
           {RUBRIC_DIMENSIONS.map((dim) => (
@@ -225,7 +225,7 @@ export default function MethodologyPage() {
                   >
                     /submit
                   </Link>
-                  . Sponsorship never alters a tool&apos;s 1–10 tested score,
+                  . Sponsorship never alters a tool&apos;s 1–10 editorial score,
                   pros/cons, or head-to-head comparison verdicts.
                 </span>
               </li>
@@ -238,10 +238,12 @@ export default function MethodologyPage() {
                   <strong className="font-semibold text-ink-950">
                     Maker Utilities:
                   </strong>{" "}
-                  Tools maintained by LabFlow Studio (such as CiteCheck for
-                  BibTeX and LaTeX Preflight) are explicitly labeled as{" "}
-                  <span className="font-mono text-ink-950">Maker Product</span>{" "}
-                  and evaluated with the same transparent pros and honest cons.
+                  Tools maintained by LabFlow Studio / Draft &amp; Ledger (such
+                  as CiteCheck for BibTeX, LaTeX Preflight, and Booktabs Studio)
+                  are explicitly labeled as{" "}
+                  <span className="font-mono text-ink-950">Maker Product</span>.
+                  Where a 1–10 editorial score is not backed by a test record, the
+                  listing omits that score.
                 </span>
               </li>
             </ul>

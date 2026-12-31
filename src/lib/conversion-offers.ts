@@ -67,6 +67,34 @@ function makerOffer(slug: MakerPaidProductSlug): ConversionOffer {
 
 type OfferId = "firecrawl" | "gptzero" | MakerPaidProductSlug;
 
+type OfferCopyOverride = Partial<
+  Pick<ConversionOffer, "summary" | "priceLabel" | "profilePath" | "ctaLabel">
+>;
+
+/**
+ * Page-specific card copy. Shared Firecrawl/GPTZero offer text stays unchanged
+ * so other pages keep their current wording.
+ */
+const OFFER_OVERRIDES_BY_PAGE: Record<
+  string,
+  Partial<Record<OfferId, OfferCopyOverride>>
+> = {
+  "answers:best-ai-search-apis-for-rag-and-research-agents": {
+    firecrawl: {
+      summary:
+        "After Tavily, Exa, or Semantic Scholar returns sources, Firecrawl turns the selected pages into Markdown for RAG. Official pricing effective 2026-12-21 lists 1,000 free credits per month, with no card required.",
+      profilePath: "/tools/firecrawl",
+    },
+  },
+  "compare:tavily-vs-exa": {
+    firecrawl: {
+      summary:
+        "Tavily and Exa are search APIs. If you then need the full page as Markdown for RAG, Firecrawl extracts that page content after the search step.",
+      profilePath: "/tools/firecrawl",
+    },
+  },
+};
+
 /**
  * Topic-matched conversion entries only. Pages omitted here stay without a
  * new affiliate or paid card.
@@ -154,6 +182,7 @@ const OFFERS_BY_PAGE: Record<string, OfferId[]> = {
   "compare:turnitin-vs-ithenticate": ["citeguard"],
   "compare:firecrawl-vs-apify": ["firecrawl"],
   "compare:firecrawl-vs-tavily": ["firecrawl"],
+  "compare:tavily-vs-exa": ["firecrawl"],
   "compare:citeguard-vs-citecheck-bibtex": ["citeguard"],
   "compare:texclip-vs-mathpix": ["texclip"],
   "compare:mathpix-vs-mineru": ["texclip"],
@@ -164,20 +193,23 @@ const OFFERS_BY_PAGE: Record<string, OfferId[]> = {
   "compare:scite-vs-connected-papers": ["citeguard"],
 };
 
-function resolveOffer(id: OfferId): ConversionOffer {
-  if (id === "firecrawl" || id === "gptzero") {
-    return AFFILIATE_OFFERS[id];
-  }
-  return makerOffer(id);
+function resolveOffer(id: OfferId, pageKey?: string): ConversionOffer {
+  const base =
+    id === "firecrawl" || id === "gptzero"
+      ? AFFILIATE_OFFERS[id]
+      : makerOffer(id);
+  const override = pageKey ? OFFER_OVERRIDES_BY_PAGE[pageKey]?.[id] : undefined;
+  return override ? { ...base, ...override } : base;
 }
 
 export function getConversionOffers(
   section: "best" | "answers" | "compare",
   slug: string,
 ): ConversionOffer[] {
-  const ids = OFFERS_BY_PAGE[`${section}:${slug}`];
+  const pageKey = `${section}:${slug}`;
+  const ids = OFFERS_BY_PAGE[pageKey];
   if (!ids?.length) return [];
-  return ids.map(resolveOffer);
+  return ids.map((id) => resolveOffer(id, pageKey));
 }
 
 export function listConversionPages(): Array<{
@@ -190,6 +222,6 @@ export function listConversionPages(): Array<{
       "best" | "answers" | "compare",
       string,
     ];
-    return { section, slug, offers: ids.map(resolveOffer) };
+    return { section, slug, offers: ids.map((id) => resolveOffer(id, key)) };
   });
 }

@@ -41,20 +41,20 @@ export default function HomePage() {
           <div className="max-w-4xl">
             <div className="inline-flex flex-wrap items-center gap-2 rounded-full border border-surface-200 bg-surface-50 px-3 py-1 font-mono text-[11px] font-medium text-ink-700">
               <span className="h-2 w-2 rounded-full bg-emerald-600" />
-              <span>INDEPENDENT BENCHMARK &amp; DIRECTORY</span>
+              <span>INDEPENDENT DIRECTORY</span>
               <span className="text-ink-500">·</span>
-              <span className="text-ink-500">VERIFIED {SITE.lastVerified}</span>
+              <span className="text-ink-500">Information dated {SITE.lastVerified}</span>
             </div>
 
             <h1 className="mt-5 text-3xl font-semibold tracking-tight text-ink-950 sm:text-5xl sm:leading-[1.1]">
-              Tested Directory of STEM Research Writing &amp; Developer AI / MCP
+              Directory of STEM Research Writing &amp; Developer AI / MCP
               Tools
             </h1>
 
             <p className="mt-4 max-w-2xl text-base leading-relaxed text-ink-700 sm:text-lg">
-              Hands-on technical profiles with verified pricing, real free-tier
-              limits, local vs. cloud deployment, LaTeX, citation integrity, and
-              MCP support. Built for researchers and engineers who read the spec
+              Technical profiles with pricing and free-tier limits compiled from
+              official sources, local vs. cloud deployment, LaTeX, citation
+              integrity, and MCP support. Built for researchers and engineers who read the spec
               sheet before trusting a workflow.
             </p>
 
@@ -99,7 +99,7 @@ export default function HomePage() {
               />
               <div>
                 <p className="font-mono text-xl font-semibold tabular-nums text-ink-950">
-                  {TOOLS.length} Verified Tools
+                  {TOOLS.length} Listed Tools
                 </p>
                 <p className="mt-0.5 text-xs text-ink-500">
                   Across {ALL_CATEGORIES.length} STEM &amp; developer categories
@@ -291,7 +291,7 @@ export default function HomePage() {
 
               <div className="mt-4 flex items-center justify-between border-t border-surface-200/80 pt-3">
                 <span className="font-mono text-[11px] text-ink-500">
-                  {answer.recommendations.length} tested picks
+                  {answer.recommendations.length} listed picks
                 </span>
                 <Link
                   href={`/answers/${answer.slug}`}

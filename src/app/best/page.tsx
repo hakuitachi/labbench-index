@@ -18,23 +18,23 @@ import {
 import type { BestGuide } from "@/types/directory";
 
 export const metadata: Metadata = withDefaultSocialImage({
-  title: "Best-of-2026 Roundup Guides — Tested STEM & Developer AI Tools",
+  title: "Best-of-2026 Roundup Guides — STEM & Developer AI Tools",
   description:
-    "Hands-on ranked Best-of-2026 buyer's guides across STEM research writing, LaTeX, citation verification, AI coding agents, and MCP tooling — with live pricing, free tiers, and honest limitations.",
+    "Best-of-2026 buyer's guides across STEM research writing, LaTeX, citation verification, AI coding agents, and MCP tooling — with live pricing, free tiers, and honest limitations.",
   alternates: {
     canonical: "/best",
   },
   openGraph: {
     title: `Best-of-2026 Roundup Guides | ${SITE.name}`,
     description:
-      "Hands-on ranked Best-of-2026 guides for STEM researchers and AI developers — backed by verified specs and 1–10 editorial rubric scores.",
+      "Best-of-2026 guides for STEM researchers and AI developers — with listed specs and 1–10 editorial rubric scores.",
     url: `${SITE.url}/best`,
   },
   twitter: {
     card: "summary_large_image",
     title: `Best-of-2026 Roundup Guides | ${SITE.name}`,
     description:
-      "Hands-on ranked Best-of-2026 guides for STEM researchers and AI developers.",
+      "Best-of-2026 guides for STEM researchers and AI developers.",
   },
 });
 
@@ -46,7 +46,7 @@ export default function BestGuidesIndexPage() {
   const collectionJsonLd = collectionPageJsonLd({
     name: "Best-of-2026 Roundup Guides",
     description:
-      "Hands-on ranked Best-of-2026 guides for STEM researchers and AI developers.",
+      "Best-of-2026 guides for STEM researchers and AI developers.",
     url: `${SITE.url}/best`,
     items: listedGuides.map((guide) => ({
       name: guide.title,
@@ -60,7 +60,7 @@ export default function BestGuidesIndexPage() {
   const articleJsonLd = articleDatesJsonLd({
     headline: "Best-of-2026 Roundup Guides",
     description:
-      "Hands-on ranked Best-of-2026 guides for STEM researchers and AI developers.",
+      "Best-of-2026 guides for STEM researchers and AI developers.",
     url: `${SITE.url}/best`,
     datePublished: dates.datePublished,
     dateModified: dates.dateModified,
@@ -110,7 +110,7 @@ export default function BestGuidesIndexPage() {
                     </span>
                   </div>
                   <span className="font-mono text-[11px] text-ink-500">
-                    Verified {guide.lastVerified}
+                    Information dated {guide.lastVerified}
                   </span>
                 </div>
 
@@ -176,8 +176,8 @@ export default function BestGuidesIndexPage() {
           Best-of-2026 Roundup Guides ({BEST_GUIDES.length})
         </h1>
         <p className="mt-3 text-base leading-relaxed text-ink-700">
-          Hands-on ranked shortlists for STEM researchers, LaTeX authors, and AI
-          engineers. Every guide pulls live verified pricing, free-tier caps,
+          Ranked shortlists for STEM researchers, LaTeX authors, and AI
+          engineers. Every guide lists pricing and free-tier caps compiled from official sources,
           local/cloud specs, and honest limitations directly from the LabBench
           Index database.
         </p>

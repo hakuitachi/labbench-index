@@ -77,8 +77,11 @@ export async function generateMetadata({
     return { title: "Tool Not Found" };
   }
 
-  const title = `${tool.name} Review (${tool.testedScore.toFixed(1)}/10) — Pricing, Specs & Verdict`;
-  const description = `${tool.tagline} Pricing: ${tool.pricingModel} (${tool.startingPrice}). Deployment: ${tool.deployment}. Verified LaTeX, citation, and MCP specs on LabBench Index.`;
+  const title =
+    typeof tool.testedScore === "number"
+      ? `${tool.name} Review (${tool.testedScore.toFixed(1)}/10) — Pricing, Specs & Verdict`
+      : `${tool.name} — Pricing, Specs & Features`;
+  const description = `${tool.tagline} Pricing: ${tool.pricingModel} (${tool.startingPrice}). Deployment: ${tool.deployment}. LaTeX, citation, and MCP specs listed on LabBench Index.`;
 
   return withDefaultSocialImage({
     title,
@@ -168,21 +171,25 @@ export default async function ToolDetailPage({ params }: ToolPageProps) {
       priceCurrency: "USD",
       description: `${tool.pricingModel} — ${tool.startingPrice}. Free tier: ${tool.freeTierDetails}`,
     },
-    review: {
-      "@type": "Review",
-      author: {
-        "@type": "Organization",
-        name: SITE.name,
-      },
-      datePublished: tool.lastVerified,
-      reviewBody: tool.testedVerdict,
-      reviewRating: {
-        "@type": "Rating",
-        ratingValue: tool.testedScore.toFixed(1),
-        bestRating: "10",
-        worstRating: "1",
-      },
-    },
+    ...(typeof tool.testedScore === "number"
+      ? {
+          review: {
+            "@type": "Review",
+            author: {
+              "@type": "Organization",
+              name: SITE.name,
+            },
+            datePublished: tool.lastVerified,
+            reviewBody: tool.testedVerdict,
+            reviewRating: {
+              "@type": "Rating",
+              ratingValue: tool.testedScore.toFixed(1),
+              bestRating: "10",
+              worstRating: "1",
+            },
+          },
+        }
+      : {}),
   };
 
   const breadcrumbJsonLd = {
@@ -261,12 +268,20 @@ export default async function ToolDetailPage({ params }: ToolPageProps) {
           </div>
 
           <div className="flex shrink-0 flex-col items-start gap-1 sm:items-end">
-            <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-ink-500">
-              Tested Score
-            </span>
-            <ScoreBadge score={tool.testedScore} size="lg" />
+            {typeof tool.testedScore === "number" ? (
+              <>
+                <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-ink-500">
+                  Editorial Score
+                </span>
+                <ScoreBadge score={tool.testedScore} size="lg" />
+              </>
+            ) : (
+              <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-ink-500">
+                Spec listing
+              </span>
+            )}
             <span className="font-mono text-[11px] text-ink-500">
-              Verified {tool.lastVerified}
+              Information dated {tool.lastVerified}
             </span>
           </div>
         </div>
@@ -307,12 +322,14 @@ export default async function ToolDetailPage({ params }: ToolPageProps) {
                 FTC Disclosure:{" "}
               </strong>
               {tool.isMakerProduct
-                ? `${tool.name} is an open/maker utility maintained by LabFlow Studio, the team behind LabBench Index. It is evaluated under the same public 1–10 rubric as every third-party tool.`
+                ? typeof tool.testedScore === "number"
+                  ? `${tool.name} is an open/maker utility maintained by LabFlow Studio, the team behind LabBench Index. It is evaluated under the same public 1–10 rubric as every third-party tool.`
+                  : `${tool.name} is made by the operator of LabBench Index (Draft & Ledger / LabFlow Studio). This page describes published product specs; it does not assign a 1–10 editorial score.`
                 : isAffiliateActive
                   ? getActiveAffiliateDisclosure(tool.slug)
                   : tool.hasRecurringAffiliate
-                    ? `${tool.name} operates a verified partner/affiliate program. Outbound links are tagged rel="sponsored" in accordance with FTC guidelines; our 1–10 tested score is independent of partner status.`
-                    : `LabBench Index is reader-supported. Outbound links go directly to ${tool.name}'s official website, and our 1–10 tested scores are never influenced by commercial relationships.`}{" "}
+                    ? `${tool.name} operates a verified partner/affiliate program. Outbound links are tagged rel="sponsored" in accordance with FTC guidelines; our 1–10 editorial score is independent of partner status.`
+                    : `LabBench Index is reader-supported. Outbound links go directly to ${tool.name}'s official website, and our 1–10 editorial scores are never influenced by commercial relationships.`}{" "}
               <Link
                 href="/methodology"
                 className="font-medium text-indigo-600 underline decoration-indigo-300 underline-offset-2 hover:text-indigo-700"
@@ -338,6 +355,18 @@ export default async function ToolDetailPage({ params }: ToolPageProps) {
           <span className="font-mono text-xs text-ink-500">
             {new URL(tool.website).hostname.replace(/^www\./, "")}
           </span>
+          {tool.additionalLinks?.map((link) => (
+            <a
+              key={link.url}
+              href={link.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-md border border-surface-200 bg-white px-3 py-2 text-sm font-medium text-ink-950 hover:border-indigo-400 hover:text-indigo-700"
+            >
+              {link.label}
+              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </a>
+          ))}
         </div>
       </header>
 
@@ -345,7 +374,9 @@ export default async function ToolDetailPage({ params }: ToolPageProps) {
       <section className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-3">
         <div className="rounded-lg border-l-4 border-emerald-600 border-y border-r border-y-surface-200 border-r-surface-200 bg-white p-6 md:col-span-2">
           <p className="font-mono text-[11px] font-semibold uppercase tracking-widest text-emerald-700">
-            LabBench Tested Verdict
+            {typeof tool.testedScore === "number"
+              ? "LabBench Editorial Verdict"
+              : "Product summary"}
           </p>
           <p className="mt-2.5 text-sm leading-relaxed text-ink-900 sm:text-base">
             {tool.testedVerdict}
@@ -369,10 +400,10 @@ export default async function ToolDetailPage({ params }: ToolPageProps) {
             id="spec-matrix-heading"
             className="text-xl font-semibold tracking-tight text-ink-950"
           >
-            Verified Specification Matrix
+            Specification Matrix
           </h2>
           <span className="font-mono text-xs text-ink-500">
-            Last verified {tool.lastVerified}
+            Information dated {tool.lastVerified}
           </span>
         </div>
 
@@ -459,7 +490,7 @@ export default async function ToolDetailPage({ params }: ToolPageProps) {
               </tr>
               <tr>
                 <th className="bg-surface-50 px-4 py-3.5 font-mono text-xs font-semibold uppercase tracking-wider text-ink-700">
-                  Last Verified
+                  Information dated
                 </th>
                 <td className="px-4 py-3.5 font-mono text-xs text-ink-700">
                   {tool.lastVerified}
@@ -482,7 +513,7 @@ export default async function ToolDetailPage({ params }: ToolPageProps) {
         <div className="rounded-lg border border-surface-200 bg-white p-6">
           <h3 className="flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-emerald-700">
             <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
-            Verified Strengths
+            Strengths
           </h3>
           <ul className="mt-4 space-y-3 text-sm leading-relaxed text-ink-700">
             {tool.pros.map((pro, idx) => (
@@ -567,7 +598,11 @@ export default async function ToolDetailPage({ params }: ToolPageProps) {
         ]}
       />
 
-      <EmbedBadgeBox slug={tool.slug} toolName={tool.name} />
+      <EmbedBadgeBox
+        slug={tool.slug}
+        toolName={tool.name}
+        hasTestedScore={typeof tool.testedScore === "number"}
+      />
 
       {/* Related Tools */}
       {relatedTools.length > 0 ? (
@@ -577,7 +612,7 @@ export default async function ToolDetailPage({ params }: ToolPageProps) {
               id="related-tools-heading"
               className="text-xl font-semibold tracking-tight text-ink-950"
             >
-              Related Verified Tools
+              Related Tools
             </h2>
             <Link
               href="/#directory"

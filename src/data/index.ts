@@ -106,7 +106,7 @@ export function getRelatedTools(tool: ToolEntry, limit = 4): ToolEntry[] {
       (candidate) =>
         candidate.slug !== tool.slug && !neighborSlugs.has(candidate.slug),
     )
-    .sort((a, b) => b.testedScore - a.testedScore);
+    .sort((a, b) => (b.testedScore ?? -1) - (a.testedScore ?? -1));
 
   if (neighbors.length + scored.length >= limit) {
     return [...neighbors, ...scored].slice(0, limit);
@@ -117,7 +117,7 @@ export function getRelatedTools(tool: ToolEntry, limit = 4): ToolEntry[] {
       candidate.slug !== tool.slug &&
       candidate.category !== tool.category &&
       candidate.pillar === tool.pillar,
-  ).sort((a, b) => b.testedScore - a.testedScore);
+  ).sort((a, b) => (b.testedScore ?? -1) - (a.testedScore ?? -1));
 
   return [...neighbors, ...scored, ...samePillar].slice(0, limit);
 }

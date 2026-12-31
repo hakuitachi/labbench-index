@@ -13,7 +13,7 @@ import {
 } from "@/lib/seo";
 
 export const metadata: Metadata = withDefaultSocialImage({
-  title: "X vs Y Tool Comparisons — STEM & Developer AI Benchmarks",
+  title: "X vs Y Tool Comparisons — STEM & Developer AI Comparisons",
   description:
     "Side-by-side specification comparisons of STEM research writing, LaTeX, citation, AI coding, and MCP tools — with pricing, free tiers, and workflow verdicts.",
   alternates: {
@@ -96,7 +96,7 @@ export default function CompareIndexPage() {
                 <div className="flex items-center justify-between gap-2">
                   <PillarBadge pillar={comparison.pillar} />
                   <span className="font-mono text-[11px] text-ink-500">
-                    Verified {comparison.lastVerified}
+                    Information dated {comparison.lastVerified}
                   </span>
                 </div>
 

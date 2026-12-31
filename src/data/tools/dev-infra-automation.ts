@@ -182,7 +182,7 @@ export const DEV_INFRA_AUTOMATION_TOOLS: ToolEntry[] = [
     },
     testedScore: 9.2,
     pros: [
-      "Industry-leading natural vocal realism and sub-100ms Flash streaming latency across 30+ languages",
+      "Natural vocal realism and Flash streaming for low-latency speech across 30+ languages",
       "Turnkey Conversational AI platform handles turn-taking, interruptions, telephony (Twilio/SIP), and tool calling",
       "Unified API covers TTS, Scribe speech-to-text, sound effects, voice cloning, and official MCP integration",
     ],
@@ -721,7 +721,7 @@ export const DEV_INFRA_AUTOMATION_TOOLS: ToolEntry[] = [
     },
     testedScore: 8.9,
     pros: [
-      "Industry-leading ~40–90ms time-to-first-byte streaming latency over WebSockets for natural conversational turn-taking",
+      "WebSocket streaming aimed at low-latency conversational turn-taking",
       "Significantly lower per-million-character cost than ElevenLabs while maintaining crisp, expressive voice quality",
       "Supports instant voice cloning, emotion/speed controls, and word-level timestamps for synced video captions",
     ],
@@ -732,7 +732,7 @@ export const DEV_INFRA_AUTOMATION_TOOLS: ToolEntry[] = [
     bestFor:
       "Developers building real-time voice agents, interactive tutors, and low-latency research explainer narration.",
     testedVerdict:
-      "Cartesia Sonic is the standout developer-first TTS API when streaming latency and predictable per-character economics matter most. Its sub-100ms WebSocket time-to-first-byte makes voice agents feel genuinely conversational, and its clean SDKs slot straight into LiveKit, Pipecat, or automated research explainer pipelines.",
+      "Cartesia Sonic is the standout developer-first TTS API when streaming latency and predictable per-character economics matter most. Its WebSocket streaming is aimed at conversational voice agents, and its clean SDKs slot straight into LiveKit, Pipecat, or automated research explainer pipelines.",
     lastVerified: "2026-12-26",
     hasRecurringAffiliate: false,
   },
@@ -764,7 +764,7 @@ export const DEV_INFRA_AUTOMATION_TOOLS: ToolEntry[] = [
     testedScore: 8.7,
     pros: [
       "Generous $200 free credit lets developers benchmark both Nova STT and Aura TTS in real pipelines before paying",
-      "Among the lowest per-million-character cloud TTS rates with predictable sub-250ms streaming latency",
+      "Deepgram says Aura voices have average response times below 250 ms for typical dialogue sequences. Source: https://deepgram.com/blog/aura-text-to-speech-tts-api-voice-ai-agents-launch",
       "Unified vendor for full-duplex STT + TTS + Voice Agent API with optional self-hosted container deployment for enterprise privacy",
     ],
     cons: [

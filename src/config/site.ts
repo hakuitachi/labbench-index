@@ -1,8 +1,8 @@
 export const SITE = {
   name: "LabBench Index",
-  tagline: "Tested Directory of STEM Research Writing & Developer AI / MCP Tools",
+  tagline: "Directory of STEM Research Writing & Developer AI / MCP Tools",
   description:
-    "Independent, hands-on directory of 125 verified STEM academic writing, LaTeX, citation, developer AI, and MCP tools — with real pricing, local/cloud specs, X vs Y comparisons, and AEO workflow answers.",
+    "Independent directory of 125 STEM academic writing, LaTeX, citation, developer AI, and MCP tools. Pricing and free-tier limits are compiled from official sources, with local/cloud specs, X vs Y comparisons, and AEO workflow answers.",
   url: "https://labbench-index.vercel.app",
   repoUrl: "https://github.com/hakuitachi/labbench-index",
   contactEmail: "xiangideal@mail.grokbot.com",

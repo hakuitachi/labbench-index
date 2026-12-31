@@ -22,7 +22,7 @@ export const MAKER_PAID_PRODUCTS = {
     shortName: "Booktabs Studio",
     priceLabel: "$19 one-time",
     summary:
-      "Local VS Code and Cursor extension that turns CSV, Markdown, and JSON logs into publication-grade booktabs LaTeX tables. Pro adds ablation highlighting, siunitx alignment, workspace audits, and batch export.",
+      "Local VS Code and Cursor extension that turns CSV, TSV, Markdown, and JSON logs into booktabs LaTeX tables. Pro adds ablation highlighting, siunitx alignment, workspace audits, and batch export.",
     profilePath: "/tools/booktabs-studio",
     checkoutUrl: "https://www.creem.io/payment/prod_5mzvcxKSQvxVbeicZbp8so",
     checkoutLabel: "Get Booktabs Studio Pro — $19",

@@ -10,14 +10,14 @@ import { HubLinks } from "@/components/HubLinks";
 export const metadata: Metadata = {
   title: "Interactive AI Research & Dev Stack Finder",
   description:
-    "Build a custom, spec-verified STEM research or developer AI tool stack in 3 steps — matching your workflow, budget, local privacy constraints, LaTeX/citation needs, and MCP requirements.",
+    "Build a custom STEM research or developer AI tool stack in 3 steps — matching your workflow, budget, local privacy constraints, LaTeX/citation needs, and MCP requirements.",
   alternates: {
     canonical: "/stack-finder",
   },
   openGraph: {
     title: `Interactive AI Research & Dev Stack Finder | ${SITE.name}`,
     description:
-      "3-step interactive stack builder powered by live verified pricing, deployment, LaTeX, citation, and MCP specifications from LabBench Index.",
+      "3-step interactive stack builder using pricing, deployment, LaTeX, citation, and MCP specifications listed on LabBench Index.",
     url: `${SITE.url}/stack-finder`,
   },
   twitter: {
@@ -41,8 +41,8 @@ export default function StackFinderPage() {
         </h1>
         <p className="mt-3 text-base leading-relaxed text-ink-700">
           Select your primary workflow, budget or zero-upload privacy boundary,
-          and technical requirements to assemble a tested, non-overlapping tool
-          stack from {TOOLS.length} verified LabBench Index entries — complete
+          and technical requirements to assemble a non-overlapping tool
+          stack from {TOOLS.length} LabBench Index entries — complete
           with one-click Markdown export.
         </p>
       </header>

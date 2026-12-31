@@ -97,8 +97,8 @@ export const COMPARISONS_WAVE3B: ComparisonPage[] = [
       },
       {
         dimension: "Query Latency",
-        toolAValue: "3–10 seconds for ranked papers, Study Snapshots, and Consensus Meter breakdown",
-        toolBValue: "3–6 minutes per deep report while evaluating hundreds of candidate abstracts and references",
+        toolAValue: "Ranked papers, Study Snapshots, and Consensus Meter breakdown from a single-pass search",
+        toolBValue: "A slower deep report that evaluates many candidate abstracts and references",
       },
       {
         dimension: "Free Tier & Quota",
@@ -117,7 +117,7 @@ export const COMPARISONS_WAVE3B: ComparisonPage[] = [
       },
       {
         dimension: "BibTeX & Citation Verification",
-        toolAValue: "BibTeX/RIS export per paper; pair with CiteGuard or CiteCheck BibTeX for retraction & DOI audits",
+        toolAValue: "BibTeX/RIS export per paper; pair with CiteGuard or CiteCheck for BibTeX for DOI audits",
         toolBValue: "Structured reference lists with DOIs and relevance scores; export and verify via Zotero + CiteGuard",
       },
       {
@@ -134,10 +134,10 @@ export const COMPARISONS_WAVE3B: ComparisonPage[] = [
     chooseBIf: [
       "You have a complex, multi-constraint research problem (e.g., a specific algorithm, material property, or experimental regime) where standard keyword search fails.",
       "You are writing a PhD thesis, NeurIPS/IEEE related-work section, or patent/grant prior-art review where high recall beats instant speed.",
-      "You are willing to wait 3–6 minutes for an agent to read hundreds of candidate abstracts, chase citations, and rank the 20–50 most relevant papers.",
+      "You are willing to wait longer for an agent to read candidate abstracts, chase citations, and rank the most relevant papers.",
     ],
     verdict:
-      "Consensus and Undermind complement rather than replace each other: use Consensus for fast, everyday empirical sanity checks and evidence direction, and run Undermind when you need exhaustive prior-art recall on a narrow technical problem. Whichever you export BibTeX from, run CiteGuard or CiteCheck BibTeX before submission to catch retractions and stale arXiv entries.",
+      "Consensus and Undermind complement rather than replace each other: use Consensus for fast, everyday empirical sanity checks and evidence direction, and run Undermind when you need exhaustive prior-art recall on a narrow technical problem. Whichever you export BibTeX from, run CiteGuard or CiteCheck for BibTeX before submission. CiteCheck retraction and arXiv-to-published checks are Pro features.",
     faqs: [
       {
         question: "Why does Undermind take several minutes while Consensus answers in seconds?",
@@ -147,7 +147,7 @@ export const COMPARISONS_WAVE3B: ComparisonPage[] = [
       {
         question: "Can I export BibTeX from Consensus and Undermind directly into Overleaf?",
         answer:
-          "Yes, both provide DOI-backed references that can be exported to BibTeX or imported into Zotero. Before submitting to IEEE, ACM, or a journal, audit the resulting `.bib` file with CiteGuard or CiteCheck BibTeX to upgrade arXiv preprints to published venues and flag any retracted studies.",
+          "Yes, both provide DOI-backed references that can be exported to BibTeX or imported into Zotero. Before submitting to IEEE, ACM, or a journal, audit the resulting `.bib` file with CiteGuard or CiteCheck for BibTeX. CiteCheck Pro can flag retractions and arXiv preprints that have a published version.",
       },
       {
         question: "Which tool is better for biomedical systematic reviews?",
@@ -155,7 +155,7 @@ export const COMPARISONS_WAVE3B: ComparisonPage[] = [
           "Consensus is faster for initial scoping and filtering by RCT or meta-analysis design, while Undermind excels at catching hard-to-find edge studies. For full PRISMA tabular extraction across uploaded PDFs, pair either one with Elicit.",
       },
     ],
-    lastVerified: "2026-12-26",
+    lastVerified: "2026-12-28",
   },
   {
     slug: "firecrawl-vs-tavily",
@@ -175,12 +175,12 @@ export const COMPARISONS_WAVE3B: ComparisonPage[] = [
       },
       {
         dimension: "Free Tier",
-        toolAValue: "500 free one-time starter credits (1 credit ≈ 1 standard page scrape)",
+        toolAValue: "1,000 free credits per month (about 1,000 pages scraped). Source: https://www.firecrawl.dev/pricing",
         toolBValue: "1,000 free API credits every month (no credit card required)",
       },
       {
         dimension: "Cost per 1,000 Requests",
-        toolAValue: "~$5–$16 per 1,000 standard scraped pages on Hobby/Standard plans (higher for JS actions or LLM extract)",
+        toolAValue: "Hobby: 15,000 credits/month; Standard: 100,000 credits/month. A basic scrape is 1 credit per page. Source: https://www.firecrawl.dev/pricing",
         toolBValue: "~$8 per 1,000 basic search credits on pay-as-you-go (2 credits per advanced search)",
       },
       {
@@ -230,7 +230,7 @@ export const COMPARISONS_WAVE3B: ComparisonPage[] = [
       {
         question: "Which has the better free tier for solo developers?",
         answer:
-          "Tavily's 1,000 recurring monthly free credits make it easier to run an ongoing personal agent at zero cost, whereas Firecrawl's 500 starter credits are one-time (though Firecrawl's core can be self-hosted).",
+          "Tavily's 1,000 recurring monthly free credits make it easier to run an ongoing personal agent at zero cost, whereas Firecrawl's official pricing lists 1,000 free credits per month (https://www.firecrawl.dev/pricing). Firecrawl's core can also be self-hosted.",
       },
     ],
     lastVerified: "2026-12-26",

@@ -18,14 +18,14 @@ import {
 export const metadata: Metadata = withDefaultSocialImage({
   title: "AEO Scenario Answers — Direct STEM & Developer AI Guides",
   description:
-    "Concise, evidence-backed 40–60 word direct answers and tested tool rubrics for STEM research writing, LaTeX, BibTeX, AI coding, and MCP workflow questions.",
+    "Concise, evidence-backed 40–60 word direct answers and tool rubrics for STEM research writing, LaTeX, BibTeX, AI coding, and MCP workflow questions.",
   alternates: {
     canonical: "/answers",
   },
   openGraph: {
     title: `AEO Scenario Answers | ${SITE.name}`,
     description:
-      "Concise, evidence-backed direct answers and tested tool rubrics for STEM research writing, LaTeX, citation verification, and MCP workflows.",
+      "Concise, evidence-backed direct answers and tool rubrics for STEM research writing, LaTeX, citation verification, and MCP workflows.",
     url: `${SITE.url}/answers`,
   },
 });
@@ -38,7 +38,7 @@ export default function AnswersIndexPage() {
   const collectionJsonLd = collectionPageJsonLd({
     name: "AEO Workflow Answers",
     description:
-      "Concise, evidence-backed direct answers and tested tool rubrics for STEM research writing, LaTeX, citation verification, and MCP workflows.",
+      "Concise, evidence-backed direct answers and tool rubrics for STEM research writing, LaTeX, citation verification, and MCP workflows.",
     url: `${SITE.url}/answers`,
     items: listedAnswers.map((answer) => ({
       name: answer.question,
@@ -52,7 +52,7 @@ export default function AnswersIndexPage() {
   const articleJsonLd = articleDatesJsonLd({
     headline: "AEO Workflow Answers",
     description:
-      "Concise, evidence-backed direct answers and tested tool rubrics for STEM research writing, LaTeX, citation verification, and MCP workflows.",
+      "Concise, evidence-backed direct answers and tool rubrics for STEM research writing, LaTeX, citation verification, and MCP workflows.",
     url: `${SITE.url}/answers`,
     datePublished: dates.datePublished,
     dateModified: dates.dateModified,
@@ -119,7 +119,7 @@ export default function AnswersIndexPage() {
 
             <div className="mt-5 flex items-center justify-between border-t border-surface-200/80 pt-3">
               <span className="font-mono text-[11px] text-ink-500">
-                {answer.recommendations.length} tested tools ·{" "}
+                {answer.recommendations.length} listed tools ·{" "}
                 {answer.selectionRubric.length}-step rubric
               </span>
               <Link
@@ -152,7 +152,8 @@ export default function AnswersIndexPage() {
         </h1>
         <p className="mt-3 text-base leading-relaxed text-ink-700">
           Every page opens with a concise 40–60 word direct answer backed by a
-          hands-on tested tool matrix, real pricing/free-tier specs, and a
+          tool matrix with pricing and free-tier limits compiled from
+          official sources, and a
           reproducible selection rubric.
         </p>
         <div className="mt-3">

@@ -59,8 +59,8 @@ export default function SubmitPage() {
           Submit or Feature Your Tool on LabBench Index
         </h1>
         <p className="mt-3 text-base leading-relaxed text-ink-700">
-          Every listing is hands-on tested for real pricing, free-tier utility,
-          deployment model, and LaTeX, citation, or MCP specs. Choose the free
+          Listings compile pricing, free-tier limits, deployment model, and
+          LaTeX, citation, or MCP specs from official sources. Choose the free
           community queue or fast-track visibility with transparent sponsorship.
         </p>
       </header>

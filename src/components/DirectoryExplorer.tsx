@@ -143,11 +143,11 @@ export function DirectoryExplorer({
       if (sortBy === "free-first") {
         const rankDiff = pricingSortRank(a) - pricingSortRank(b);
         if (rankDiff !== 0) return rankDiff;
-        return b.testedScore - a.testedScore;
+        return (b.testedScore ?? -1) - (a.testedScore ?? -1);
       }
       // score-desc
-      if (b.testedScore !== a.testedScore) {
-        return b.testedScore - a.testedScore;
+      if ((b.testedScore ?? -1) !== (a.testedScore ?? -1)) {
+        return (b.testedScore ?? -1) - (a.testedScore ?? -1);
       }
       return a.name.localeCompare(b.name);
     });
@@ -222,7 +222,7 @@ export function DirectoryExplorer({
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search tools, LaTeX, BibTeX, MCP, local models..."
-                aria-label="Search verified tools"
+                aria-label="Search listed tools"
                 className="w-full rounded-md border border-surface-200 bg-surface-50 py-2 pl-9 pr-3 text-sm text-ink-950 placeholder:text-ink-500 focus:border-indigo-500 focus:bg-white focus:outline-none"
               />
             </div>
@@ -346,7 +346,7 @@ export function DirectoryExplorer({
             id="directory-heading"
             className="text-lg font-semibold tracking-tight text-ink-950"
           >
-            Verified Tool Index
+            Tool Index
           </h2>
           <p
             aria-live="polite"
@@ -447,7 +447,7 @@ export function DirectoryExplorer({
 
                 <div className="mt-5 flex items-center justify-between border-t border-surface-200/80 pt-3">
                   <span className="font-mono text-[11px] text-ink-500">
-                    Verified {tool.lastVerified}
+                    Information dated {tool.lastVerified}
                   </span>
                   <Link
                     href={`/tools/${tool.slug}`}

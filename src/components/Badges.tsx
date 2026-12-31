@@ -5,9 +5,12 @@ export function ScoreBadge({
   score,
   size = "sm",
 }: {
-  score: number;
+  score?: number;
   size?: "sm" | "md" | "lg";
 }) {
+  if (typeof score !== "number") {
+    return null;
+  }
   const tone =
     score >= 8.8
       ? "border-emerald-200 bg-emerald-50 text-emerald-800"
@@ -25,7 +28,7 @@ export function ScoreBadge({
   return (
     <span
       className={`inline-flex items-center gap-1 rounded border font-mono tabular-nums tracking-tight ${tone} ${sizing}`}
-      title={`LabBench editorial tested score: ${score.toFixed(1)} out of 10`}
+      title={`LabBench editorial score: ${score.toFixed(1)} out of 10`}
     >
       <span>{score.toFixed(1)}</span>
       <span className="opacity-60">/10</span>

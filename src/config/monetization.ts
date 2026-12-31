@@ -31,7 +31,7 @@ export const MONETIZATION_TIERS = {
       "Full specification profile (pricing, free tier, LaTeX/citation/MCP matrix)",
       "Included in multi-facet search, sitemap.xml, and llms.txt",
       "Editorial verification within 7–14 business days",
-      "Independent 1–10 tested rubric score",
+      "Independent 1–10 editorial rubric score",
     ],
   },
   featured: {
@@ -45,9 +45,9 @@ export const MONETIZATION_TIERS = {
     checkoutUrl: FEATURED_LISTING_URL,
     isCheckoutLive: true,
     description:
-      "Fast-track editorial testing plus permanent Featured badge and priority placement inside your primary category.",
+      "Fast-track editorial review plus permanent Featured badge and priority placement inside your primary category.",
     features: [
-      "48-hour priority editorial verification & hands-on review",
+      "48-hour priority editorial review of published specs",
       "Permanent Featured badge on directory cards & tool detail page",
       "Priority placement at the top of your primary category filter",
       "Explicit Sponsored disclosure (rel=\"sponsored noopener noreferrer\")",

@@ -9,18 +9,24 @@ export const MAKER_WAVE5_TOOLS: ToolEntry[] = [
     slug: "booktabs-studio",
     name: "Booktabs Studio",
     tagline:
-      "Local offline VS Code & Cursor extension that turns CSV, Markdown, and JSON logs into publication-grade booktabs + siunitx LaTeX tables",
+      "Local VS Code and Cursor extension that converts CSV, TSV, Markdown, and JSON logs into booktabs LaTeX tables",
     pillar: "stem",
     category: "LaTeX, Math & PDF Extraction",
     website: "https://open-vsx.org/extension/draftledger/booktabs-studio",
+    additionalLinks: [
+      {
+        label: "Draft & Ledger product page",
+        url: "https://draftledger.store/products/booktabs-studio",
+      },
+    ],
     pricingModel: "Freemium",
     startingPrice: "Free core / $19 Pro one-time",
     freeTierDetails:
-      "Free core converts CSV, TSV, Markdown, and JSON into booktabs LaTeX tables and formats tabular alignment in real time; $19 one-time Pro (up to 3 devices) adds ablation best/second-best highlighting, siunitx decimal alignment, workspace table audits, and batch folder export",
+      "Free: unlimited local conversion of CSV, TSV, Markdown, and JSON into booktabs LaTeX, plus command-based formatting of an existing LaTeX `tabular`. $19 one-time Pro (up to 3 devices) adds ablation best/second-best highlighting, siunitx decimal alignment, workspace table audits, and batch folder export.",
     deployment: "Local",
     latexSupport: {
       supported: true,
-      note: "Generates \\toprule / \\midrule / \\bottomrule tables, escapes LaTeX special characters, and infers S[table-format] siunitx columns in Pro.",
+      note: "Generates \\toprule / \\midrule / \\bottomrule tables and escapes LaTeX special characters. Pro infers S[table-format] siunitx columns.",
     },
     citationSupport: {
       supported: false,
@@ -30,22 +36,21 @@ export const MAKER_WAVE5_TOOLS: ToolEntry[] = [
       supported: false,
       note: "Runs as a local VS Code / Cursor / Open VSX extension with no network calls except optional Pro license activation.",
     },
-    testedScore: 9.1,
     pros: [
-      "Converts CSV, TSV, Markdown, and JSON experiment logs into clean booktabs tables with automatic escaping of %, _, &, #, and ±",
-      "Pro auto-bolds the best and underlines the second-best metric per column for ML ablation tables, honoring ↑ / ↓ hints and mean ± std cells",
-      "100% local and offline — table data and .tex content never leave your machine",
+      "Converts CSV, TSV, Markdown, and JSON experiment logs into booktabs tables with automatic escaping of %, _, &, and #",
+      "Pro bolds the best and underlines the second-best metric per column, including mean ± std cells, and can honor ↑ / ↓ header hints",
+      "Conversion and formatting run locally; table data and .tex content are not uploaded",
     ],
     cons: [
       "Ablation highlighting, siunitx alignment, workspace audits, and batch export require the $19 Pro license",
       "Not a spreadsheet or visual table designer; complex multi-row headers may still need manual LaTeX tweaks",
-      "Early release (v0.1.0) distributed through Open VSX",
+      "The current Open VSX package is v0.1.8 and is not listed on the Microsoft Visual Studio Marketplace",
     ],
     bestFor:
-      "ML, CV, and IEEE authors turning experiment logs into camera-ready NeurIPS, ICML, CVPR, and IEEE booktabs tables",
+      "Authors turning experiment logs into booktabs tables inside VS Code, Cursor, or another Open VSX editor",
     testedVerdict:
-      "Disclosure: Booktabs Studio is built by Draft & Ledger, the team behind LabBench Index. It removes the most tedious part of results tables — hand-aligning columns, escaping characters, and bolding the best score — while keeping all data local. The free core already handles single-table conversion well; Pro is worth it for ablation-heavy papers.",
-    lastVerified: "2026-12-26",
+      "Disclosure: Booktabs Studio is made by Draft & Ledger, the operator of LabBench Index. The free extension converts a single CSV, TSV, Markdown, or JSON table into booktabs LaTeX and can format an existing `tabular`. Pro ($19 one-time) adds ablation highlighting, siunitx alignment, workspace table audits, and batch export. Install from Open VSX or the Draft & Ledger product page. This listing describes published specs; LabBench Index has no test record that supports a numeric score for this plugin.",
+    lastVerified: "2026-12-28",
     hasRecurringAffiliate: false,
     isMakerProduct: true,
   },

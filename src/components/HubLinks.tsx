@@ -19,7 +19,7 @@ const HUBS = [
   {
     href: "/stack-finder",
     label: "Stack Finder",
-    note: "Match a workflow, budget, and privacy constraint to a verified tool stack.",
+    note: "Match a workflow, budget, and privacy constraint to a matching tool stack.",
   },
 ] as const;
 
