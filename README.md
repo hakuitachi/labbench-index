@@ -24,7 +24,7 @@ LabBench Index is an independent, hands-on directory of STEM academic writing, L
 
 | Metric | Count |
 | --- | ---: |
-| Verified tools | 127 |
+| Verified tools | 125 |
 | Best-of-2026 guides | 17 |
 | X vs Y comparisons | 45 |
 | AEO answers | 46 |

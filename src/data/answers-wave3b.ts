@@ -382,11 +382,11 @@ export const ANSWERS_WAVE3B: AnswerPage[] = [
     question:
       "What Are the Best MCP Servers for Financial Filings and Public Procurement Data in 2026?",
     metaDescription:
-      "Structured MCP & agent access to SEC EDGAR Form D, EU TED tenders, UK Find a Tender/Contracts Finder, French BODACC, and academic papers via Apify MCP Server & n8n.",
+      "Structured MCP & agent access to SEC EDGAR Form D, EU TED tenders, and academic papers via Apify MCP Server & n8n.",
     pillar: "developer",
     topicTag: "MCP Filings & Procurement",
     directAnswer:
-      "For structured agent access to SEC EDGAR Form D funding filings, EU TED public tenders, UK Find a Tender/Contracts Finder, French BODACC corporate events, and unified academic literature, connect Apify MCP Server to specialized pay-per-event Actors (including five LabBench maker Actors by hakuitachi) and orchestrate scheduled alerts with n8n.",
+      "For structured agent access to SEC EDGAR Form D funding filings, EU TED public tenders, and unified academic literature, connect Apify MCP Server to specialized pay-per-event Actors (including three LabBench maker Actors by hakuitachi) and orchestrate scheduled alerts with n8n.",
     recommendations: [
       {
         toolSlug: "sec-form-d-funding-monitor",
@@ -403,22 +403,6 @@ export const ANSWERS_WAVE3B: AnswerPage[] = [
           "LabBench ecosystem maker Actor (hakuitachi on Apify Store) monitoring EU TED notices by keyword, CPV code, and buyer country while emitting structured diffs for deadline, value, corrigendum, and award changes.",
         watchOut:
           "Scoped to EU-threshold Tenders Electronic Daily (TED) notices rather than sub-threshold municipal portals.",
-      },
-      {
-        toolSlug: "uk-tenders-monitor",
-        role: "UK Find a Tender + Contracts Finder OCID-Deduplicated Actor (Maker Disclosure)",
-        whyItFits:
-          "LabBench ecosystem maker Actor (hakuitachi on Apify Store) unifying both UK public procurement portals with OCID deduplication and change detection on pay-per-event pricing.",
-        watchOut:
-          "Focused exclusively on UK public sector tenders and contract awards.",
-      },
-      {
-        toolSlug: "france-company-events-monitor",
-        role: "French BODACC Corporate & Insolvency Events Actor (Maker Disclosure)",
-        whyItFits:
-          "LabBench ecosystem maker Actor (hakuitachi on Apify Store) tracking French creations, modifications, insolvencies, liquidations, and annual accounts with optional SIREN profile enrichment.",
-        watchOut:
-          "Limited to French legal entities published in the official BODACC registry.",
       },
       {
         toolSlug: "academic-literature-mcp",
@@ -459,7 +443,7 @@ export const ANSWERS_WAVE3B: AnswerPage[] = [
       {
         step: "3. Audit pay-per-event unit economics on narrow watchlists first",
         detail:
-          "All five hakuitachi maker Actors run on Apify's $5/mo free tier credit; validate your CPV codes, keywords, and date windows on a small run before scaling to broad country-wide sweeps.",
+          "All three hakuitachi maker Actors run on Apify's $5/mo free tier credit; validate your CPV codes, keywords, and date windows on a small run before scaling to broad country-wide sweeps.",
       },
     ],
     faqs: [
@@ -469,9 +453,9 @@ export const ANSWERS_WAVE3B: AnswerPage[] = [
           "Add Apify's hosted MCP Server endpoint to your `.mcp.json` or IDE MCP settings with your Apify API token and specify the Actor IDs (such as `hakuitachi/sec-form-d-funding-monitor` or `hakuitachi/eu-ted-tender-change-monitor`) so only those targeted tools load into context.",
       },
       {
-        question: "Are the five hakuitachi Actors independent third-party listings?",
+        question: "Are the three hakuitachi Actors independent third-party listings?",
         answer:
-          "No—full disclosure: `sec-form-d-funding-monitor`, `eu-ted-tender-monitor`, `uk-tenders-monitor`, `france-company-events-monitor`, and `academic-literature-mcp` are LabBench ecosystem maker products published by hakuitachi on Apify Store. They are included here alongside Apify and n8n because they directly solve structured MCP access for these registries.",
+          "No—full disclosure: `sec-form-d-funding-monitor`, `eu-ted-tender-monitor`, and `academic-literature-mcp` are LabBench ecosystem maker products published by hakuitachi on Apify Store. They are included here alongside Apify and n8n because they directly solve structured MCP access for these registries.",
       },
       {
         question: "Can I use these procurement and filing monitors without an AI coding agent?",

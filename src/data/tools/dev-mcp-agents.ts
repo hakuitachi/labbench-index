@@ -736,49 +736,6 @@ export const DEV_MCP_AGENTS_TOOLS: ToolEntry[] = [
     isMakerProduct: true,
   },
   {
-    slug: "uk-tenders-monitor",
-    name: "UK Tenders & Awards Monitor (Find a Tender + Contracts Finder)",
-    tagline:
-      "OCID-deduplicated Apify Actor tracking new and changed UK public tenders and awards across Find a Tender and Contracts Finder.",
-    pillar: "developer",
-    category: "MCP Servers & Agent Tooling",
-    website: "https://apify.com/hakuitachi/uk-tenders-change-monitor",
-    pricingModel: "Freemium",
-    startingPrice: "Pay-per-event: $0.005 start / $0.005 notice / $0.010 change",
-    freeTierDetails:
-      "Runs on Apify Free plan ($5/mo credit); pay-per-event with OCID deduplication.",
-    deployment: "Cloud",
-    latexSupport: {
-      supported: false,
-      note: "Structured UK procurement monitoring Actor exporting JSON and webhook events rather than LaTeX.",
-    },
-    citationSupport: {
-      supported: true,
-      note: "Preserves official OCID identifiers, notice URLs, and contracting authority metadata for every record.",
-    },
-    mcpSupport: {
-      supported: true,
-      note: "Callable via Apify MCP Server, REST API, n8n, and Make.",
-    },
-    testedScore: 8.5,
-    pros: [
-      "Unifies both UK Find a Tender (above-threshold) and Contracts Finder (below-threshold) in one feed deduplicated by OCID",
-      "Emits explicit change events when deadlines, contract values, or award statuses update",
-      "Transparent pay-per-event billing fits easily inside Apify's $5/mo free platform credit for targeted watchlists",
-    ],
-    cons: [
-      "Requires an Apify account and scheduled runs for continuous alerting",
-      "Focused strictly on UK public procurement portals rather than EU or US federal tenders",
-    ],
-    bestFor:
-      "UK suppliers, consulting firms, and AI automation pipelines monitoring Find a Tender and Contracts Finder without duplicate alerts.",
-    testedVerdict:
-      "UK Tenders & Awards Monitor is a LabBench ecosystem maker product (hakuitachi on Apify Store). Merging Find a Tender and Contracts Finder with OCID deduplication solves the most annoying duplicate-alert problem in UK public procurement monitoring, and native Apify MCP Server compatibility makes it easy to wire into agentic bid-triage workflows.",
-    lastVerified: "2026-12-26",
-    hasRecurringAffiliate: false,
-    isMakerProduct: true,
-  },
-  {
     slug: "sec-form-d-funding-monitor",
     name: "SEC Form D Startup Funding Monitor",
     tagline:
@@ -822,49 +779,6 @@ export const DEV_MCP_AGENTS_TOOLS: ToolEntry[] = [
     isMakerProduct: true,
   },
   {
-    slug: "france-company-events-monitor",
-    name: "French Company Events Monitor (BODACC)",
-    tagline:
-      "Apify Actor tracking French BODACC company creations, modifications, insolvencies, liquidations, and annual accounts.",
-    pillar: "developer",
-    category: "MCP Servers & Agent Tooling",
-    website: "https://apify.com/hakuitachi/france-company-events-monitor",
-    pricingModel: "Freemium",
-    startingPrice: "Pay-per-event: $0.005 start / $0.005 event / $0.008 insolvency",
-    freeTierDetails:
-      "Runs on Apify Free plan ($5/mo credit); optional $0.008 company profile enrichment.",
-    deployment: "Cloud",
-    latexSupport: {
-      supported: false,
-      note: "Corporate registry monitoring Actor exporting structured JSON/CSV payloads rather than LaTeX.",
-    },
-    citationSupport: {
-      supported: true,
-      note: "Includes official SIREN identifiers, BODACC bulletin references, and registry publication dates for audit trails.",
-    },
-    mcpSupport: {
-      supported: true,
-      note: "Callable via Apify MCP Server, REST API, n8n, and Make.",
-    },
-    testedScore: 8.4,
-    pros: [
-      "Covers the full French BODACC lifecycle: creations, modifications, insolvencies, liquidations, and annual account filings",
-      "Optional per-record company profile enrichment keeps base monitoring costs low when only high-priority events need enrichment",
-      "Directly accessible to LLM agents via Apify MCP Server and to automated CRM or risk alerts via n8n and Make",
-    ],
-    cons: [
-      "Scoped specifically to French legal entities published in the official BODACC bulletin",
-      "Requires Apify scheduling or external webhook orchestration for real-time CRM syncing",
-    ],
-    bestFor:
-      "Credit risk analysts, French B2B prospecting teams, and compliance agents monitoring BODACC corporate events.",
-    testedVerdict:
-      "French Company Events Monitor (BODACC) is a LabBench ecosystem maker product (hakuitachi on Apify Store). For teams monitoring French supplier insolvency risk or new company formations, its pay-per-event structure and optional profile enrichment provide a clean, MCP-ready feed without committing to heavy European registry contracts.",
-    lastVerified: "2026-12-26",
-    hasRecurringAffiliate: false,
-    isMakerProduct: true,
-  },
-  {
     slug: "academic-literature-mcp",
     name: "Academic Literature MCP (OpenAlex, PubMed & arXiv)",
     tagline:
@@ -873,7 +787,7 @@ export const DEV_MCP_AGENTS_TOOLS: ToolEntry[] = [
     category: "MCP Servers & Agent Tooling",
     website: "https://apify.com/hakuitachi/academic-literature-mcp",
     pricingModel: "Freemium",
-    startingPrice: "Pay-per-event: $0.005 one-shot start / $0.020 MCP tool call",
+    startingPrice: "Pay-per-event: $0.00005 one-shot start / $0.015 MCP tool call / $0.05 literature report",
     freeTierDetails:
       "Runs on Apify Free plan ($5/mo credit); unified search across OpenAlex, PubMed, and arXiv.",
     deployment: "Cloud",

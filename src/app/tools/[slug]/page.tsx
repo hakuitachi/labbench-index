@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { DISCONTINUED_TOOLS, getDiscontinuedTool } from "@/data/discontinued-tools";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
@@ -45,13 +46,32 @@ interface ToolPageProps {
 }
 
 export function generateStaticParams() {
-  return TOOLS.map((tool) => ({ slug: tool.slug }));
+  return [...TOOLS.map((tool) => tool.slug), ...Object.keys(DISCONTINUED_TOOLS)].map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({
   params,
 }: ToolPageProps): Promise<Metadata> {
   const { slug } = await params;
+  const discontinued = getDiscontinuedTool(slug);
+  if (discontinued) {
+    const title = discontinued.name + " — Discontinued";
+    const description =
+      discontinued.name + " has been discontinued and is no longer available on Apify Store.";
+    return withDefaultSocialImage({
+      title,
+      description,
+      robots: { index: false, follow: true },
+      alternates: { canonical: "/tools/" + slug },
+      openGraph: {
+        title,
+        description,
+        url: SITE.url + "/tools/" + slug,
+        type: "article",
+      },
+      twitter: { card: "summary_large_image", title, description },
+    });
+  }
   const tool = getToolBySlug(slug);
   if (!tool) {
     return { title: "Tool Not Found" };
@@ -82,6 +102,32 @@ export async function generateMetadata({
 
 export default async function ToolDetailPage({ params }: ToolPageProps) {
   const { slug } = await params;
+  const discontinued = getDiscontinuedTool(slug);
+  if (discontinued) {
+    return (
+      <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6 lg:px-8">
+        <header className="rounded-lg border border-surface-200 bg-white p-6 shadow-sm sm:p-8">
+          <p className="font-mono text-xs font-semibold uppercase tracking-wider text-ink-500">
+            Discontinued
+          </p>
+          <h1 className="mt-4 text-3xl font-semibold tracking-tight text-ink-950 sm:text-4xl">
+            {discontinued.name}
+          </h1>
+          <p className="mt-4 text-base leading-relaxed text-ink-700">
+            This Apify Actor was discontinued on December 31, 2026 and is no longer
+            available. LabBench Index no longer lists or recommends it.
+          </p>
+          <Link
+            href="/"
+            className="mt-6 inline-flex items-center gap-1 text-sm font-medium text-indigo-700 hover:underline"
+          >
+            <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+            Back to the directory
+          </Link>
+        </header>
+      </div>
+    );
+  }
   const tool = getToolBySlug(slug);
   if (!tool) {
     notFound();
