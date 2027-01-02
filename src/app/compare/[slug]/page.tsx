@@ -18,6 +18,7 @@ import { ConversionOffer } from "@/components/ConversionOffer";
 import { getConversionOffers } from "@/lib/conversion-offers";
 import { withDefaultSocialImage } from "@/lib/seo";
 import { RelatedReading } from "@/components/RelatedReading";
+import { CuratedGuideLinks } from "@/components/HubLinks";
 import {
   getAnswersForComparison,
   getBestGuidesForComparison,
@@ -529,6 +530,8 @@ export default async function CompareDetailPage({
           })),
         ]}
       />
+
+      <CuratedGuideLinks page={`/compare/${comparison.slug}`} />
 
       <RelatedMakerTools slug={slug} />
       <MonetizationCta />

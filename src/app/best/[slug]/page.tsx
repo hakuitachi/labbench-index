@@ -42,6 +42,7 @@ import { getConversionOffers } from "@/lib/conversion-offers";
 import { getContentDates } from "@/lib/content-dates";
 import { articleDatesJsonLd, withDefaultSocialImage } from "@/lib/seo";
 import { RelatedReading } from "@/components/RelatedReading";
+import { CuratedGuideLinks } from "@/components/HubLinks";
 import { OperatorFreeTools } from "@/components/OperatorFreeTools";
 import { getRelatedBestGuides } from "@/lib/related-links";
 import type { AnswerPage, ComparisonPage } from "@/types/directory";
@@ -823,6 +824,8 @@ export default async function BestGuideDetailPage({
           summary: item.testedVerdict,
         }))}
       />
+
+      <CuratedGuideLinks page={`/best/${guide.slug}`} />
 
       <OperatorFreeTools pageKey={`best:${guide.slug}`} />
       <MonetizationCta />

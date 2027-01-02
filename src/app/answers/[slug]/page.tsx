@@ -21,6 +21,7 @@ import { getConversionOffers } from "@/lib/conversion-offers";
 import { getContentDates } from "@/lib/content-dates";
 import { articleDatesJsonLd, withDefaultSocialImage } from "@/lib/seo";
 import { RelatedReading } from "@/components/RelatedReading";
+import { CuratedGuideLinks } from "@/components/HubLinks";
 import {
   getBestGuidesForAnswer,
   getComparisonsForAnswer,
@@ -417,6 +418,8 @@ export default async function AnswerDetailPage({ params }: AnswerDetailProps) {
           })),
         ]}
       />
+
+      <CuratedGuideLinks page={`/answers/${answer.slug}`} />
 
       <RelatedMakerTools slug={slug} />
       <OperatorFreeTools pageKey={`answers:${answer.slug}`} />

@@ -16,6 +16,7 @@ import {
   TOOLS,
   getToolBySlug,
 } from "@/data";
+import { CuratedGuideLinks } from "@/components/HubLinks";
 import { FeaturedSpotlight } from "@/components/FeaturedSpotlight";
 import { EcosystemLinks } from "@/components/EcosystemLinks";
 import { OperatorFreeTools } from "@/components/OperatorFreeTools";
@@ -151,6 +152,11 @@ export default function HomePage() {
 
       {/* Interactive Directory Explorer */}
       <DirectoryExplorer tools={TOOLS} categories={ALL_CATEGORIES} />
+
+      {/* Selected guides and comparisons */}
+      <div className="mx-auto max-w-7xl border-t border-surface-200 px-4 py-4 sm:px-6 lg:px-8">
+        <CuratedGuideLinks page="/" />
+      </div>
 
       {/* Curated X vs Y Comparisons Preview */}
       <section
