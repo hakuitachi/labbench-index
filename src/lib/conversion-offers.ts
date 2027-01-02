@@ -86,6 +86,20 @@ const OFFER_OVERRIDES_BY_PAGE: Record<
       profilePath: "/tools/firecrawl",
     },
   },
+  "compare:context7-vs-github-mcp": {
+    firecrawl: {
+      summary:
+        "Context7 provides library documentation and GitHub MCP Server connects to repositories. As an optional addition, the Firecrawl MCP server lets a coding agent search the web and turn web pages into Markdown. Use it when the agent needs content from a general website. Compiled from official sources: https://docs.firecrawl.dev/mcp-server",
+      profilePath: "/tools/firecrawl",
+    },
+  },
+  "best:best-mcp-servers-for-coding-agents-2026": {
+    firecrawl: {
+      summary:
+        "For coding agents that also need to read the web, the Firecrawl MCP server adds web search and scrapes web pages into Markdown. Consider it as an optional complement to the servers in this guide when your agent needs content from online documentation or other websites. Compiled from official sources: https://docs.firecrawl.dev/mcp-server",
+      profilePath: "/tools/firecrawl",
+    },
+  },
   "compare:tavily-vs-exa": {
     firecrawl: {
       summary:
@@ -101,6 +115,7 @@ const OFFER_OVERRIDES_BY_PAGE: Record<
  */
 const OFFERS_BY_PAGE: Record<string, OfferId[]> = {
   // Best-of guides
+  "best:best-mcp-servers-for-coding-agents-2026": ["firecrawl"],
   "best:best-latex-editors-and-overleaf-alternatives-2026": ["booktabs-studio"],
   "best:best-ai-citation-and-retraction-checkers-2026": ["citeguard"],
   "best:best-pdf-to-latex-and-math-ocr-tools-2026": ["texclip"],
@@ -182,6 +197,7 @@ const OFFERS_BY_PAGE: Record<string, OfferId[]> = {
   "compare:turnitin-vs-ithenticate": ["citeguard"],
   "compare:firecrawl-vs-apify": ["firecrawl"],
   "compare:firecrawl-vs-tavily": ["firecrawl"],
+  "compare:context7-vs-github-mcp": ["firecrawl"],
   "compare:tavily-vs-exa": ["firecrawl"],
   "compare:citeguard-vs-citecheck-bibtex": ["citeguard"],
   "compare:texclip-vs-mathpix": ["texclip"],
